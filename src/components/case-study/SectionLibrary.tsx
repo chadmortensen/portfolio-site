@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import type { CaseStudyModule, CaseStudySection, CaseStudySectionLayout } from "./types";
 
 type TextContent = { title?: string; text?: string };
-type ImageContent = { src?: string; alt?: string; heightPercent?: string | number; widthPercent?: string | number; screenshot?: boolean; frame?: "phone" };
+type ImageContent = { src?: string; alt?: string; heightPercent?: string | number; widthPercent?: string | number; screenshot?: boolean; mat?: boolean; frame?: "phone" };
 type ListContent = { title?: string; items?: string[] };
 type TableContent = { title?: string; headers?: string[]; rows?: string[][] };
 
@@ -39,7 +39,7 @@ export const CaseStudyImage = ({ module }: { module: CaseStudyModule }) => {
   };
   const imageClass = cn(
     "block w-full mx-auto cursor-zoom-in transition-opacity hover:opacity-90",
-    content.frame === "phone" ? "case-study-phone" : content.screenshot ? "case-study-screenshot" : "case-study-photo",
+    content.frame === "phone" ? "case-study-phone" : content.screenshot ? "case-study-screenshot" : cn("case-study-photo", content.mat && "case-study-mat"),
   );
   return (
     <Dialog>

@@ -210,31 +210,31 @@ main article figure figcaption p {
      firelit brown that fades to near-black, with cream type and warm greys.
      --swiss-charcoal and --swiss-gray stay dark: they are shadow and ink colors. */
   .dark {
-    --background: 24 14% 7%;
+    --background: 24 12% 10%;
     --foreground: 35 40% 92%;
-    --card: 26 14% 10%;
+    --card: 26 12% 13%;
     --card-foreground: 35 40% 92%;
-    --popover: 26 14% 10%;
+    --popover: 26 12% 13%;
     --popover-foreground: 35 40% 92%;
     --primary: 35 40% 92%;
-    --primary-foreground: 24 14% 7%;
-    --secondary: 30 15% 13%;
+    --primary-foreground: 24 12% 10%;
+    --secondary: 28 12% 16%;
     --secondary-foreground: 35 40% 92%;
-    --muted: 30 15% 13%;
+    --muted: 28 12% 16%;
     --muted-foreground: 34 14% 66%;
-    --accent: 30 15% 13%;
+    --accent: 28 12% 16%;
     --accent-foreground: 35 40% 92%;
     --destructive: 0 62% 45%;
     --destructive-foreground: 35 40% 92%;
-    --border: 30 14% 20%;
-    --input: 30 14% 20%;
+    --border: 28 12% 24%;
+    --input: 28 12% 24%;
     --ring: 212 77% 72%;
 
     --swiss-charcoal: 0 0% 0%;
     --swiss-medium: 31 9% 52%;
-    --swiss-light: 30 14% 20%;
-    --swiss-paper: 26 14% 10%;
-    --swiss-pure: 24 14% 7%;
+    --swiss-light: 28 12% 24%;
+    --swiss-paper: 26 12% 13%;
+    --swiss-pure: 24 12% 10%;
 
     --accent-blue: 212 77% 72%;
     --accent-teal: 180 55% 55%;
@@ -244,16 +244,16 @@ main article figure figcaption p {
     --text-primary: 35 40% 92%;
     --text-secondary: 34 14% 66%;
     --text-tertiary: 35 40% 92%;
-    --surface-primary: 24 14% 7%;
-    --surface-secondary: 26 14% 10%;
-    --surface-tertiary: 30 14% 20%;
+    --surface-primary: 24 12% 10%;
+    --surface-secondary: 26 12% 13%;
+    --surface-tertiary: 28 12% 24%;
 
-    --page-gradient-top: 27 26% 13%;
-    --page-gradient-end: 24 14% 7%;
+    --page-gradient-top: 28 24% 17%;
+    --page-gradient-end: 24 12% 10%;
     --print-paper: 37 25% 90%;
     --screenshot-mat: 38 22% 83%;
     --img-hairline: 32 100% 92%;
-    --nav-track: 30 15% 13%;
+    --nav-track: 28 12% 16%;
     --nav-muted: 34 14% 66%;
     --btn-primary-hover: 35 24% 82%;
   }
@@ -1166,6 +1166,40 @@ h4 {
   .about-photo-frame { padding-inline: 5%; }
 }
 
+/* Nav light/dark switch */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: 3.5rem;
+  height: 1.875rem;
+  padding: 0 0.4rem;
+  justify-content: space-between;
+  border-radius: 9999px;
+  background: hsl(var(--nav-muted) / 0.16);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
+  cursor: pointer;
+}
+.theme-switch__icon { color: hsl(var(--nav-muted)); }
+.theme-switch__knob {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: hsl(var(--surface-primary));
+  color: hsl(var(--text-primary));
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.1);
+  transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.theme-switch[aria-checked="true"] .theme-switch__knob { transform: translateX(1.625rem); }
+.dark .theme-switch { background: hsl(0 0% 0% / 0.3); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4); }
+.dark .theme-switch__knob { background: hsl(var(--text-primary)); color: hsl(var(--surface-primary)); }
+@media (prefers-reduced-motion: reduce) { .theme-switch__knob { transition: none; } }
+
 /* ---------- Dark mode (Fireside) ----------
    Theme follows the system setting until the visitor picks one with the nav
    toggle (src/hooks/use-theme.ts; index.html sets the class before first paint). */
@@ -1219,6 +1253,16 @@ html.dark { color-scheme: dark; }
   border: 1px solid hsl(var(--img-hairline) / 0.12);
   border-radius: 10px;
   box-shadow: 0 24px 40px -22px rgb(0 0 0 / 0.7);
+}
+
+/* Untagged images marked `mat` (white diagrams and screenshots in the older
+   case studies) get the same paper mat in dark mode only. */
+.dark .case-study-mat {
+  padding: 10px;
+  background-color: hsl(var(--screenshot-mat));
+  border-color: transparent;
+  border-radius: 14px;
+  box-shadow: 0 26px 44px -22px rgb(0 0 0 / 0.75);
 }
 
 /* Phone mock-ups: the frame is the edge, so only the shadow changes. */

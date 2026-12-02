@@ -49,6 +49,8 @@ type CaseStudyImageProps = {
   widthPercent?: string | number;
   /** Light border and soft shadow, for screenshots and diagrams. */
   screenshot?: boolean;
+  /** Dark mode only: a paper mat behind a light image that isn't tagged as a screenshot. */
+  mat?: boolean;
   /** "phone" wraps the image in a phone bezel instead of the plain outline. */
   frame?: "phone";
 };
@@ -120,11 +122,11 @@ const CaseStudyColumn = ({ side, children }: CaseStudyColumnProps) => (
   </div>
 );
 
-const CaseStudyImage = ({ src, alt, heightPercent, widthPercent, screenshot, frame }: CaseStudyImageProps) => (
+const CaseStudyImage = ({ src, alt, heightPercent, widthPercent, screenshot, mat, frame }: CaseStudyImageProps) => (
   <CaseStudyImageView
     module={{
       type: "image",
-      content: { src, alt, heightPercent, widthPercent, screenshot, frame },
+      content: { src, alt, heightPercent, widthPercent, screenshot, mat, frame },
     }}
   />
 );

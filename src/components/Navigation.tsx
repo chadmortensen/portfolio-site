@@ -254,15 +254,21 @@ const Navigation = () => {
           <span className="hidden min-[400px]:inline">Résumé</span>
           <Download size={14} aria-hidden="true" />
         </a>
+        {/* Light/dark switch: sun and moon sit in the track, the knob slides over the active one. */}
         <button
           type="button"
+          role="switch"
+          aria-checked={theme === "dark"}
+          aria-label="Dark mode"
           onClick={toggleTheme}
-          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          title={theme === "dark" ? "Light mode" : "Dark mode"}
           data-track-label={theme === "dark" ? "Nav theme: light" : "Nav theme: dark"}
-          className={`${itemClass} !px-2.5 text-[hsl(var(--nav-muted))] hover:text-text-primary`}
+          className="theme-switch relative z-10 ml-1 mr-0.5 focus-visible:outline-2 focus-visible:outline-accent-blue focus-visible:outline-offset-2"
         >
-          {theme === "dark" ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+          <Sun className="theme-switch__icon theme-switch__icon--sun" size={13} aria-hidden="true" />
+          <Moon className="theme-switch__icon theme-switch__icon--moon" size={13} aria-hidden="true" />
+          <span className="theme-switch__knob" aria-hidden="true">
+            {theme === "dark" ? <Moon size={13} /> : <Sun size={13} />}
+          </span>
         </button>
       </div>
     </nav>
