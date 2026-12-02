@@ -42,11 +42,9 @@ export const TeamSeatsDiagram = () => (
         </g>
       ))}
 
-      <path d="M158 200 H250 M250 106 V300 M250 106 H340 M250 300 H340" fill="none" stroke={line} strokeWidth={2} />
-
-      <circle cx={110} cy={200} r={48} fill={accent} />
+      <circle cx={140} cy={200} r={48} fill={accent} />
       <text
-        x={110}
+        x={140}
         y={214}
         textAnchor="middle"
         fontSize={38}
@@ -55,10 +53,10 @@ export const TeamSeatsDiagram = () => (
       >
         A
       </text>
-      <text x={110} y={284} textAnchor="middle" fontSize={22} fontWeight={500} fill={ink}>
+      <text x={140} y={284} textAnchor="middle" fontSize={22} fontWeight={500} fill={ink}>
         Adam
       </text>
-      <text x={110} y={308} textAnchor="middle" fontSize={16} fill={muted}>
+      <text x={140} y={308} textAnchor="middle" fontSize={16} fill={muted}>
         Staff designer · Lead
       </text>
 
