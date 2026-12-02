@@ -15,7 +15,7 @@
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background-image: linear-gradient(to bottom, hsl(35, 68%, 95%), hsl(0, 0%, 100%) 70%);
+  background-image: linear-gradient(to bottom, hsl(var(--page-gradient-top)), hsl(var(--page-gradient-end)) 70%);
   color: var(--cm-ink);
 }
 
@@ -63,8 +63,8 @@
 .cm-sub { margin: 0; color: var(--cm-muted); font-size: 0.95rem; line-height: 1.45; }
 .cm-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 /* Pill segmented control (Tailwind style: gray track, white raised selection) */
-.cm-seg { display: inline-flex; gap: 0.125rem; padding: 0.25rem; border-radius: 9999px; background: hsl(220 14% 96%); }
-.cm-seg button { font-size: 0.85rem; font-weight: 500; line-height: 1.25rem; padding: 0.3rem 0.9rem; border-radius: 9999px; color: hsl(220 9% 46%); background: transparent; transition: color 0.15s, background-color 0.15s, box-shadow 0.15s; }
+.cm-seg { display: inline-flex; gap: 0.125rem; padding: 0.25rem; border-radius: 9999px; background: hsl(var(--nav-track)); }
+.cm-seg button { font-size: 0.85rem; font-weight: 500; line-height: 1.25rem; padding: 0.3rem 0.9rem; border-radius: 9999px; color: hsl(var(--nav-muted)); background: transparent; transition: color 0.15s, background-color 0.15s, box-shadow 0.15s; }
 .cm-seg button:hover { color: var(--cm-ink); }
 .cm-seg button[aria-pressed="true"] { background: hsl(var(--surface-primary)); color: var(--cm-ink); box-shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06); }
 .cm-note { margin: 0; font-size: 0.8rem; color: var(--cm-muted); line-height: 1.45; }
@@ -209,7 +209,7 @@
 .cm-3d-slot { pointer-events: none; }
 .cm-3d-slot > div { opacity: var(--depth-o, 1); filter: blur(var(--depth-b, 0px)); }
 .cm-3d-slot > .cm-3d-theme { pointer-events: auto; }
-.cm-3d-era { font-size: 12px; font-weight: 600; color: var(--cm-ink); text-align: center; line-height: 1.2; text-shadow: 0 0 4px #fff, 0 0 4px #fff; }
+.cm-3d-era { font-size: 12px; font-weight: 600; color: var(--cm-ink); text-align: center; line-height: 1.2; text-shadow: 0 0 4px hsl(var(--surface-primary)), 0 0 4px hsl(var(--surface-primary)); }
 .cm-3d-era small { display: block; font-size: 10px; font-weight: 400; color: var(--cm-muted); }
 .cm-3d-theme {
   font-size: 12px; font-weight: 600; color: var(--cm-ink); background: hsl(var(--surface-primary));
@@ -218,7 +218,7 @@
 .cm-3d-theme.is-on { background: var(--cm-accent); border-color: var(--cm-accent); color: hsl(var(--surface-primary)); }
 .cm-3d-theme:focus-visible { outline: 2px solid var(--cm-accent); outline-offset: 2px; }
 .cm-3d-year { font-size: 10px; color: var(--cm-muted); }
-.cm-3d-label { font-size: 11px; color: var(--cm-ink); white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; display: none; }
+.cm-3d-label { font-size: 11px; color: var(--cm-ink); white-space: nowrap; text-shadow: 0 0 3px hsl(var(--surface-primary)), 0 0 3px hsl(var(--surface-primary)), 0 0 3px hsl(var(--surface-primary)); display: none; }
 .cm-3d-label.is-on, .cm-3d-label.is-hover { display: block; }
 .cm-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--cm-muted); }
 
@@ -340,4 +340,9 @@
 .is-entering .cm-br-leaf text { animation-delay: calc(var(--d, 0s) + 0.05s); }
 @media (prefers-reduced-motion: reduce) {
   .chad-mapped *, .cm-morph span { animation: none !important; }
+}
+
+.dark .chad-mapped {
+  --cm-faint: hsl(var(--nav-track));
+  --cm-node: hsl(32 8% 45%);
 }

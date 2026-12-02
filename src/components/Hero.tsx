@@ -679,7 +679,7 @@ const Hero = () => {
     </>
   );
   // Hero buttons use the site-wide .btn-shadow (a button-sized version of the case study card shadow).
-  const primaryButtonClass = "btn-shadow w-full rounded-[4rem] px-6 py-3 bg-text-primary text-surface-primary text-body hover:bg-swiss-gray transition-all duration-200 focus:outline-2 focus:outline-accent-blue focus:outline-offset-2";
+  const primaryButtonClass = "btn-shadow w-full rounded-[4rem] px-6 py-3 bg-text-primary text-surface-primary text-body hover:bg-[hsl(var(--btn-primary-hover))] transition-all duration-200 focus:outline-2 focus:outline-accent-blue focus:outline-offset-2";
   const secondaryButtonClass = "btn-shadow w-full rounded-[4rem] px-6 py-3 border border-swiss-light bg-surface-primary text-text-primary text-body transition-all duration-200 focus:outline-2 focus:outline-accent-blue focus:outline-offset-2";
 
   if (heroLayout !== "classic") {

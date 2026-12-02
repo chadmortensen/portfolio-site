@@ -122,7 +122,7 @@ main article figure figcaption * {
   font-size: 1rem !important;
   line-height: 1.4 !important;
   font-style: italic;
-  color: #666;
+  color: hsl(var(--text-secondary));
   margin-top: -1em !important;
 }
 
@@ -194,28 +194,68 @@ main article figure figcaption p {
     --surface-primary: 0 0% 100%;
     --surface-secondary: 40 100% 98%;
     --surface-tertiary: 0 0% 85%;
+
+    /* Page gradient, photo paper, nav pill and image edges. .dark sets the Fireside values. */
+    --page-gradient-top: 35 68% 95%;
+    --page-gradient-end: 0 0% 100%;
+    --print-paper: 45 67% 99%;
+    --screenshot-mat: 0 0% 100%;
+    --img-hairline: 0 0% 85%;
+    --nav-track: 220 14% 96%;
+    --nav-muted: 220 9% 46%;
+    --btn-primary-hover: 0 0% 15%;
   }
 
+  /* Dark mode: "Fireside", a warm charcoal. The cream page gradient becomes a
+     firelit brown that fades to near-black, with cream type and warm greys.
+     --swiss-charcoal and --swiss-gray stay dark: they are shadow and ink colors. */
   .dark {
-    --background: 0 0% 8%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 8%;
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 0 0% 98%;
+    --background: 24 14% 7%;
+    --foreground: 35 40% 92%;
+    --card: 26 14% 10%;
+    --card-foreground: 35 40% 92%;
+    --popover: 26 14% 10%;
+    --popover-foreground: 35 40% 92%;
+    --primary: 35 40% 92%;
+    --primary-foreground: 24 14% 7%;
+    --secondary: 30 15% 13%;
+    --secondary-foreground: 35 40% 92%;
+    --muted: 30 15% 13%;
+    --muted-foreground: 34 14% 66%;
+    --accent: 30 15% 13%;
+    --accent-foreground: 35 40% 92%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 35 40% 92%;
+    --border: 30 14% 20%;
+    --input: 30 14% 20%;
+    --ring: 212 77% 72%;
+
+    --swiss-charcoal: 0 0% 0%;
+    --swiss-medium: 31 9% 52%;
+    --swiss-light: 30 14% 20%;
+    --swiss-paper: 26 14% 10%;
+    --swiss-pure: 24 14% 7%;
+
+    --accent-blue: 212 77% 72%;
+    --accent-teal: 180 55% 55%;
+    --accent-orange: 26 64% 58%;
+    --accent-aqua: 195 85% 72%;
+
+    --text-primary: 35 40% 92%;
+    --text-secondary: 34 14% 66%;
+    --text-tertiary: 35 40% 92%;
+    --surface-primary: 24 14% 7%;
+    --surface-secondary: 26 14% 10%;
+    --surface-tertiary: 30 14% 20%;
+
+    --page-gradient-top: 27 26% 13%;
+    --page-gradient-end: 24 14% 7%;
+    --print-paper: 37 25% 90%;
+    --screenshot-mat: 38 22% 83%;
+    --img-hairline: 32 100% 92%;
+    --nav-track: 30 15% 13%;
+    --nav-muted: 34 14% 66%;
+    --btn-primary-hover: 35 24% 82%;
   }
 }
 
@@ -446,7 +486,7 @@ section.hero-framed {
    the hero and case studies each starting their own. Hero.tsx sets the class
    and --framed-gradient-end (the bottom of #case-studies). */
 html.hero-framed-active #main-content {
-  background-image: linear-gradient(to bottom, hsl(35, 68%, 95%), hsl(0, 0%, 100%));
+  background-image: linear-gradient(to bottom, hsl(var(--page-gradient-top)), hsl(var(--page-gradient-end)));
   background-repeat: no-repeat;
   background-size: 100% var(--framed-gradient-end, 200vh);
 }
@@ -527,7 +567,7 @@ html.hero-framed-active #main-content > #case-studies {
   position: relative;
   z-index: 1;
   padding: var(--print-edge) var(--print-edge) 0;
-  background-color: #fefdfa;
+  background-color: hsl(var(--print-paper));
   /* Same border and shadow as the case study cards (.case-study-slide). */
   border: 1px solid hsl(var(--swiss-light));
   border-radius: 10px;
@@ -856,7 +896,7 @@ h4 {
 }
 
 .bg-surface-secondary {
-  background-image: linear-gradient(to bottom, hsl(35, 68%, 95%), hsl(0, 0%, 100%));
+  background-image: linear-gradient(to bottom, hsl(var(--page-gradient-top)), hsl(var(--page-gradient-end)));
 }
 
 #main-content img,
@@ -1125,3 +1165,62 @@ h4 {
 @media (max-width: 1023px) {
   .about-photo-frame { padding-inline: 5%; }
 }
+
+/* ---------- Dark mode (Fireside) ----------
+   Theme follows the system setting until the visitor picks one with the nav
+   toggle (src/hooks/use-theme.ts; index.html sets the class before first paint). */
+html.dark { color-scheme: dark; }
+
+/* Tailwind Typography colors, so case study prose follows the tokens. */
+.dark .prose {
+  --tw-prose-body: hsl(var(--text-secondary));
+  --tw-prose-headings: hsl(var(--text-primary));
+  --tw-prose-lead: hsl(var(--text-secondary));
+  --tw-prose-links: hsl(var(--accent-blue));
+  --tw-prose-bold: hsl(var(--text-primary));
+  --tw-prose-counters: hsl(var(--text-secondary));
+  --tw-prose-bullets: hsl(var(--swiss-medium));
+  --tw-prose-hr: hsl(var(--border));
+  --tw-prose-quotes: hsl(var(--text-primary));
+  --tw-prose-quote-borders: hsl(var(--border));
+  --tw-prose-captions: hsl(var(--text-secondary));
+  --tw-prose-code: hsl(var(--text-primary));
+  --tw-prose-th-borders: hsl(var(--border));
+  --tw-prose-td-borders: hsl(var(--border));
+}
+
+/* Shadows need more weight to show on a dark page. */
+.dark .case-study-slide,
+.dark .nav-case-card { box-shadow: 0 22px 40px -24px rgb(0 0 0 / 0.75); }
+.dark .case-study-slide:hover,
+.dark .case-study-slide:has(.case-study-slide-link:focus-visible),
+.dark .nav-case-card[data-highlighted] { box-shadow: 0 30px 50px -22px rgb(0 0 0 / 0.85); }
+.dark .btn-shadow { box-shadow: 0 8px 16px -9px rgb(0 0 0 / 0.7); }
+.dark .btn-shadow:hover { box-shadow: 0 11px 20px -9px rgb(0 0 0 / 0.8); }
+.dark .case-study-gallery-arrow { background: hsl(var(--text-primary) / 0.08); }
+.dark .case-study-gallery-arrow:hover:not(:disabled) { background: hsl(var(--text-primary) / 0.16); }
+.dark .hero-print__paper { box-shadow: 0 26px 40px -18px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.3); }
+.dark .about-personal-photo { box-shadow: 0 18px 35px rgb(0 0 0 / 0.5), 0 3px 8px rgb(0 0 0 / 0.3); }
+
+/* Screenshots sit on a paper mat, like the hero print, so their white reads as paper. */
+.dark .case-study-screenshot {
+  padding: 10px;
+  background-color: hsl(var(--screenshot-mat));
+  border-color: transparent;
+  border-radius: 14px;
+  box-shadow: 0 26px 44px -22px rgb(0 0 0 / 0.75);
+}
+
+/* Photos (including the tilted photo in a photo stack): a faint light hairline only. */
+.dark .case-study-photo,
+.dark .case-study-photo-stack-photo .case-study-screenshot {
+  padding: 0;
+  background: none;
+  border: 1px solid hsl(var(--img-hairline) / 0.12);
+  border-radius: 10px;
+  box-shadow: 0 24px 40px -22px rgb(0 0 0 / 0.7);
+}
+
+/* Phone mock-ups: the frame is the edge, so only the shadow changes. */
+.dark .case-study-phone { filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.6)); }
+

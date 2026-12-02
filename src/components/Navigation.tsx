@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Download } from "lucide-react";
+import { ArrowRight, ChevronDown, Download, Moon, Sun } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useTheme } from "@/hooks/use-theme";
 import { navigateToSection } from "@/lib/section-navigation";
 import { RESUME_URL } from "@/lib/resume";
 import {
@@ -70,6 +71,7 @@ const Navigation = () => {
   const navigate = useNavigate();
   const isHome = location.pathname === "/";
   const isMobile = useIsMobile();
+  const { theme, toggleTheme } = useTheme();
   const [activeHref, setActiveHref] = useState<string | null>(isHome ? "#home" : null);
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
   const itemRefs = useRef<Record<string, HTMLElement | null>>({});
@@ -141,14 +143,14 @@ const Navigation = () => {
   };
 
   const colorFor = (href: string) =>
-    activeHref === href ? "text-text-primary" : "text-[hsl(220_9%_46%)] hover:text-text-primary";
+    activeHref === href ? "text-text-primary" : "text-[hsl(var(--nav-muted))] hover:text-text-primary";
 
   return (
     <nav
       aria-label="Main navigation"
       className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-[calc(1rem+env(safe-area-inset-top,0px))]"
     >
-      <div className="pointer-events-auto relative flex items-center gap-0.5 rounded-full bg-[hsl(220_14%_96%/0.85)] p-1 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl backdrop-saturate-150">
+      <div className="pointer-events-auto relative flex items-center gap-0.5 rounded-full bg-[hsl(var(--nav-track)/0.85)] p-1 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl backdrop-saturate-150">
         <span
           aria-hidden="true"
           className="absolute top-1 bottom-1 rounded-full bg-surface-primary shadow-[0_1px_3px_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.06)] transition-all duration-300 ease-out"
@@ -246,12 +248,22 @@ const Navigation = () => {
           rel="noopener"
           aria-label="Résumé (PDF, opens in a new tab)"
           data-track-label="Nav résumé PDF"
-          className={`${itemClass} text-[hsl(220_9%_46%)] hover:text-text-primary`}
+          className={`${itemClass} text-[hsl(var(--nav-muted))] hover:text-text-primary`}
         >
           {/* Icon only on narrow phones so the pill fits. */}
           <span className="hidden min-[400px]:inline">Résumé</span>
           <Download size={14} aria-hidden="true" />
         </a>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          title={theme === "dark" ? "Light mode" : "Dark mode"}
+          data-track-label={theme === "dark" ? "Nav theme: light" : "Nav theme: dark"}
+          className={`${itemClass} !px-2.5 text-[hsl(var(--nav-muted))] hover:text-text-primary`}
+        >
+          {theme === "dark" ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+        </button>
       </div>
     </nav>
   );

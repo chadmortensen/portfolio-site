@@ -39,7 +39,7 @@ export const CaseStudyImage = ({ module }: { module: CaseStudyModule }) => {
   };
   const imageClass = cn(
     "block w-full mx-auto cursor-zoom-in transition-opacity hover:opacity-90",
-    content.frame === "phone" ? "case-study-phone" : content.screenshot && "case-study-screenshot",
+    content.frame === "phone" ? "case-study-phone" : content.screenshot ? "case-study-screenshot" : "case-study-photo",
   );
   return (
     <Dialog>
@@ -72,7 +72,7 @@ export const CaseStudyTable = ({ module }: { module: CaseStudyModule }) => {
     <div className="space-y-4 overflow-x-auto">
       {content.title && <h3 className="text-title text-text-primary font-light">{content.title}</h3>}
       <Table>
-        {content.headers && <TableHeader><TableRow className="bg-gray-50">{content.headers.map((header, index) => <TableHead scope="col" key={index} className="font-semibold text-gray-900 py-4 px-6">{header}</TableHead>)}</TableRow></TableHeader>}
+        {content.headers && <TableHeader><TableRow className="bg-surface-secondary">{content.headers.map((header, index) => <TableHead scope="col" key={index} className="font-semibold text-gray-900 py-4 px-6">{header}</TableHead>)}</TableRow></TableHeader>}
         {content.rows && <TableBody>{content.rows.map((row, rowIndex) => <TableRow key={rowIndex}>{row.map((cell, cellIndex) => <TableCell key={cellIndex} className="py-4 px-6"><RichText html={cell} /></TableCell>)}</TableRow>)}</TableBody>}
       </Table>
     </div>

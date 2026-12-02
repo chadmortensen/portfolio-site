@@ -17,7 +17,7 @@ const Index = () => {
     document.title = "Chad Mortensen - Empathetic Design Leader";
   }, []);
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-surface-primary">
       <Navigation />
       <main id="main-content" tabIndex={-1}>
         <Hero />
