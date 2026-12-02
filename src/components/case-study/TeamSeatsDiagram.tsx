@@ -1,6 +1,6 @@
 /**
- * Walmart case study, "Assembling the Team": Adam plus four open seats,
- * grouped by where they came from. Drawn as SVG from theme tokens so it
+ * Walmart case study, "Assembling the Team": Adam plus the four designers
+ * who joined him, grouped by where they came from. Drawn as SVG from theme tokens so it
  * reads in light and dark mode without a paper mat.
  */
 const ink = "hsl(var(--foreground))";
@@ -8,15 +8,16 @@ const muted = "hsl(var(--muted-foreground))";
 const line = "hsl(var(--foreground) / 0.32)";
 const groupFill = "hsl(var(--foreground) / 0.035)";
 const groupStroke = "hsl(var(--border))";
+const seatFill = "hsl(var(--background))";
 const accent = "hsl(var(--accent-blue))";
 
-type Seat = { x: number; y: number; label: string };
+type Seat = { x: number; y: number; name: string; role: string };
 
 const seats: Seat[] = [
-  { x: 385, y: 106, label: "Designer" },
-  { x: 530, y: 106, label: "Designer" },
-  { x: 385, y: 300, label: "Contractor" },
-  { x: 530, y: 300, label: "Contractor" },
+  { x: 385, y: 98, name: "Ashley", role: "Designer" },
+  { x: 530, y: 98, name: "Kaushiki", role: "Designer" },
+  { x: 385, y: 294, name: "Alex", role: "Contractor" },
+  { x: 530, y: 294, name: "Juanfer", role: "Contractor" },
 ];
 
 const groups = [
@@ -30,7 +31,7 @@ export const TeamSeatsDiagram = () => (
       viewBox="0 0 640 400"
       className="block w-full h-auto"
       role="img"
-      aria-label="Registry design team: Adam, the lead, connected to two open designer seats borrowed from the Wedding Registry team and two open seats from the contractor pool."
+      aria-label="Registry design team: Adam, the lead, joined by Ashley and Kaushiki, designers borrowed from the Wedding Registry team, and Alex and Juanfer from the contractor pool."
       style={{ fontFamily: "'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
     >
       {groups.map((g) => (
@@ -60,15 +61,24 @@ export const TeamSeatsDiagram = () => (
         Staff designer · Lead
       </text>
 
-      {seats.map((s, i) => (
-        <g key={i}>
-          <circle cx={s.x} cy={s.y} r={36} fill="none" stroke={line} strokeWidth={2} strokeDasharray="6 6" />
-          <g transform={`translate(${s.x} ${s.y + 2})`} fill="none" stroke={line} strokeWidth={2.2} strokeLinecap="round">
-            <circle cx={0} cy={-8} r={8} />
-            <path d="M-14 16 a14 13 0 0 1 28 0" />
-          </g>
-          <text x={s.x} y={s.y + 66} textAnchor="middle" fontSize={17} fill={ink}>
-            {s.label}
+      {seats.map((s) => (
+        <g key={s.name}>
+          <circle cx={s.x} cy={s.y} r={34} fill={seatFill} stroke={line} strokeWidth={2} />
+          <text
+            x={s.x}
+            y={s.y + 10}
+            textAnchor="middle"
+            fontSize={28}
+            fill={ink}
+            style={{ fontFamily: "'Young Serif', Georgia, serif" }}
+          >
+            {s.name[0]}
+          </text>
+          <text x={s.x} y={s.y + 58} textAnchor="middle" fontSize={17} fontWeight={500} fill={ink}>
+            {s.name}
+          </text>
+          <text x={s.x} y={s.y + 78} textAnchor="middle" fontSize={14} fill={muted}>
+            {s.role}
           </text>
         </g>
       ))}
