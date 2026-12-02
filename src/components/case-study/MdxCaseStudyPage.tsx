@@ -8,6 +8,7 @@ import {
   CaseStudyTable as CaseStudyTableView,
 } from "./SectionLibrary";
 import { CaseStudyShell } from "./CaseStudyPage";
+import { TeamSeatsDiagram } from "./TeamSeatsDiagram";
 import type { CaseStudyModule, CaseStudySectionLayout } from "./types";
 
 type MdxComponents = Record<string, ComponentType<Record<string, unknown>>>;
@@ -223,6 +224,7 @@ const mdxComponents = {
   CaseStudyLink,
   CaseStudyQuote,
   CaseStudyTable,
+  TeamSeatsDiagram,
 } as unknown as MdxComponents;
 
 export const MdxCaseStudyPage = ({ title, subtitle, Content }: MdxCaseStudyPageProps) => (
