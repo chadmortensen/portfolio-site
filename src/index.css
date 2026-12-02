@@ -135,43 +135,43 @@ main article figure figcaption p {
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 0 0% 5%;
+    --foreground: 24 14% 7%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 5%;
+    --card-foreground: 24 14% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 5%;
+    --popover-foreground: 24 14% 7%;
 
-    --primary: 0 0% 5%;
+    --primary: 24 14% 7%;
     --primary-foreground: 0 0% 98%;
 
     --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 5%;
+    --secondary-foreground: 24 14% 7%;
 
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 40%;
 
     --accent: 0 0% 96%;
-    --accent-foreground: 0 0% 5%;
+    --accent-foreground: 24 14% 7%;
 
     --destructive: 0 75% 40%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 0 0% 90%;
     --input: 0 0% 90%;
-    --ring: 0 0% 5%;
+    --ring: 24 14% 7%;
 
     --radius: 0rem;
 
     --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 0 0% 5%;
-    --sidebar-primary: 0 0% 5%;
+    --sidebar-foreground: 24 14% 7%;
+    --sidebar-primary: 24 14% 7%;
     --sidebar-primary-foreground: 0 0% 98%;
     --sidebar-accent: 0 0% 96%;
-    --sidebar-accent-foreground: 0 0% 5%;
+    --sidebar-accent-foreground: 24 14% 7%;
     --sidebar-border: 0 0% 90%;
-    --sidebar-ring: 0 0% 5%;
+    --sidebar-ring: 24 14% 7%;
 
     /* Swiss Minimal Color Palette */
     --swiss-charcoal: 0 0% 8%;
@@ -188,9 +188,9 @@ main article figure figcaption p {
     --accent-aqua: 195 85% 70%;
 
     /* Functional Colors */
-    --text-primary: 0 0% 8%;
+    --text-primary: 24 14% 7%;
     --text-secondary: 0 0% 40%;
-    --text-tertiary: 0 0% 0%;
+    --text-tertiary: 24 14% 7%;
     --surface-primary: 0 0% 100%;
     --surface-secondary: 40 100% 98%;
     --surface-tertiary: 0 0% 85%;
@@ -203,7 +203,7 @@ main article figure figcaption p {
     --img-hairline: 0 0% 85%;
     --nav-track: 220 14% 96%;
     --nav-muted: 220 9% 46%;
-    --btn-primary-hover: 0 0% 15%;
+    --btn-primary-hover: 24 10% 18%;
   }
 
   /* Dark mode: "Fireside", a warm charcoal. The cream page gradient becomes a
