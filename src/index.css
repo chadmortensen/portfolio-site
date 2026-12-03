@@ -195,7 +195,7 @@ main article figure figcaption p {
     --surface-secondary: 40 100% 98%;
     --surface-tertiary: 0 0% 85%;
 
-    /* Page gradient, photo paper, nav pill and image edges. .dark sets the Fireside values. */
+    /* Page gradient, photo paper, nav pill and image edges. .dark sets the Portland Night values. */
     --page-gradient-top: 35 68% 95%;
     --page-gradient-end: 0 0% 100%;
     --print-paper: 45 67% 99%;
@@ -206,10 +206,12 @@ main article figure figcaption p {
     --btn-primary-hover: 24 10% 18%;
   }
 
-  /* Dark mode: "Fireside", a warm charcoal. The cream page gradient becomes a
-     firelit brown that fades to near-black, with cream type and warm greys.
+  /* "Fireside", the first dark palette: a warm charcoal where the cream page
+     gradient becomes a firelit brown. Parked, not in use: Portland Night below
+     is the dark mode now. To bring Fireside back, add the "fireside" class next
+     to "dark" on <html> (or rename this selector back to .dark).
      --swiss-charcoal and --swiss-gray stay dark: they are shadow and ink colors. */
-  .dark {
+  .dark.fireside {
     --background: 24 12% 10%;
     --foreground: 35 40% 92%;
     --card: 26 12% 13%;
@@ -258,12 +260,12 @@ main article figure figcaption p {
     --btn-primary-hover: 35 24% 82%;
   }
 
-  /* Holiday: "Portland Night", a deep blue slate with cool white type, aqua links
-     and the orange rule as a warm counterpoint. Always paired with .dark, so the
-     dark image treatments (paper mat, hairlines, shadows) carry over; only the
-     palette changes. Lifted one step from the mockup, like Fireside. Snow is
-     drawn by src/components/HolidaySnow.tsx. */
-  .dark.holiday {
+  /* Dark mode: "Portland Night", a deep blue slate with cool white type, aqua
+     links and the orange rule as a warm counterpoint. Lifted one step from the
+     mockup. In the holiday season (Nov 20 - Jan 6) <html> also gets .holiday and
+     src/components/HolidaySnow.tsx adds faint snow. */
+  .dark {
+    --swiss-charcoal: 0 0% 0%;
     --background: 215 28% 11%;
     --foreground: 213 33% 94%;
     --card: 214 26% 14%;
@@ -1220,8 +1222,7 @@ h4 {
 }
 
 /* Nav theme switch: a radio group. Icons sit in the track at fixed slots and the
-   knob slides to the active slot (--theme-pos, set in Navigation.tsx). In the
-   holiday season a third slot (snowflake) widens the track by one step. */
+   knob slides to the active slot (--theme-pos, set in Navigation.tsx). */
 .theme-switch {
   --switch-knob: 1.5rem;
   --switch-step: 1.625rem;
@@ -1236,7 +1237,6 @@ h4 {
   background: hsl(var(--nav-muted) / 0.16);
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
 }
-.theme-switch--three { --switch-slots: 3; }
 .theme-switch__option {
   position: absolute;
   top: var(--switch-inset);
@@ -1252,7 +1252,6 @@ h4 {
 }
 .theme-switch__option:hover { color: hsl(var(--text-primary)); }
 .theme-switch__option:nth-of-type(2) { left: calc(var(--switch-inset) + var(--switch-step)); }
-.theme-switch__option:nth-of-type(3) { left: calc(var(--switch-inset) + var(--switch-step) * 2); }
 .theme-switch__knob {
   position: absolute;
   top: var(--switch-inset);
@@ -1275,22 +1274,11 @@ h4 {
 /* Phones: a bigger switch to match the 44px-tall nav items; each slot's hit area extends to 44px tall. */
 @media (max-width: 639px) {
   .theme-switch { --switch-knob: 1.875rem; --switch-step: 1.5rem; }
-  .theme-switch--three { --switch-step: 1.375rem; }
-  /* The three-slot switch is 20px wider, so nav items give back 2px a side. */
-  .nav-pill--three .nav-item { padding-inline: 0.5rem; }
-}
-@media (max-width: 374px) {
-  .nav-pill--three .nav-item { padding-inline: 0.375rem; }
-}
-@media (max-width: 359px) {
-  .nav-pill--three .nav-item { padding-inline: 0.25rem; }
-}
-@media (max-width: 639px) {
   .theme-switch__option::before { content: ""; position: absolute; inset: -0.4375rem 0; }
   .theme-switch svg { width: 15px; height: 15px; }
 }
 
-/* ---------- Dark mode (Fireside) ----------
+/* ---------- Dark mode (Portland Night) ----------
    Theme follows the system setting until the visitor picks one with the nav
    toggle (src/hooks/use-theme.ts; index.html sets the class before first paint). */
 html.dark { color-scheme: dark; }

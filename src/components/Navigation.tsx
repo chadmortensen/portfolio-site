@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { ArrowRight, ChevronDown, Moon, Snowflake, Sun } from "lucide-react";
+import { ArrowRight, ChevronDown, Moon, Sun } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTheme, type Theme } from "@/hooks/use-theme";
@@ -63,30 +63,20 @@ const caseStudies = [
 ];
 
 const itemClass =
-  "nav-item relative z-10 flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[0.9375rem] font-medium leading-6 max-[374px]:px-2 max-[374px]:text-[0.875rem] max-[359px]:px-1.5 sm:px-4 sm:py-1.5 sm:text-[0.95rem] sm:leading-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent-blue focus-visible:outline-offset-2";
+  "relative z-10 flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[0.9375rem] font-medium leading-6 max-[374px]:px-2 max-[374px]:text-[0.875rem] max-[359px]:px-1.5 sm:px-4 sm:py-1.5 sm:text-[0.95rem] sm:leading-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent-blue focus-visible:outline-offset-2";
 
 const THEME_OPTIONS: { value: Theme; label: string; Icon: typeof Sun }[] = [
   { value: "light", label: "Light", Icon: Sun },
   { value: "dark", label: "Dark", Icon: Moon },
-  { value: "holiday", label: "Holiday", Icon: Snowflake },
 ];
 
 /**
- * Theme switch in the nav pill: sun and moon (plus a snowflake in the holiday
- * season) sit in the track, and the knob slides over the active one. It is a
- * radio group, so each icon is its own target and arrow keys move between them.
+ * Theme switch in the nav pill: sun and moon sit in the track, and the knob
+ * slides over the active one. It is a radio group, so each icon is its own
+ * target and arrow keys move between them.
  */
-const ThemeSwitch = ({
-  theme,
-  onChange,
-  withHoliday,
-}: {
-  theme: Theme;
-  onChange: (theme: Theme) => void;
-  withHoliday: boolean;
-}) => {
-  const options = withHoliday ? THEME_OPTIONS : THEME_OPTIONS.slice(0, 2);
-  // Out of season a saved "holiday" theme shows as dark (index.html swaps it).
+const ThemeSwitch = ({ theme, onChange }: { theme: Theme; onChange: (theme: Theme) => void }) => {
+  const options = THEME_OPTIONS;
   const activeIndex = Math.max(0, options.findIndex((option) => option.value === theme));
   const ActiveIcon = options[activeIndex].Icon;
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -104,7 +94,7 @@ const ThemeSwitch = ({
     <div
       role="radiogroup"
       aria-label="Color theme"
-      className={`theme-switch relative z-10 ml-1 mr-0.5${withHoliday ? " theme-switch--three" : ""}`}
+      className="theme-switch relative z-10 ml-1 mr-0.5"
       style={{ "--theme-pos": activeIndex } as CSSProperties}
       onKeyDown={onKeyDown}
     >
@@ -116,7 +106,7 @@ const ThemeSwitch = ({
           role="radio"
           aria-checked={index === activeIndex}
           aria-label={label}
-          title={value === "holiday" ? "Holiday theme" : `${label} mode`}
+          title={`${label} mode`}
           tabIndex={index === activeIndex ? 0 : -1}
           onClick={() => onChange(value)}
           data-track-label={`Nav theme: ${value}`}
@@ -137,7 +127,7 @@ const Navigation = () => {
   const navigate = useNavigate();
   const isHome = location.pathname === "/";
   const isMobile = useIsMobile();
-  const { theme, setTheme, holidayAvailable } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [activeHref, setActiveHref] = useState<string | null>(isHome ? "#home" : null);
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
   const itemRefs = useRef<Record<string, HTMLElement | null>>({});
@@ -216,7 +206,7 @@ const Navigation = () => {
       aria-label="Main navigation"
       className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 sm:px-4 pt-[calc(1rem+env(safe-area-inset-top,0px))]"
     >
-      <div className={`pointer-events-auto relative flex items-center gap-0.5${holidayAvailable ? " nav-pill--three" : ""} rounded-full bg-[hsl(var(--nav-track)/0.85)] p-1 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl backdrop-saturate-150`}>
+      <div className={`pointer-events-auto relative flex items-center gap-0.5 rounded-full bg-[hsl(var(--nav-track)/0.85)] p-1 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl backdrop-saturate-150`}>
         <span
           aria-hidden="true"
           className="absolute top-1 bottom-1 rounded-full bg-surface-primary shadow-[0_1px_3px_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.06)] transition-all duration-300 ease-out"
@@ -314,7 +304,7 @@ const Navigation = () => {
             </button>
           )
         )}
-        <ThemeSwitch theme={theme} onChange={setTheme} withHoliday={holidayAvailable} />
+        <ThemeSwitch theme={theme} onChange={setTheme} />
       </div>
     </nav>
   );

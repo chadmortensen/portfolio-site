@@ -345,5 +345,5 @@
 
 .dark .chad-mapped {
   --cm-faint: hsl(var(--nav-track));
-  --cm-node: hsl(32 8% 45%);
+  --cm-node: hsl(213 10% 45%);
 }

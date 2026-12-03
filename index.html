@@ -5,27 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
 
-    <!-- Theme before first paint: ?theme= preview, else a saved choice from the nav switch,
-         else the system setting. Holiday (Nov 20 - Jan 6, or ?theme=holiday) adds .holiday on top of .dark.
-         Keep the "theme" key and the season window in sync with src/hooks/use-theme.ts. -->
+    <!-- Theme before first paint: ?theme=light|dark preview, else a saved choice from the nav
+         switch, else the system setting. Dark mode also gets .holiday (faint snow) Nov 20 - Jan 6,
+         or any time with ?snow=1. Keep the "theme" key and the season window in sync with
+         src/hooks/use-theme.ts. -->
     <script>
       (function () {
         var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
-        var theme = mq && mq.matches ? "dark" : "light";
-        var preview = null;
+        var dark = !!(mq && mq.matches);
+        var params = null;
         try {
-          preview = new URLSearchParams(location.search).get("theme");
+          params = new URLSearchParams(location.search);
           var saved = localStorage.getItem("theme");
-          if (saved === "light" || saved === "dark" || saved === "holiday") theme = saved;
+          if (saved) dark = saved === "dark" || saved === "holiday";
         } catch (e) {}
-        if (preview === "light" || preview === "dark" || preview === "holiday") theme = preview;
+        var preview = params && params.get("theme");
+        if (preview === "light" || preview === "dark") dark = preview === "dark";
         var d = new Date(), m = d.getMonth(), day = d.getDate();
         var season = (m === 10 && day >= 20) || m === 11 || (m === 0 && day <= 6);
-        if (theme === "holiday" && !season && preview !== "holiday") theme = "dark";
         var root = document.documentElement;
-        root.classList.toggle("dark", theme !== "light");
-        root.classList.toggle("holiday", theme === "holiday");
-        root.style.colorScheme = theme === "light" ? "light" : "dark";
+        root.classList.toggle("dark", dark);
+        root.classList.toggle("holiday", dark && (season || (params && params.get("snow") === "1")));
+        root.style.colorScheme = dark ? "dark" : "light";
       })();
     </script>
     

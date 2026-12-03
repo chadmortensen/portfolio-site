@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Faint snow for the Holiday theme. One fixed canvas under the nav, drawn only
- * while <html> has the .holiday class. Flakes fade out as they fall toward the
- * bottom of the page gradient (--framed-gradient-end on the home page, about one
- * screen elsewhere), and nothing is drawn once you scroll past it.
+ * Faint snow for dark mode in the holiday season. One fixed canvas under the nav,
+ * drawn only while <html> has the .holiday class (see use-theme.ts). Flakes fade
+ * out as they fall toward the bottom of the page gradient (--framed-gradient-end
+ * on the home page, about one screen elsewhere), and nothing is drawn once you
+ * scroll past it.
  *
  * Kept light: one canvas, at most 90 flakes, device pixel ratio capped at 2,
  * paused when the tab is hidden or the gradient is off screen. With
