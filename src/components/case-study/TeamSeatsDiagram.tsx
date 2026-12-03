@@ -14,50 +14,50 @@ const accent = "hsl(var(--accent-blue))";
 type Seat = { x: number; y: number; name: string; role: string };
 
 const seats: Seat[] = [
-  { x: 385, y: 98, name: "Ashley", role: "Designer" },
-  { x: 530, y: 98, name: "Kaushiki", role: "Designer" },
-  { x: 385, y: 294, name: "Alex", role: "Contractor" },
-  { x: 530, y: 294, name: "Juanfer", role: "Contractor" },
+  { x: 125, y: 318, name: "Ashley", role: "Designer" },
+  { x: 275, y: 318, name: "Kaushiki", role: "Designer" },
+  { x: 125, y: 530, name: "Alex", role: "Contractor" },
+  { x: 275, y: 530, name: "Juanfer", role: "Contractor" },
 ];
 
 const groups = [
-  { y: 18, tag: "BORROWED · WEDDING REGISTRY" },
-  { y: 214, tag: "CONTRACTOR POOL" },
+  { y: 230, tag: "BORROWED · WEDDING REGISTRY" },
+  { y: 442, tag: "CONTRACTOR POOL" },
 ];
 
 export const TeamSeatsDiagram = () => (
   <figure className="not-prose my-0">
     <svg
-      viewBox="0 0 640 400"
-      className="block w-full h-auto"
+      viewBox="0 0 400 640"
+      className="block w-full h-auto mx-auto max-w-[440px]"
       role="img"
       aria-label="Registry design team: Adam, the lead, joined by Ashley and Kaushiki, designers borrowed from the Wedding Registry team, and Alex and Juanfer from the contractor pool."
       style={{ fontFamily: "'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
     >
       {groups.map((g) => (
         <g key={g.tag}>
-          <rect x={290} y={g.y} width={330} height={168} rx={18} fill={groupFill} stroke={groupStroke} />
-          <text x={312} y={g.y + 30} fontSize={13} letterSpacing="0.1em" fill={muted}>
+          <rect x={10} y={g.y} width={380} height={188} rx={18} fill={groupFill} stroke={groupStroke} />
+          <text x={200} y={g.y + 32} textAnchor="middle" fontSize={13} letterSpacing="0.1em" fill={muted}>
             {g.tag}
           </text>
         </g>
       ))}
 
-      <circle cx={140} cy={200} r={48} fill={accent} />
+      <circle cx={200} cy={74} r={54} fill={accent} />
       <text
-        x={140}
-        y={214}
+        x={200}
+        y={89}
         textAnchor="middle"
-        fontSize={38}
+        fontSize={42}
         fill="hsl(var(--background))"
         style={{ fontFamily: "'Young Serif', Georgia, serif" }}
       >
         A
       </text>
-      <text x={140} y={284} textAnchor="middle" fontSize={22} fontWeight={500} fill={ink}>
+      <text x={200} y={160} textAnchor="middle" fontSize={22} fontWeight={500} fill={ink}>
         Adam
       </text>
-      <text x={140} y={308} textAnchor="middle" fontSize={16} fill={muted}>
+      <text x={200} y={185} textAnchor="middle" fontSize={16} fill={muted}>
         Staff designer · Lead
       </text>
 
