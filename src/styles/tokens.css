@@ -225,7 +225,7 @@
   --focus-ring: var(--color-stone-5);
   --status-danger: var(--color-red-40);
   --page-gradient-top: var(--color-cream-95);
-  --photo-print-paper: var(--color-cream-95);
+  --photo-print-paper: var(--color-neutral-100);
   --photo-screenshot-mat: var(--color-neutral-100);
   --photo-hairline: var(--color-neutral-85);
   --photo-placeholder: var(--color-neutral-15);

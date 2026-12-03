@@ -233,7 +233,7 @@
   "photo": {
     "print-paper": {
       "$type": "color",
-      "$value": "{color.cream.95}",
+      "$value": "{color.neutral.100}",
       "$extensions": {
         "site.cssAliases": [
           "print-paper"
