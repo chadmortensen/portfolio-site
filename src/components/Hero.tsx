@@ -699,7 +699,7 @@ const Hero = () => {
               <h1 className="text-display">
                 Chad Mortensen
               </h1>
-              <MarkerStroke className="hero-framed__rule h-[0.8rem] w-[11rem]" />
+              <MarkerStroke className="hero-framed__rule h-[0.8rem] w-[22rem] max-w-full" />
               <p className="hero-subhead">
                 {heroSubhead}
               </p>
@@ -793,7 +793,7 @@ const Hero = () => {
             <h1 className="text-display">
               Chad Mortensen
             </h1>
-            <MarkerStroke className="mx-auto h-[0.8rem] w-[11rem]" />
+            <MarkerStroke className="mx-auto h-[0.8rem] w-[22rem] max-w-full" />
             <p className="hero-subhead mx-auto max-w-xxl">
               I build teams. Ship products. <br />
               Stay calm when it gets messy.
