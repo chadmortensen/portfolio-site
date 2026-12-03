@@ -43,3 +43,10 @@ semantic names. The aliases go away as step 2 of the design system plan cleans u
 the code.
 
 The Chad Mapped page's own `--cm-*` variables are not tokens yet.
+
+## Figma
+
+The same tokens are Figma variables and styles in the
+[Portfolio Design System](https://www.figma.com/design/wYGC0aiDXKccXIW5X8llkf) library.
+`design-system/figma-map.md` says which Figma part is which token or component. When you add or
+rename a token, change it in Figma too.

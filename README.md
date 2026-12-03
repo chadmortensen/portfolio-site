@@ -16,7 +16,7 @@ The portfolio is also a working product: responsive, content-driven, and built t
 - Career experience spanning Brightside Health, Etsy, Walmart, and Sam’s Club
 - Leadership principles and the value design can bring across an organization
 - A weather-aware hero that adapts its imagery to current conditions in Portland, Oregon
-- A reusable case-study component library and portfolio design system
+- A reusable case-study component library and portfolio design system, mirrored in a [Figma library](https://www.figma.com/design/wYGC0aiDXKccXIW5X8llkf) (see `design-system/figma-map.md`)
 - A local-only MDX editor for updating case-study content
 - An interactive UX tip generator
 
