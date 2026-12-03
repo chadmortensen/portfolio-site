@@ -2,15 +2,15 @@
   "text": {
     "primary": {
       "$type": "color",
-      "$value": "{color.stone.92}"
+      "$value": "{color.stone.90}"
     },
     "secondary": {
       "$type": "color",
-      "$value": "{color.stone.66}"
+      "$value": "{color.stone.65}"
     },
     "muted": {
       "$type": "color",
-      "$value": "{color.stone.52}"
+      "$value": "{color.stone.50}"
     },
     "on-primary": {
       "$type": "color",
@@ -18,7 +18,7 @@
     },
     "on-danger": {
       "$type": "color",
-      "$value": "{color.stone.92}"
+      "$value": "{color.stone.90}"
     },
     "on-image": {
       "$type": "color",
@@ -32,19 +32,19 @@
     },
     "raised": {
       "$type": "color",
-      "$value": "{color.stone.13}"
+      "$value": "{color.stone.15}"
     },
     "subtle": {
       "$type": "color",
-      "$value": "{color.stone.16}"
+      "$value": "{color.stone.15}"
     },
     "tint": {
       "$type": "color",
-      "$value": "{color.stone.13}"
+      "$value": "{color.stone.15}"
     },
     "paper": {
       "$type": "color",
-      "$value": "{color.stone.13}"
+      "$value": "{color.stone.15}"
     },
     "scrim": {
       "$type": "color",
@@ -54,11 +54,11 @@
   "border": {
     "default": {
       "$type": "color",
-      "$value": "{color.stone.24}"
+      "$value": "{color.stone.25}"
     },
     "strong": {
       "$type": "color",
-      "$value": "{color.stone.24}"
+      "$value": "{color.stone.25}"
     },
     "on-image": {
       "$type": "color",
@@ -78,7 +78,7 @@
   "accent": {
     "link": {
       "$type": "color",
-      "$value": "{color.blue.72}"
+      "$value": "{color.blue.70}"
     },
     "teal": {
       "$type": "color",
@@ -86,17 +86,17 @@
     },
     "orange": {
       "$type": "color",
-      "$value": "{color.orange.58}"
+      "$value": "{color.orange.60}"
     },
     "aqua": {
       "$type": "color",
-      "$value": "{color.cyan.72}"
+      "$value": "{color.cyan.70}"
     }
   },
   "focus": {
     "ring": {
       "$type": "color",
-      "$value": "{color.blue.72}"
+      "$value": "{color.blue.70}"
     }
   },
   "status": {
@@ -108,7 +108,7 @@
   "page": {
     "gradient-top": {
       "$type": "color",
-      "$value": "{color.stone.17}"
+      "$value": "{color.stone.15}"
     }
   },
   "photo": {
@@ -118,35 +118,35 @@
     },
     "screenshot-mat": {
       "$type": "color",
-      "$value": "{color.stone.83}"
+      "$value": "{color.stone.85}"
     },
     "hairline": {
       "$type": "color",
-      "$value": "{color.cream.92}"
+      "$value": "{color.cream.90}"
     },
     "placeholder": {
       "$type": "color",
-      "$value": "{color.neutral.16}"
+      "$value": "{color.neutral.15}"
     },
     "caption-ink": {
       "$type": "color",
-      "$value": "{color.slate.19}"
+      "$value": "{color.slate.20}"
     }
   },
   "nav": {
     "track": {
       "$type": "color",
-      "$value": "{color.stone.16}"
+      "$value": "{color.stone.15}"
     },
     "muted": {
       "$type": "color",
-      "$value": "{color.stone.66}"
+      "$value": "{color.stone.65}"
     }
   },
   "button": {
     "primary-hover": {
       "$type": "color",
-      "$value": "{color.stone.82}"
+      "$value": "{color.stone.80}"
     }
   },
   "shadow": {

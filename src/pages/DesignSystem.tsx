@@ -213,7 +213,7 @@ const Foundations = () => {
       <DocSection
         id="palette"
         title="Palette"
-        description="The raw colors (primitives), nine families with a full ramp each. A step's number is its lightness, from 0 (black) to 100 (white). Steps with a dot are the original colors the site uses; the others fill out the ramp. Components never use these directly; semantic tokens point at them."
+        description="The raw colors (primitives), nine families with a full ramp each. A step's number is its lightness, from 0 (black) to 100 (white). Steps with a dot are the ones the semantic tokens use; the others fill out the ramp. Components never use these directly; semantic tokens point at them."
       >
         <div className="space-y-5">
           {paletteFamilies.map(({ family, steps }) => (

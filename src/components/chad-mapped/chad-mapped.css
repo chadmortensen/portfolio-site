@@ -6,8 +6,8 @@
   --cm-ink: hsl(var(--text-primary));
   --cm-muted: hsl(var(--text-secondary));
   --cm-line: hsl(var(--swiss-light));
-  --cm-faint: hsl(var(--color-neutral-94));
-  --cm-node: hsl(var(--color-neutral-62));
+  --cm-faint: hsl(var(--color-neutral-95));
+  --cm-node: hsl(var(--color-neutral-60));
   --cm-accent: hsl(var(--accent-blue));
   --cm-card: hsl(var(--surface-primary) / 0.94);
   --cm-radius: 0.75rem;

@@ -2,23 +2,23 @@
   "text": {
     "primary": {
       "$type": "color",
-      "$value": "{color.slate.94}"
+      "$value": "{color.slate.95}"
     },
     "secondary": {
       "$type": "color",
-      "$value": "{color.slate.68}"
+      "$value": "{color.slate.70}"
     },
     "muted": {
       "$type": "color",
-      "$value": "{color.slate.52}"
+      "$value": "{color.slate.50}"
     },
     "on-primary": {
       "$type": "color",
-      "$value": "{color.slate.11}"
+      "$value": "{color.slate.10}"
     },
     "on-danger": {
       "$type": "color",
-      "$value": "{color.slate.94}"
+      "$value": "{color.slate.95}"
     },
     "on-image": {
       "$type": "color",
@@ -28,23 +28,23 @@
   "surface": {
     "page": {
       "$type": "color",
-      "$value": "{color.slate.11}"
+      "$value": "{color.slate.10}"
     },
     "raised": {
       "$type": "color",
-      "$value": "{color.slate.14}"
+      "$value": "{color.slate.15}"
     },
     "subtle": {
       "$type": "color",
-      "$value": "{color.slate.18}"
+      "$value": "{color.slate.20}"
     },
     "tint": {
       "$type": "color",
-      "$value": "{color.slate.14}"
+      "$value": "{color.slate.15}"
     },
     "paper": {
       "$type": "color",
-      "$value": "{color.slate.14}"
+      "$value": "{color.slate.15}"
     },
     "scrim": {
       "$type": "color",
@@ -54,11 +54,11 @@
   "border": {
     "default": {
       "$type": "color",
-      "$value": "{color.slate.26}"
+      "$value": "{color.slate.25}"
     },
     "strong": {
       "$type": "color",
-      "$value": "{color.slate.26}"
+      "$value": "{color.slate.25}"
     },
     "on-image": {
       "$type": "color",
@@ -78,25 +78,25 @@
   "accent": {
     "link": {
       "$type": "color",
-      "$value": "{color.cyan.72}"
+      "$value": "{color.cyan.70}"
     },
     "teal": {
       "$type": "color",
-      "$value": "{color.teal.58}"
+      "$value": "{color.teal.60}"
     },
     "orange": {
       "$type": "color",
-      "$value": "{color.orange.63}"
+      "$value": "{color.orange.65}"
     },
     "aqua": {
       "$type": "color",
-      "$value": "{color.cyan.76}"
+      "$value": "{color.cyan.75}"
     }
   },
   "focus": {
     "ring": {
       "$type": "color",
-      "$value": "{color.cyan.72}"
+      "$value": "{color.cyan.70}"
     }
   },
   "status": {
@@ -114,39 +114,39 @@
   "photo": {
     "print-paper": {
       "$type": "color",
-      "$value": "{color.slate.92}"
+      "$value": "{color.slate.90}"
     },
     "screenshot-mat": {
       "$type": "color",
-      "$value": "{color.slate.84}"
+      "$value": "{color.slate.85}"
     },
     "hairline": {
       "$type": "color",
-      "$value": "{color.blue.89}"
+      "$value": "{color.blue.90}"
     },
     "placeholder": {
       "$type": "color",
-      "$value": "{color.neutral.16}"
+      "$value": "{color.neutral.15}"
     },
     "caption-ink": {
       "$type": "color",
-      "$value": "{color.slate.19}"
+      "$value": "{color.slate.20}"
     }
   },
   "nav": {
     "track": {
       "$type": "color",
-      "$value": "{color.slate.18}"
+      "$value": "{color.slate.20}"
     },
     "muted": {
       "$type": "color",
-      "$value": "{color.slate.68}"
+      "$value": "{color.slate.70}"
     }
   },
   "button": {
     "primary-hover": {
       "$type": "color",
-      "$value": "{color.slate.82}"
+      "$value": "{color.slate.80}"
     }
   },
   "shadow": {

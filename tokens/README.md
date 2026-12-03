@@ -5,7 +5,7 @@ The single source for the site's colors, type, shadows, radius and spacing. File
 
 | File | Tier | What's in it |
 | --- | --- | --- |
-| `primitives.json` | Primitives | Raw values with no meaning: the color palette: nine families (neutral, slate, stone, cream, blue, cyan, teal, orange, red), each a full ramp named by lightness, e.g. `color.slate.11`. Steps marked `site.generated` fill out a ramp; the rest are colors the site uses, radius, font family, spacing |
+| `primitives.json` | Primitives | Raw values with no meaning: the color palette: nine families (neutral, slate, stone, cream, blue, cyan, teal, orange, red), each a ramp in steps of 5 lightness (5 to 95; neutral runs 0 to 100), e.g. `color.slate.15`. Use only these steps. Steps marked `site.generated` aren't used by any semantic token yet, radius, font family, spacing |
 | `semantic/light.json` | Semantic | What each color is for (`text.primary`, `surface.page`, `border.default`, `accent.link`, ...), pointing at primitives |
 | `semantic/dark.json` | Semantic | The same tokens for dark mode (Portland Night) |
 | `semantic/fireside.json` | Semantic | The same tokens for the Fireside dark palette |

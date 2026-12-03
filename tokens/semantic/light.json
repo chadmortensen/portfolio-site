@@ -2,7 +2,7 @@
   "text": {
     "primary": {
       "$type": "color",
-      "$value": "{color.stone.7}",
+      "$value": "{color.stone.5}",
       "$description": "Body copy, headings and most foreground text.",
       "$extensions": {
         "site.cssAliases": [
@@ -38,7 +38,7 @@
     },
     "on-primary": {
       "$type": "color",
-      "$value": "{color.neutral.98}",
+      "$value": "{color.neutral.100}",
       "$description": "Text on a primary (filled) button.",
       "$extensions": {
         "site.cssAliases": [
@@ -48,7 +48,7 @@
     },
     "on-danger": {
       "$type": "color",
-      "$value": "{color.neutral.98}",
+      "$value": "{color.neutral.100}",
       "$description": "Text on a danger surface.",
       "$extensions": {
         "site.cssAliases": [
@@ -89,7 +89,7 @@
     },
     "subtle": {
       "$type": "color",
-      "$value": "{color.neutral.96}",
+      "$value": "{color.neutral.95}",
       "$description": "Quiet fills: secondary buttons, muted panels, hover states.",
       "$extensions": {
         "site.cssAliases": [
@@ -101,7 +101,7 @@
     },
     "tint": {
       "$type": "color",
-      "$value": "{color.cream.98}",
+      "$value": "{color.cream.95}",
       "$description": "The warm tinted section background.",
       "$extensions": {
         "site.cssAliases": [
@@ -111,7 +111,7 @@
     },
     "paper": {
       "$type": "color",
-      "$value": "{color.neutral.98}",
+      "$value": "{color.neutral.100}",
       "$description": "Off-white paper panels.",
       "$extensions": {
         "site.cssAliases": [
@@ -167,7 +167,7 @@
     },
     "shadow": {
       "$type": "color",
-      "$value": "{color.neutral.8}",
+      "$value": "{color.neutral.10}",
       "$description": "Shadow and overlay color.",
       "$extensions": {
         "site.cssAliases": [
@@ -203,7 +203,7 @@
   "focus": {
     "ring": {
       "$type": "color",
-      "$value": "{color.stone.7}",
+      "$value": "{color.stone.5}",
       "$description": "Focus ring on form controls.",
       "$extensions": {
         "site.cssAliases": [
@@ -233,7 +233,7 @@
   "photo": {
     "print-paper": {
       "$type": "color",
-      "$value": "{color.cream.99}",
+      "$value": "{color.cream.95}",
       "$extensions": {
         "site.cssAliases": [
           "print-paper"
@@ -260,29 +260,29 @@
     },
     "placeholder": {
       "$type": "color",
-      "$value": "{color.neutral.16}",
+      "$value": "{color.neutral.15}",
       "$description": "Background behind a photo while it loads."
     },
     "caption-ink": {
       "$type": "color",
-      "$value": "{color.slate.19}",
+      "$value": "{color.slate.20}",
       "$description": "Marker ink for the handwritten photo caption."
     }
   },
   "nav": {
     "track": {
       "$type": "color",
-      "$value": "{color.slate.96}"
+      "$value": "{color.slate.95}"
     },
     "muted": {
       "$type": "color",
-      "$value": "{color.slate.46}"
+      "$value": "{color.slate.45}"
     }
   },
   "button": {
     "primary-hover": {
       "$type": "color",
-      "$value": "{color.stone.18}",
+      "$value": "{color.stone.20}",
       "$extensions": {
         "site.cssAliases": [
           "btn-primary-hover"
