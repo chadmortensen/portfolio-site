@@ -1,3 +1,4 @@
+import { Section, SectionHeader, SubsectionTitle } from "@/components/ds";
 
 
 const Value = () => {
@@ -29,29 +30,27 @@ const Value = () => {
   ];
 
   return (
-    <section id="value" className="py-24 bg-surface-primary">
-      <div className="swiss-grid fade-in">
-        <div className="col-span-12 text-center mb-20">
-          <h2 className="text-headline text-text-primary mb-6">Value I Bring</h2>
-          <p className="text-body text-text-secondary max-w-3xl mx-auto">
-            As a product design leader, I wear many hats and I focus on the work that drives clarity, alignment, and impact across the organization.
-          </p>
-        </div>
+    <Section id="value">
+      <SectionHeader
+        className="mb-20"
+        title="Value I Bring"
+        description="As a product design leader, I wear many hats and I focus on the work that drives clarity, alignment, and impact across the organization."
+        width="3xl"
+      />
 
-        <div className="col-span-12 grid lg:grid-cols-2 gap-12">
-          {valueProps.map((value, index) => (
-            <div key={index} className="group">
-              <h3 className="text-title text-text-primary font-light mb-4">
-                {value.title}
-              </h3>
-              <p className="text-body text-text-secondary leading-relaxed">
-                {value.description}
-              </p>
-            </div>
-          ))}
-        </div>
+      <div className="col-span-12 grid lg:grid-cols-2 gap-12">
+        {valueProps.map((value, index) => (
+          <div key={index} className="group">
+            <SubsectionTitle className="mb-4">
+              {value.title}
+            </SubsectionTitle>
+            <p className="text-body text-text-secondary leading-relaxed">
+              {value.description}
+            </p>
+          </div>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 };
 

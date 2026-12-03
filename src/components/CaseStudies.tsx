@@ -1,5 +1,6 @@
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CaseStudyCard, SectionHeader, sectionVariants } from "@/components/ds";
+import { cn } from "@/lib/utils";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { caseStudySummaries } from "./case-study/summaries";
 
@@ -141,14 +142,16 @@ const CaseStudies = () => {
     route: "/case-study-4"
   }];
 
-  return <section id="case-studies" className="case-study-gallery py-16 sm:py-24 bg-surface-secondary" aria-labelledby="case-studies-heading">
+  return <section id="case-studies" className={cn("case-study-gallery", sectionVariants({ tone: "subtle", spacing: "compact" }))} aria-labelledby="case-studies-heading">
       <div className="swiss-grid fade-in">
-        <div className="col-span-12 text-center mb-12 sm:mb-16">
-          <h2 id="case-studies-heading" className="text-headline text-text-primary mb-6">Case Studies: Product and Leadership</h2>
-          <p className="text-body text-text-secondary max-w-2xl mx-auto px-4">
-            Product challenges, leadership decisions, and measurable outcomes across the work, people, and practices I’ve helped shape.
-          </p>
-        </div>
+        <SectionHeader
+          className="mb-12 sm:mb-16"
+          titleId="case-studies-heading"
+          title="Case Studies: Product and Leadership"
+          description="Product challenges, leadership decisions, and measurable outcomes across the work, people, and practices I’ve helped shape."
+          width="2xl"
+          descriptionClassName="px-4"
+        />
       </div>
       <div
         ref={trackRef}
@@ -193,19 +196,18 @@ const CaseStudies = () => {
           if (drag.current.moved) { event.preventDefault(); event.stopPropagation(); drag.current.moved = false; }
         }}
       >
-        {caseStudies.map((study, index) => <article key={study.id} className="case-study-slide" aria-roledescription="slide" aria-label={`${index + 1} of ${caseStudies.length}: ${study.company || "Leadership"}`}>
-          <Link to={study.route} data-track-label={`Case study card image: ${study.company || "Leadership"}`} className="case-study-slide-image" tabIndex={-1} aria-hidden="true" draggable={false}>
-            <img src={study.image} alt={`${study.company || "Design leadership"} case study`} className="case-study-card-image" draggable={false} loading="lazy" />
-          </Link>
-          <div className="case-study-slide-copy">
-            {study.company && <p className="text-case-study-label text-accent-blue font-medium">{study.company}</p>}
-            <h3 className="text-case-study-title text-text-primary !font-bold">{study.title}</h3>
-            <p className="text-body text-text-secondary">{study.summary}</p>
-            <Link to={study.route} data-track-label={`Case study card: ${study.company || "Leadership"}`} className="case-study-slide-link text-body font-medium" aria-label={`View ${study.title} case study`}>
-              {study.id === 4 ? "View Examples" : "View Case Study"}<ArrowRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
-        </article>)}
+        {caseStudies.map((study, index) => (
+          <CaseStudyCard
+            key={study.id}
+            route={study.route}
+            title={study.title}
+            summary={study.summary}
+            image={study.image}
+            company={study.company}
+            linkLabel={study.id === 4 ? "View Examples" : "View Case Study"}
+            position={{ index, total: caseStudies.length }}
+          />
+        ))}
       </div>
       <div className="case-study-gallery-controls" role="group" aria-label="Case study carousel navigation">
         <button type="button" className="case-study-gallery-arrow" aria-label="Previous case study" aria-controls="case-study-track" disabled={!canGoBack} onClick={() => moveTo(nearestIndex() - 1)}><ChevronLeft size={22} aria-hidden="true" /></button>

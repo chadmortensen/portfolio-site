@@ -21,9 +21,12 @@ const normalizeText = (value: unknown): TextContent => {
   };
 };
 
+// Case study text has always rendered at the prose default size (16px). This used to
+// list text-body too, but tailwind-merge dropped it, so it never applied; it is left
+// off here to keep the pages as they are.
 const RichText = ({ html, className }: { html?: string; className?: string }) => {
   if (!html) return null;
-  return <div className={cn("prose prose-slate max-w-none text-body text-text-secondary leading-relaxed", className)} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className={cn("prose prose-slate max-w-none text-text-secondary leading-relaxed", className)} dangerouslySetInnerHTML={{ __html: html }} />;
 };
 
 export const CaseStudyText = ({ module }: { module: CaseStudyModule }) => {

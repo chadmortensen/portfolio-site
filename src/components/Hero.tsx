@@ -1,7 +1,7 @@
-import { MarkerStroke } from "@/components/ui/marker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import heroWeatherBackgrounds from "../../data/hero-weather-backgrounds.json";
 import { navigateToSection } from "@/lib/section-navigation";
+import { Button, MarkerStroke } from "@/components/ds";
 import {
   ArrowDown,
   Cloud,
@@ -679,9 +679,6 @@ const Hero = () => {
       <span className="hero-aside">Let's be real, it always gets a little messy.</span>
     </>
   );
-  // Hero buttons use the site-wide .btn-shadow (a button-sized version of the case study card shadow).
-  const primaryButtonClass = "btn-shadow w-full rounded-[4rem] px-6 py-3 bg-text-primary text-surface-primary text-body hover:bg-button-primary-hover transition-all duration-200 focus:outline-2 focus:outline-accent-blue focus:outline-offset-2";
-  const secondaryButtonClass = "btn-shadow w-full rounded-[4rem] px-6 py-3 border border-swiss-light bg-surface-primary text-text-primary text-body transition-all duration-200 focus:outline-2 focus:outline-accent-blue focus:outline-offset-2";
 
   if (heroLayout !== "classic") {
     const framedPhotoStyle = activeBackground && !hasVideoBackground
@@ -709,20 +706,23 @@ const Hero = () => {
             </div>
 
             <div className="hero-framed__actions mt-8 flex w-full max-w-md flex-col gap-3 sm:mt-10 sm:flex-row">
-              <button
+              <Button
+                size="lg"
+                className="w-full"
                 onClick={() => navigateToSection("#case-studies")}
-                className={primaryButtonClass}
                 aria-label="View My Work: Chad Mortensen’s case studies and design work"
               >
                 View My Work
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="secondary"
+                size="lg"
+                className="w-full"
                 onClick={scrollToAbout}
-                className={secondaryButtonClass}
                 aria-label="More About Me: Chad Mortensen’s background and experience"
               >
                 More About Me
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -805,20 +805,23 @@ const Hero = () => {
           </div>
 
           <div className="mt-8 flex w-full max-w-md flex-col gap-3 sm:mt-10 sm:flex-row sm:justify-center">
-            <button
+            <Button
+              size="lg"
+              className="w-full"
               onClick={() => navigateToSection("#case-studies")}
-              className={primaryButtonClass}
               aria-label="View My Work: Chad Mortensen’s case studies and design work"
             >
               View My Work
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="secondary"
+              size="lg"
+              className="w-full"
               onClick={scrollToAbout}
-              className={secondaryButtonClass}
               aria-label="More About Me: Chad Mortensen’s background and experience"
             >
               More About Me
-            </button>
+            </Button>
           </div>
            
 

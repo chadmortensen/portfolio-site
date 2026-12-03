@@ -1,5 +1,5 @@
-
 import { Shield, TrendingUp, Users, Award } from "lucide-react";
+import { Section, SectionHeader, SubsectionTitle } from "@/components/ds";
 
 const Leadership = () => {
   const principles = [
@@ -26,30 +26,28 @@ const Leadership = () => {
   ];
 
   return (
-    <section id="leadership" className="py-24 bg-surface-primary">
-      <div className="swiss-grid fade-in">
-        <div className="col-span-12 text-center mb-16">
-          <h2 className="text-headline text-text-primary mb-6">My Leadership Style</h2>
-          <p className="text-body text-text-secondary max-w-4xl mx-auto">
-            Leading design teams is about more than setting direction; it's about creating an environment where people can thrive, grow, and do their best work. Here's what I believe makes that possible:
-          </p>
-        </div>
+    <Section id="leadership">
+      <SectionHeader
+        className="mb-16"
+        title="My Leadership Style"
+        description={"Leading design teams is about more than setting direction; it's about creating an environment where people can thrive, grow, and do their best work. Here's what I believe makes that possible:"}
+        width="4xl"
+      />
 
-        <div className="col-span-12 grid lg:grid-cols-2 gap-12">
-          {principles.map((principle, index) => (
-            <div key={index} className="flex items-start space-x-6">
-              <div className="flex-shrink-0">
-                <principle.icon className="text-accent-blue" size={28} />
-              </div>
-              <div>
-                <h3 className="text-title text-text-primary font-light mb-4">{principle.title}</h3>
-                <p className="text-body text-text-secondary leading-relaxed">{principle.description}</p>
-              </div>
+      <div className="col-span-12 grid lg:grid-cols-2 gap-12">
+        {principles.map((principle, index) => (
+          <div key={index} className="flex items-start space-x-6">
+            <div className="flex-shrink-0">
+              <principle.icon className="text-accent-blue" size={28} />
             </div>
-          ))}
-        </div>
+            <div>
+              <SubsectionTitle className="mb-4">{principle.title}</SubsectionTitle>
+              <p className="text-body text-text-secondary leading-relaxed">{principle.description}</p>
+            </div>
+          </div>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 };
 

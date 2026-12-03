@@ -96,6 +96,7 @@ export default {
 			},
 			borderRadius: {
 				DEFAULT: '0.375rem',
+				pill: 'var(--radius-pill)',
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
 				sm: 'calc(var(--radius) - 4px)'

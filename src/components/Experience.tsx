@@ -2,7 +2,7 @@ import { Briefcase, Calendar, CircleMinus, CirclePlus, Download } from "lucide-r
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { mapLink, useCareerStrip } from "@/components/CareerStrip";
-import { Button } from "@/components/ui/button";
+import { Button, Section, SectionHeader, SubsectionTitle } from "@/components/ds";
 import { RESUME_URL } from "@/lib/resume";
 
 const Experience = () => {
@@ -88,25 +88,27 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" className="py-16 sm:py-24 bg-surface-primary">
-      <div className="swiss-grid fade-in">
-        <div className="col-span-12 text-center mb-12 sm:mb-16">
-          <p className="text-caption font-medium uppercase tracking-[0.08em] text-text-secondary mb-3">An experiment · work in progress</p>
-          <h2 className="text-headline text-text-primary mb-6">
-            <span className="sr-only">Experience: </span>
-            Stories about{" "}
-            {theme ? (
-              <Link key={theme} to={mapLink("theme", theme)} data-track-label={`Experience theme: ${theme}`} className="cs-theme text-accent-blue underline-offset-4 hover:underline">
-                {theme.toLowerCase()}
-              </Link>
-            ) : (
-              <span>the work</span>
-            )}
-          </h2>
-          <p className="text-body text-text-secondary max-w-3xl mx-auto px-4">
-            More than 13 years leading design teams. That doesn't fit in a few case studies and a two-page résumé, so I'm trying something else: mapping the stories behind the work.
-          </p>
-
+    <Section id="experience" spacing="compact">
+        <SectionHeader
+          className="mb-12 sm:mb-16"
+          eyebrow="An experiment · work in progress"
+          title={
+            <>
+              <span className="sr-only">Experience: </span>
+              Stories about{" "}
+              {theme ? (
+                <Link key={theme} to={mapLink("theme", theme)} data-track-label={`Experience theme: ${theme}`} className="cs-theme text-accent-blue underline-offset-4 hover:underline">
+                  {theme.toLowerCase()}
+                </Link>
+              ) : (
+                <span>the work</span>
+              )}
+            </>
+          }
+          description="More than 13 years leading design teams. That doesn't fit in a few case studies and a two-page résumé, so I'm trying something else: mapping the stories behind the work."
+          width="3xl"
+          descriptionClassName="px-4"
+        >
           {/* The timeline graphic is left off phones; the buttons below lead to the map. */}
           <div className="hidden md:block mt-10 mx-auto max-w-[1040px]">{strip}</div>
 
@@ -117,7 +119,6 @@ const Experience = () => {
             <Button
               onClick={() => setIsExpanded(!isExpanded)}
               variant="secondary"
-              className="border"
               aria-expanded={isExpanded}
             >
               {isExpanded ? (
@@ -132,14 +133,14 @@ const Experience = () => {
                 </>
               )}
             </Button>
-            <Button asChild variant="secondary" className="border">
+            <Button asChild variant="secondary">
               <a href={RESUME_URL} target="_blank" rel="noopener" aria-label="Download résumé (PDF, opens in a new tab)">
                 Download PDF
                 <Download size={16} className="-mr-[0.2rem]" aria-hidden="true" />
               </a>
             </Button>
           </div>
-        </div>
+        </SectionHeader>
 
         {isExpanded && (
           <div className="col-span-12 max-w-[950px] mx-auto space-y-12 sm:space-y-16">
@@ -150,7 +151,7 @@ const Experience = () => {
                 <div className="space-y-4 sm:space-y-6">
                   <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between">
                     <div>
-                      <h3 className="text-title text-text-primary font-light">{experience.title}</h3>
+                      <SubsectionTitle>{experience.title}</SubsectionTitle>
                       <p className="text-body text-accent-orange font-medium">{experience.company}</p>
                       <p className="text-caption text-text-tertiary">{experience.location}</p>
                     </div>
@@ -216,8 +217,7 @@ const Experience = () => {
             ))}
           </div>
         )}
-      </div>
-    </section>
+    </Section>
   );
 };
 

@@ -714,6 +714,14 @@
           "radius"
         ]
       }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "rem"
+      },
+      "$description": "Fully rounded ends for buttons and pills."
     }
   },
   "font": {

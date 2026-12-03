@@ -1,0 +1,9 @@
+// The site's component library. Import from "@/components/ds".
+// Each component styles itself with design tokens only (tokens/, src/styles/tokens.css);
+// /ds shows every one of them with its variants.
+export { Button, buttonVariants, type ButtonProps } from "@/components/ui/button";
+export { MarkerStroke } from "@/components/ui/marker";
+export { Section, sectionVariants } from "./Section";
+export { SectionHeader, Eyebrow, sectionDescriptionVariants } from "./SectionHeader";
+export { SubsectionTitle } from "./SubsectionTitle";
+export { CaseStudyCard, type CaseStudyCardProps } from "./CaseStudyCard";

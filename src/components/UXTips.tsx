@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
 import uxTipsData from "../../data/ux-tips.json";
+import { Button, Section, SectionHeader } from "@/components/ds";
 
 const UXTips = () => {
   const [currentTip, setCurrentTip] = useState<string | null>(null);
@@ -33,47 +33,45 @@ const UXTips = () => {
   };
 
   return (
-    <section id="ux-tips" className="py-24 bg-surface-primary">
-      <div className="swiss-grid fade-in">
-        <div className="col-span-12 text-center">
-          <h2 className="text-headline text-text-primary mb-6">UX Tips</h2>
-          <p className="text-body text-text-secondary max-w-3xl mx-auto mb-6">
-            Oh, you came here for some tips? Here you go!
-          </p>
-        </div>
+    <Section id="ux-tips">
+      <SectionHeader
+        title="UX Tips"
+        description="Oh, you came here for some tips? Here you go!"
+        width="3xl"
+        descriptionClassName="mb-6"
+      />
 
-        <div className="col-span-12 max-w-2xl mx-auto text-center">
-          <Button
-            onClick={getRandomTip}
-            className="mb-8"
-            variant="default"
-            disabled={isAnimating}
-          >
-            <span>Get a UX Tip</span>
-          </Button>
+      <div className="col-span-12 max-w-2xl mx-auto text-center">
+        <Button
+          onClick={getRandomTip}
+          className="mb-8"
+          variant="default"
+          disabled={isAnimating}
+        >
+          <span>Get a UX Tip</span>
+        </Button>
 
-          <p className="sr-only" role="status" aria-atomic="true">
-            {!isAnimating ? currentTip : ""}
-          </p>
+        <p className="sr-only" role="status" aria-atomic="true">
+          {!isAnimating ? currentTip : ""}
+        </p>
 
-          {(currentTip || isAnimating) && (
-            <div className="bg-surface-primary border border-swiss-light rounded-lg p-8 shadow-sm relative overflow-hidden">
-              <div className={`transition-all duration-200 ${isAnimating ? 'animate-slot-machine' : 'animate-fade-in'}`}>
-                {isAnimating ? (
-                  <p className="text-body text-text-primary italic leading-relaxed min-h-[60px] flex items-center justify-center">
-                    "{displayTip}"
-                  </p>
-                ) : (
-                  <p className="text-body text-text-primary italic leading-relaxed">
-                    "{currentTip}"
-                  </p>
-                )}
-              </div>
+        {(currentTip || isAnimating) && (
+          <div className="bg-surface-primary border border-swiss-light rounded-lg p-8 shadow-sm relative overflow-hidden">
+            <div className={`transition-all duration-200 ${isAnimating ? 'animate-slot-machine' : 'animate-fade-in'}`}>
+              {isAnimating ? (
+                <p className="text-body text-text-primary italic leading-relaxed min-h-[60px] flex items-center justify-center">
+                  "{displayTip}"
+                </p>
+              ) : (
+                <p className="text-body text-text-primary italic leading-relaxed">
+                  "{currentTip}"
+                </p>
+              )}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
-    </section>
+    </Section>
   );
 };
 
