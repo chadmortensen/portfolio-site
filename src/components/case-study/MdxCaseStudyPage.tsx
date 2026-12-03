@@ -112,13 +112,10 @@ const CaseStudyColumns = ({ layout = "split", children }: CaseStudyColumnsProps)
   </div>
 );
 
-// Case study text has always rendered at the prose default size (16px). This used to
-// list text-case-study-body too, but tailwind-merge dropped it, so it never applied;
-// it is left off here to keep the pages as they are.
 const CaseStudyColumn = ({ side, children }: CaseStudyColumnProps) => (
   <div
     className={cn(
-      "case-study-mdx-content prose prose-slate max-w-none space-y-6 text-text-secondary leading-relaxed",
+      "case-study-mdx-content prose prose-slate max-w-none space-y-6 text-case-study-body text-text-secondary leading-relaxed",
       side === "full" && "lg:col-span-2",
     )}
     data-column={side}
