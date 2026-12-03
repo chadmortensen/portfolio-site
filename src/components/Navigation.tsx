@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Download, Moon, Sun } from "lucide-react";
+import { ArrowRight, ChevronDown, Moon, Sun } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTheme } from "@/hooks/use-theme";
 import { navigateToSection } from "@/lib/section-navigation";
-import { RESUME_URL } from "@/lib/resume";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -64,7 +63,7 @@ const caseStudies = [
 ];
 
 const itemClass =
-  "relative z-10 flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium leading-5 sm:px-4 sm:text-[0.95rem] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent-blue focus-visible:outline-offset-2";
+  "relative z-10 flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[0.9375rem] font-medium leading-6 max-[374px]:px-2 max-[374px]:text-[0.875rem] max-[359px]:px-1.5 sm:px-4 sm:py-1.5 sm:text-[0.95rem] sm:leading-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent-blue focus-visible:outline-offset-2";
 
 const Navigation = () => {
   const location = useLocation();
@@ -148,7 +147,7 @@ const Navigation = () => {
   return (
     <nav
       aria-label="Main navigation"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-[calc(1rem+env(safe-area-inset-top,0px))]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 sm:px-4 pt-[calc(1rem+env(safe-area-inset-top,0px))]"
     >
       <div className="pointer-events-auto relative flex items-center gap-0.5 rounded-full bg-[hsl(var(--nav-track)/0.85)] p-1 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl backdrop-saturate-150">
         <span
@@ -169,7 +168,8 @@ const Navigation = () => {
                 className={`${itemClass} ${colorFor(item.href)}`}
               >
                 <span>{item.label}</span>
-                <ChevronDown size={14} aria-hidden="true" />
+                {/* Chevron drops on narrow phones so the pill fits. */}
+                <ChevronDown size={14} aria-hidden="true" className="max-[374px]:hidden" />
               </DropdownMenuTrigger>
               {isMobile ? (
                 <DropdownMenuContent
@@ -242,18 +242,6 @@ const Navigation = () => {
             </button>
           )
         )}
-        <a
-          href={RESUME_URL}
-          target="_blank"
-          rel="noopener"
-          aria-label="Résumé (PDF, opens in a new tab)"
-          data-track-label="Nav résumé PDF"
-          className={`${itemClass} text-[hsl(var(--nav-muted))] hover:text-text-primary`}
-        >
-          {/* Icon only on narrow phones so the pill fits. */}
-          <span className="hidden min-[400px]:inline">Résumé</span>
-          <Download size={14} aria-hidden="true" />
-        </a>
         {/* Light/dark switch: sun and moon sit in the track, the knob slides over the active one. */}
         <button
           type="button"
