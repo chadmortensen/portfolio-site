@@ -1,0 +1,302 @@
+{
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{color.stone.7}",
+      "$description": "Body copy, headings and most foreground text.",
+      "$extensions": {
+        "site.cssAliases": [
+          "foreground",
+          "card-foreground",
+          "popover-foreground",
+          "primary",
+          "secondary-foreground",
+          "accent-foreground",
+          "text-tertiary"
+        ]
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{color.neutral.40}",
+      "$description": "Supporting text, captions and metadata.",
+      "$extensions": {
+        "site.cssAliases": [
+          "muted-foreground"
+        ]
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.neutral.45}",
+      "$description": "Lowest-emphasis text and quiet icons.",
+      "$extensions": {
+        "site.cssAliases": [
+          "swiss-medium"
+        ]
+      }
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{color.neutral.98}",
+      "$description": "Text on a primary (filled) button.",
+      "$extensions": {
+        "site.cssAliases": [
+          "primary-foreground"
+        ]
+      }
+    },
+    "on-danger": {
+      "$type": "color",
+      "$value": "{color.neutral.98}",
+      "$description": "Text on a danger surface.",
+      "$extensions": {
+        "site.cssAliases": [
+          "destructive-foreground"
+        ]
+      }
+    }
+  },
+  "surface": {
+    "page": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$description": "The page background.",
+      "$extensions": {
+        "site.cssAliases": [
+          "surface-primary",
+          "background",
+          "swiss-pure",
+          "page-gradient-end"
+        ]
+      }
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$description": "Cards and popovers that sit above the page.",
+      "$extensions": {
+        "site.cssAliases": [
+          "card",
+          "popover"
+        ]
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.neutral.96}",
+      "$description": "Quiet fills: secondary buttons, muted panels, hover states.",
+      "$extensions": {
+        "site.cssAliases": [
+          "secondary",
+          "muted",
+          "accent"
+        ]
+      }
+    },
+    "tint": {
+      "$type": "color",
+      "$value": "{color.cream.98}",
+      "$description": "The warm tinted section background.",
+      "$extensions": {
+        "site.cssAliases": [
+          "surface-secondary"
+        ]
+      }
+    },
+    "paper": {
+      "$type": "color",
+      "$value": "{color.neutral.98}",
+      "$description": "Off-white paper panels.",
+      "$extensions": {
+        "site.cssAliases": [
+          "swiss-paper"
+        ]
+      }
+    }
+  },
+  "border": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.neutral.90}",
+      "$description": "Hairlines, dividers and input borders.",
+      "$extensions": {
+        "site.cssAliases": [
+          "border",
+          "input"
+        ]
+      }
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{color.neutral.85}",
+      "$description": "Heavier dividers and tertiary surfaces.",
+      "$extensions": {
+        "site.cssAliases": [
+          "swiss-light",
+          "surface-tertiary"
+        ]
+      }
+    }
+  },
+  "ink": {
+    "strong": {
+      "$type": "color",
+      "$value": "{color.neutral.15}",
+      "$description": "Near-black ink for strong marks.",
+      "$extensions": {
+        "site.cssAliases": [
+          "swiss-gray"
+        ]
+      }
+    },
+    "shadow": {
+      "$type": "color",
+      "$value": "{color.neutral.8}",
+      "$description": "Shadow and overlay color.",
+      "$extensions": {
+        "site.cssAliases": [
+          "swiss-charcoal"
+        ]
+      }
+    }
+  },
+  "accent": {
+    "link": {
+      "$type": "color",
+      "$value": "{color.blue.40}",
+      "$description": "Links and the focus outline.",
+      "$extensions": {
+        "site.cssAliases": [
+          "accent-blue"
+        ]
+      }
+    },
+    "teal": {
+      "$type": "color",
+      "$value": "{color.teal.45}"
+    },
+    "orange": {
+      "$type": "color",
+      "$value": "{color.orange.35}"
+    },
+    "aqua": {
+      "$type": "color",
+      "$value": "{color.aqua.70}"
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "{color.stone.7}",
+      "$description": "Focus ring on form controls.",
+      "$extensions": {
+        "site.cssAliases": [
+          "ring"
+        ]
+      }
+    }
+  },
+  "status": {
+    "danger": {
+      "$type": "color",
+      "$value": "{color.red.40}",
+      "$description": "Destructive actions and errors.",
+      "$extensions": {
+        "site.cssAliases": [
+          "destructive"
+        ]
+      }
+    }
+  },
+  "page": {
+    "gradient-top": {
+      "$type": "color",
+      "$value": "{color.cream.95}"
+    }
+  },
+  "photo": {
+    "print-paper": {
+      "$type": "color",
+      "$value": "{color.cream.99}",
+      "$extensions": {
+        "site.cssAliases": [
+          "print-paper"
+        ]
+      }
+    },
+    "screenshot-mat": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$extensions": {
+        "site.cssAliases": [
+          "screenshot-mat"
+        ]
+      }
+    },
+    "hairline": {
+      "$type": "color",
+      "$value": "{color.neutral.85}",
+      "$extensions": {
+        "site.cssAliases": [
+          "img-hairline"
+        ]
+      }
+    }
+  },
+  "nav": {
+    "track": {
+      "$type": "color",
+      "$value": "{color.gray.96}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.gray.46}"
+    }
+  },
+  "button": {
+    "primary-hover": {
+      "$type": "color",
+      "$value": "{color.stone.18}",
+      "$extensions": {
+        "site.cssAliases": [
+          "btn-primary-hover"
+        ]
+      }
+    }
+  },
+  "sidebar": {
+    "background": {
+      "$type": "color",
+      "$value": "{color.neutral.98}"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{color.stone.7}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{color.stone.7}"
+    },
+    "primary-foreground": {
+      "$type": "color",
+      "$value": "{color.neutral.98}"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.neutral.96}"
+    },
+    "accent-foreground": {
+      "$type": "color",
+      "$value": "{color.stone.7}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.neutral.90}"
+    },
+    "ring": {
+      "$type": "color",
+      "$value": "{color.stone.7}"
+    }
+  }
+}

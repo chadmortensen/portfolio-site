@@ -9,7 +9,8 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "export:chad-mapped": "node scripts/chad-mapped.mjs"
+    "export:chad-mapped": "node scripts/chad-mapped.mjs",
+    "tokens": "node scripts/build-tokens.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

@@ -94,11 +94,11 @@ export default {
 				sm: 'calc(var(--radius) - 4px)'
 			},
 			fontFamily: {
-				'sans': ['Outfit', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+				'sans': ['var(--font-family-sans)'],
 			},
 			spacing: {
-				'18': '4.5rem',
-				'22': '5.5rem',
+				'18': 'var(--space-18)',
+				'22': 'var(--space-22)',
 			},
 			keyframes: {
 				'accordion-down': {
