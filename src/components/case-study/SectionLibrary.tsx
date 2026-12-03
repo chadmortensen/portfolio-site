@@ -110,7 +110,7 @@ export const CaseStudySectionView = ({ section }: { section: CaseStudySection })
       <header className="mb-8">
         <h2 className="text-headline text-text-primary font-light">{section.title}</h2>
         {section.subheader && <p className="text-xl text-text-secondary font-light mt-3 mb-5">{section.subheader}</p>}
-        <MarkerStroke className="mt-5 h-[0.6rem] w-16 text-accent-blue" />
+        <MarkerStroke className="mt-5 h-[0.6rem] w-28 text-accent-blue" />
       </header>
       <div className="space-y-8">
         {full.map((module, index) => <CaseStudyModuleView key={module.id || `full-${index}`} module={module} />)}

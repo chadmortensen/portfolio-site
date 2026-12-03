@@ -3,10 +3,12 @@ import { cn } from "@/lib/utils";
 
 /**
  * Hand-drawn marker swipe. Replaces the flat 3px rule under big titles.
- * Fills with currentColor, so set the color with a text-* class.
+ * Fills with currentColor (fading out on the right), so set the color with a text-* class.
  */
 export const MarkerStroke = ({ className }: { className?: string }) => {
-  const filterId = `marker-rough-${useId().replace(/:/g, "")}`;
+  const id = useId().replace(/:/g, "");
+  const filterId = `marker-rough-${id}`;
+  const fadeId = `marker-fade-${id}`;
   return (
     <svg
       className={cn("marker-stroke", className)}
@@ -19,9 +21,15 @@ export const MarkerStroke = ({ className }: { className?: string }) => {
         <feTurbulence type="fractalNoise" baseFrequency="0.08 0.7" numOctaves="2" seed="7" />
         <feDisplacementMap in="SourceGraphic" scale="1.4" />
       </filter>
+      {/* Full ink on the left, running dry toward the right. */}
+      <linearGradient id={fadeId} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="currentColor" stopOpacity="1" />
+        <stop offset="0.4" stopColor="currentColor" stopOpacity="0.95" />
+        <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+      </linearGradient>
       <path
         filter={`url(#${filterId})`}
-        fill="currentColor"
+        fill={`url(#${fadeId})`}
         d="M3.2 3.1 C 28 2.5, 58 3.2, 88 2.7 C 102 2.5, 111 2.9, 117.4 2.6 C 118.6 4, 119.3 5.6, 118.8 7.2 C 119.2 8.8, 118.4 10.3, 117.1 11.4 C 98 11.9, 70 11.2, 44 11.6 C 24 11.9, 11 11.3, 2.3 11.6 C 1.1 10.2, 0.7 8.6, 1.2 7 C 1 5.4, 1.9 4, 3.2 3.1 Z"
       />
     </svg>
