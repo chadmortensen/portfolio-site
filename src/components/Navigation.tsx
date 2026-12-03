@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Moon, Sun } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Moon, Sun } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTheme } from "@/hooks/use-theme";
@@ -172,27 +172,32 @@ const Navigation = () => {
                 <ChevronDown size={14} aria-hidden="true" className="max-[374px]:hidden" />
               </DropdownMenuTrigger>
               {isMobile ? (
+                // Phones: a full-width sheet under the pill (12px gutters, like the pill), 52px rows.
                 <DropdownMenuContent
                   data-track-section="nav"
                   align="center"
-                  sideOffset={10}
-                  className="rounded-2xl border border-swiss-light bg-surface-primary/95 p-1.5 shadow-lg backdrop-blur-xl"
+                  sideOffset={8}
+                  collisionPadding={12}
+                  className="w-[calc(100vw-1.5rem)] rounded-2xl border border-swiss-light bg-surface-primary p-1.5 shadow-xl"
                 >
                   {caseStudies.map((study) => (
                     <DropdownMenuItem
                       key={study.route}
                       onClick={() => navigate(study.route)}
                       data-track-label={`Work menu: ${study.company}`}
-                      className="cursor-pointer rounded-xl px-4 py-2.5 leading-relaxed text-text-secondary hover:bg-surface-secondary hover:text-text-primary"
+                      className="min-h-[3.25rem] cursor-pointer justify-between gap-3 rounded-xl px-4 py-3 text-base font-medium leading-6 text-text-primary focus:bg-surface-secondary focus:text-text-primary"
                     >
                       {study.title}
+                      <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-text-secondary" />
                     </DropdownMenuItem>
                   ))}
+                  <div aria-hidden="true" className="mx-4 my-1 h-px bg-swiss-light" />
                   <DropdownMenuItem
                     onClick={() => goToSection(item.href)}
-                    className="cursor-pointer rounded-xl px-4 py-2.5 leading-relaxed text-text-secondary hover:bg-surface-secondary hover:text-text-primary"
+                    className="min-h-[3.25rem] cursor-pointer justify-between gap-3 rounded-xl px-4 py-3 text-base font-medium leading-6 text-text-secondary focus:bg-surface-secondary focus:text-text-primary"
                   >
-                    View All Case Studies
+                    View all case studies
+                    <ArrowRight size={18} aria-hidden="true" className="shrink-0" />
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               ) : (
