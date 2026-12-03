@@ -55,6 +55,11 @@
           "destructive-foreground"
         ]
       }
+    },
+    "on-image": {
+      "$type": "color",
+      "$value": "{color.cream.95}",
+      "$description": "Text set on photos and the weather strip, in every theme."
     }
   },
   "surface": {
@@ -113,6 +118,11 @@
           "swiss-paper"
         ]
       }
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.neutral.0}",
+      "$description": "Dark overlay behind text on photos. Use with an opacity, e.g. bg-scrim/70."
     }
   },
   "border": {
@@ -137,6 +147,11 @@
           "surface-tertiary"
         ]
       }
+    },
+    "on-image": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$description": "Hairlines on photo overlays. Use with an opacity."
     }
   },
   "ink": {
@@ -242,6 +257,16 @@
           "img-hairline"
         ]
       }
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.neutral.16}",
+      "$description": "Background behind a photo while it loads."
+    },
+    "caption-ink": {
+      "$type": "color",
+      "$value": "{color.graphite.20}",
+      "$description": "Marker ink for the handwritten photo caption."
     }
   },
   "nav": {
@@ -265,38 +290,11 @@
       }
     }
   },
-  "sidebar": {
-    "background": {
+  "shadow": {
+    "color": {
       "$type": "color",
-      "$value": "{color.neutral.98}"
-    },
-    "foreground": {
-      "$type": "color",
-      "$value": "{color.stone.7}"
-    },
-    "primary": {
-      "$type": "color",
-      "$value": "{color.stone.7}"
-    },
-    "primary-foreground": {
-      "$type": "color",
-      "$value": "{color.neutral.98}"
-    },
-    "accent": {
-      "$type": "color",
-      "$value": "{color.neutral.96}"
-    },
-    "accent-foreground": {
-      "$type": "color",
-      "$value": "{color.stone.7}"
-    },
-    "border": {
-      "$type": "color",
-      "$value": "{color.neutral.90}"
-    },
-    "ring": {
-      "$type": "color",
-      "$value": "{color.stone.7}"
+      "$value": "{color.neutral.0}",
+      "$description": "Shadow color. Use with an opacity: hsl(var(--shadow-color) / 0.2)."
     }
   }
 }

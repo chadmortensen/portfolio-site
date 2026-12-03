@@ -52,12 +52,12 @@ const DesignSystem = () => {
             <ColorSwatch name="Muted" className="bg-muted text-muted-foreground" />
             <ColorSwatch name="Accent" className="bg-accent text-accent-foreground" />
             <ColorSwatch name="Card" className="bg-card text-card-foreground border border-border" />
-            <ColorSwatch name="Accent Blue" className="bg-accent-blue text-white" />
-            <ColorSwatch name="Accent Orange" className="bg-accent-orange text-white" />
+            <ColorSwatch name="Accent Blue" className="bg-accent-blue text-surface-primary" />
+            <ColorSwatch name="Accent Orange" className="bg-accent-orange text-surface-primary" />
             <ColorSwatch name="Accent Teal" className="bg-accent-teal text-text-primary" />
             <ColorSwatch name="Accent Aqua" className="bg-accent-aqua text-text-primary" />
-            <ColorSwatch name="Swiss Charcoal" className="bg-swiss-charcoal text-white" />
-            <ColorSwatch name="Swiss Gray" className="bg-swiss-gray text-white" />
+            <ColorSwatch name="Swiss Charcoal" className="bg-swiss-charcoal text-surface-primary" />
+            <ColorSwatch name="Swiss Gray" className="bg-swiss-gray text-surface-primary" />
           </div>
         </section>
 

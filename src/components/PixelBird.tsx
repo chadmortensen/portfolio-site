@@ -183,7 +183,7 @@ const PixelBird = () => {
           height: ${BIRD_HEIGHT}px;
           image-rendering: pixelated;
           transform-origin: 50% 50%;
-          filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.14));
+          filter: drop-shadow(2px 3px 0 hsl(var(--shadow-color) / 0.14));
         }
 
         .pixel-bird__sprite--left {

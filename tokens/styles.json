@@ -1,0 +1,191 @@
+{
+  "type": {
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.36}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.110}"
+      },
+      "$extensions": {
+        "site.responsive": {
+          "md": {
+            "fontSize": "{font.size.80}"
+          }
+        }
+      },
+      "$description": "Page and hero titles. 80px from 768px wide."
+    },
+    "headline": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.30}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.120}"
+      },
+      "$extensions": {
+        "site.responsive": {
+          "md": {
+            "fontSize": "{font.size.40}"
+          }
+        }
+      },
+      "$description": "Section headlines. 40px from 768px wide."
+    },
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.19}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.130}"
+      },
+      "$extensions": {
+        "site.responsive": {
+          "md": {
+            "fontSize": "{font.size.21}"
+          }
+        }
+      },
+      "$description": "Card and block titles."
+    },
+    "title2": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.19}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.130}"
+      },
+      "$extensions": {
+        "site.responsive": {
+          "md": {
+            "fontSize": "{font.size.26}"
+          }
+        }
+      },
+      "$description": "Lighter, larger block titles."
+    },
+    "case-study-title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.21}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.130}"
+      },
+      "$description": "Case study card titles."
+    },
+    "case-study-label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.18}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.140}"
+      },
+      "$description": "Case study labels."
+    },
+    "case-study-body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.18}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.160}"
+      },
+      "$description": "Case study body copy."
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.18}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.160}"
+      },
+      "$description": "Default body copy."
+    },
+    "nav": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.18}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.160}"
+      },
+      "$description": "Navigation links."
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.14}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.150}"
+      },
+      "$description": "Captions and small print."
+    }
+  },
+  "shadow": {
+    "nav-pill": {
+      "$type": "shadow",
+      "$description": "The floating nav bar.",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "hsl",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.25
+          },
+          "offsetX": "0px",
+          "offsetY": "8px",
+          "blur": "24px",
+          "spread": "-12px"
+        }
+      ]
+    },
+    "nav-indicator": {
+      "$type": "shadow",
+      "$description": "The sliding pill behind the current nav item.",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "hsl",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.1
+          },
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "3px",
+          "spread": "0px"
+        },
+        {
+          "color": {
+            "colorSpace": "hsl",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.06
+          },
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px"
+        }
+      ]
+    }
+  }
+}

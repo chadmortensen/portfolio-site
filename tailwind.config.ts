@@ -55,16 +55,6 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				sidebar: {
-					DEFAULT: 'hsl(var(--sidebar-background))',
-					foreground: 'hsl(var(--sidebar-foreground))',
-					primary: 'hsl(var(--sidebar-primary))',
-					'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
-					accent: 'hsl(var(--sidebar-accent))',
-					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
-					border: 'hsl(var(--sidebar-border))',
-					ring: 'hsl(var(--sidebar-ring))'
-				},
 				// Swiss Design Colors
 				swiss: {
 					charcoal: 'hsl(var(--swiss-charcoal))',
@@ -86,6 +76,23 @@ export default {
 				'surface-primary': 'hsl(var(--surface-primary))',
 				'surface-secondary': 'hsl(var(--surface-secondary))',
 				'surface-tertiary': 'hsl(var(--surface-tertiary))'
+			},
+			// Token colors that need an opacity modifier (bg-scrim/70) or apply to one property only.
+			textColor: {
+				'on-image': 'hsl(var(--text-on-image) / <alpha-value>)',
+				'nav-muted': 'hsl(var(--nav-muted) / <alpha-value>)',
+			},
+			backgroundColor: {
+				scrim: 'hsl(var(--surface-scrim) / <alpha-value>)',
+				'nav-track': 'hsl(var(--nav-track) / <alpha-value>)',
+				'button-primary-hover': 'hsl(var(--button-primary-hover) / <alpha-value>)',
+			},
+			borderColor: {
+				'on-image': 'hsl(var(--border-on-image) / <alpha-value>)',
+			},
+			boxShadow: {
+				'nav-pill': 'var(--shadow-nav-pill)',
+				'nav-indicator': 'var(--shadow-nav-indicator)',
 			},
 			borderRadius: {
 				DEFAULT: '0.375rem',

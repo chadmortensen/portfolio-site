@@ -6,8 +6,8 @@
   --cm-ink: hsl(var(--text-primary));
   --cm-muted: hsl(var(--text-secondary));
   --cm-line: hsl(var(--swiss-light));
-  --cm-faint: hsl(0 0% 94%);
-  --cm-node: hsl(0 0% 62%);
+  --cm-faint: hsl(var(--color-neutral-94));
+  --cm-node: hsl(var(--color-neutral-62));
   --cm-accent: hsl(var(--accent-blue));
   --cm-card: hsl(var(--surface-primary) / 0.94);
   --cm-radius: 0.75rem;
@@ -47,7 +47,7 @@
   background: var(--cm-card);
   border: 1px solid var(--cm-line);
   border-radius: var(--cm-radius);
-  box-shadow: 0 0.5rem 1.5rem rgb(15 23 42 / 0.08);
+  box-shadow: 0 0.5rem 1.5rem rgb(15 23 42 / 0.08); /* token-ok: Chad Mapped panel shadow, local to that app */
   backdrop-filter: blur(8px);
 }
 .cm-top {
@@ -67,7 +67,7 @@
 .cm-seg { display: inline-flex; gap: 0.125rem; padding: 0.25rem; border-radius: 9999px; background: hsl(var(--nav-track)); }
 .cm-seg button { font-size: 0.85rem; font-weight: 500; line-height: 1.25rem; padding: 0.3rem 0.9rem; border-radius: 9999px; color: hsl(var(--nav-muted)); background: transparent; transition: color 0.15s, background-color 0.15s, box-shadow 0.15s; }
 .cm-seg button:hover { color: var(--cm-ink); }
-.cm-seg button[aria-pressed="true"] { background: hsl(var(--surface-primary)); color: var(--cm-ink); box-shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06); }
+.cm-seg button[aria-pressed="true"] { background: hsl(var(--surface-primary)); color: var(--cm-ink); box-shadow: 0 1px 3px hsl(var(--shadow-color) / 0.1), 0 1px 2px hsl(var(--shadow-color) / 0.06); }
 .cm-note { margin: 0; font-size: 0.8rem; color: var(--cm-muted); line-height: 1.45; }
 .cm-note b { color: var(--cm-ink); font-weight: 600; }
 
@@ -82,7 +82,7 @@
   background: hsl(var(--surface-primary));
   border: 1px solid var(--cm-line);
   border-radius: 9999px;
-  box-shadow: 0 4px 16px hsl(0 0% 0% / 0.06);
+  box-shadow: 0 4px 16px hsl(var(--shadow-color) / 0.06);
 }
 .cm-zoom button {
   width: 2.5rem; height: 2.25rem; display: grid; place-items: center;
@@ -345,5 +345,5 @@
 
 .dark .chad-mapped {
   --cm-faint: hsl(var(--nav-track));
-  --cm-node: hsl(213 10% 45%);
+  --cm-node: hsl(var(--color-slate-45));
 }

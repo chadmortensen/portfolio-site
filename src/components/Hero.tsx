@@ -642,7 +642,7 @@ const Hero = () => {
     };
   }, [heroLayout]);
 
-  const heroTextClass = activeBackground?.textTheme === "light" ? "text-[#FBF4EA]" : "text-text-primary";
+  const heroTextClass = activeBackground?.textTheme === "light" ? "text-on-image" : "text-text-primary";
   const heroTextPanelClass = `hero-text-panel hero-text-panel--${activeBackground?.textTheme === "light" ? "light-text" : "dark-text"}`;
   const hasVideoBackground = activeBackground?.mediaType === "video";
   const heroSectionClass = `hero-photo-bg${activeBackground?.overlay ? " hero-photo-bg--overlay" : ""} min-h-screen bg-surface-secondary`;
@@ -680,7 +680,7 @@ const Hero = () => {
     </>
   );
   // Hero buttons use the site-wide .btn-shadow (a button-sized version of the case study card shadow).
-  const primaryButtonClass = "btn-shadow w-full rounded-[4rem] px-6 py-3 bg-text-primary text-surface-primary text-body hover:bg-[hsl(var(--btn-primary-hover))] transition-all duration-200 focus:outline-2 focus:outline-accent-blue focus:outline-offset-2";
+  const primaryButtonClass = "btn-shadow w-full rounded-[4rem] px-6 py-3 bg-text-primary text-surface-primary text-body hover:bg-button-primary-hover transition-all duration-200 focus:outline-2 focus:outline-accent-blue focus:outline-offset-2";
   const secondaryButtonClass = "btn-shadow w-full rounded-[4rem] px-6 py-3 border border-swiss-light bg-surface-primary text-text-primary text-body transition-all duration-200 focus:outline-2 focus:outline-accent-blue focus:outline-offset-2";
 
   if (heroLayout !== "classic") {
@@ -773,7 +773,7 @@ const Hero = () => {
           aria-hidden="true"
         />
       )}
-      <div className="absolute inset-x-0 bottom-0 z-20 border-t border-white/10 bg-black/70 text-[#FBF4EA] backdrop-blur-xl backdrop-saturate-150">
+      <div className="absolute inset-x-0 bottom-0 z-20 border-t border-on-image/10 bg-scrim/70 text-on-image backdrop-blur-xl backdrop-saturate-150">
         <div
           className="mx-auto flex min-h-11 items-center justify-center gap-2 px-4 py-2 text-center text-base font-normal"
           aria-label={`Current Portland weather: ${displayedWeather.temperature} degrees and ${displayedWeather.condition}`}

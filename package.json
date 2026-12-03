@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "build:dev": "vite build --mode development",
-    "lint": "eslint .",
+    "lint": "npm run lint:tokens && eslint .",
+    "lint:tokens": "node scripts/check-tokens.mjs",
     "preview": "vite preview",
     "export:chad-mapped": "node scripts/chad-mapped.mjs",
     "tokens": "node scripts/build-tokens.mjs"

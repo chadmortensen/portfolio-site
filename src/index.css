@@ -9,10 +9,10 @@
   position: sticky;
   top: 3.8125rem;
   z-index: 40;
-  border-bottom: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0; /* token-ok: local-only MDX editor */
+  background: #f8fafc; /* token-ok: local-only MDX editor */
   padding: 0.5rem 0.75rem;
-  box-shadow: 0 0.25rem 0.75rem rgb(15 23 42 / 0.08);
+  box-shadow: 0 0.25rem 0.75rem rgb(15 23 42 / 0.08); /* token-ok: local-only MDX editor */
 }
 
 .portfolio-mdx-editor-content {
@@ -454,7 +454,7 @@ html.hero-framed-active #main-content > #case-studies {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  background-color: #2a2a2a;
+  background-color: hsl(var(--photo-placeholder));
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -467,8 +467,8 @@ html.hero-framed-active #main-content > #case-studies {
   inset: 0;
   z-index: 1;
   box-shadow:
-    inset 0 1px 4px rgb(0 0 0 / 0.35),
-    inset 0 0 0 1px rgb(0 0 0 / 0.12);
+    inset 0 1px 4px hsl(var(--shadow-color) / 0.35),
+    inset 0 0 0 1px hsl(var(--shadow-color) / 0.12);
   pointer-events: none;
 }
 
@@ -480,7 +480,7 @@ html.hero-framed-active #main-content > #case-studies {
   gap: 0.5em;
   height: 18cqi;
   padding: 0 0.25rem;
-  color: #2b2f3a;
+  color: hsl(var(--photo-caption-ink));
   font-family: "Permanent Marker", "Outfit", cursive;
   font-size: clamp(0.8rem, 4.4cqi, 1.5rem);
   line-height: 1.1;
@@ -616,7 +616,7 @@ html.hero-framed-active #main-content > #case-studies {
   background: hsl(var(--background));
   border: 1px solid hsl(var(--border));
   border-radius: 6px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px -1px hsl(var(--shadow-color) / 0.1);
 }
 
 .rich-text-editor .ql-snow .ql-picker-item:hover {
@@ -627,7 +627,7 @@ html.hero-framed-active #main-content > #case-studies {
   background: hsl(var(--background));
   border: 1px solid hsl(var(--border));
   border-radius: 6px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px -1px hsl(var(--shadow-color) / 0.1);
 }
 
 /* Prose styling for rendered content */
@@ -732,17 +732,18 @@ html.hero-framed-active #main-content > #case-studies {
   }
 }
 
-/* Typography scale - Mobile First */
-.text-display { font-size: 2.25rem; font-weight: 400; line-height: 1.1; }
-.text-headline { font-size: 1.875rem; font-weight: 400; line-height: 1.2; }
-.text-title { font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
-.text-title2 { font-size: 1.2rem; font-weight: 400; line-height: 1.3;}
-.text-case-study-title { font-size: 1.3rem !important; font-weight: 400; line-height: 1.3; }
-.text-case-study-label { font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
-.text-case-study-body { font-size: 1.1rem; font-weight: 400; line-height: 1.6; }
-.text-body { font-size: 1.1rem; font-weight: 400; line-height: 1.6; }
-.text-nav { font-size: 1.1rem; font-weight: 400; line-height: 1.6; }
-.text-caption { font-size: 0.875rem; font-weight: 400; line-height: 1.5; }
+/* Type styles. Sizes, weights and line heights come from tokens/styles.json;
+   sizes that step up at 768px are switched in tokens.css, not here. */
+.text-display { font-size: var(--type-display-size); font-weight: var(--type-display-weight); line-height: var(--type-display-line-height); }
+.text-headline { font-size: var(--type-headline-size); font-weight: var(--type-headline-weight); line-height: var(--type-headline-line-height); }
+.text-title { font-size: var(--type-title-size); font-weight: var(--type-title-weight); line-height: var(--type-title-line-height); }
+.text-title2 { font-size: var(--type-title2-size); font-weight: var(--type-title2-weight); line-height: var(--type-title2-line-height); }
+.text-case-study-title { font-size: var(--type-case-study-title-size) !important; font-weight: var(--type-case-study-title-weight); line-height: var(--type-case-study-title-line-height); }
+.text-case-study-label { font-size: var(--type-case-study-label-size); font-weight: var(--type-case-study-label-weight); line-height: var(--type-case-study-label-line-height); }
+.text-case-study-body { font-size: var(--type-case-study-body-size); font-weight: var(--type-case-study-body-weight); line-height: var(--type-case-study-body-line-height); }
+.text-body { font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-line-height); }
+.text-nav { font-size: var(--type-nav-size); font-weight: var(--type-nav-weight); line-height: var(--type-nav-line-height); }
+.text-caption { font-size: var(--type-caption-size); font-weight: var(--type-caption-weight); line-height: var(--type-caption-line-height); }
 
 /* Android-specific typography adjustments */
 @media (max-width: 480px) {
@@ -750,13 +751,6 @@ html.hero-framed-active #main-content > #case-studies {
     word-break: keep-all;
     hyphens: none;
   }
-}
-
-@media (min-width: 768px) {
-  .text-display { font-size: 5rem; }
-  .text-headline { font-size: 2.5rem; }
-  .text-title { font-size: 1.3rem; }
-  .text-title2 { font-size: 1.6rem; }
 }
 
 /* Prevent horizontal overflow */
@@ -1056,7 +1050,7 @@ h4 {
   height: calc(var(--switch-knob) + var(--switch-inset) * 2);
   border-radius: 9999px;
   background: hsl(var(--nav-muted) / 0.16);
-  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
+  box-shadow: inset 0 1px 2px hsl(var(--shadow-color) / 0.12);
 }
 .theme-switch__option {
   position: absolute;
@@ -1084,12 +1078,12 @@ h4 {
   border-radius: 9999px;
   background: hsl(var(--surface-primary));
   color: hsl(var(--text-primary));
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.1);
+  box-shadow: 0 1px 3px hsl(var(--shadow-color) / 0.2), 0 1px 2px hsl(var(--shadow-color) / 0.1);
   pointer-events: none;
   transform: translateX(calc(var(--theme-pos, 0) * var(--switch-step)));
   transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.dark .theme-switch { background: hsl(0 0% 0% / 0.3); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4); }
+.dark .theme-switch { background: hsl(var(--shadow-color) / 0.3); box-shadow: inset 0 1px 2px hsl(var(--shadow-color) / 0.4); }
 .dark .theme-switch__knob { background: hsl(var(--text-primary)); color: hsl(var(--surface-primary)); }
 @media (prefers-reduced-motion: reduce) { .theme-switch__knob { transition: none; } }
 /* Phones: a bigger switch to match the 44px-tall nav items; each slot's hit area extends to 44px tall. */
@@ -1134,16 +1128,16 @@ html.dark { color-scheme: dark; }
 
 /* Shadows need more weight to show on a dark page. */
 .dark .case-study-slide,
-.dark .nav-case-card { box-shadow: 0 22px 40px -24px rgb(0 0 0 / 0.75); }
+.dark .nav-case-card { box-shadow: 0 22px 40px -24px hsl(var(--shadow-color) / 0.75); }
 .dark .case-study-slide:hover,
 .dark .case-study-slide:has(.case-study-slide-link:focus-visible),
-.dark .nav-case-card[data-highlighted] { box-shadow: 0 30px 50px -22px rgb(0 0 0 / 0.85); }
-.dark .btn-shadow { box-shadow: 0 8px 16px -9px rgb(0 0 0 / 0.7); }
-.dark .btn-shadow:hover { box-shadow: 0 11px 20px -9px rgb(0 0 0 / 0.8); }
+.dark .nav-case-card[data-highlighted] { box-shadow: 0 30px 50px -22px hsl(var(--shadow-color) / 0.85); }
+.dark .btn-shadow { box-shadow: 0 8px 16px -9px hsl(var(--shadow-color) / 0.7); }
+.dark .btn-shadow:hover { box-shadow: 0 11px 20px -9px hsl(var(--shadow-color) / 0.8); }
 .dark .case-study-gallery-arrow { background: hsl(var(--text-primary) / 0.08); }
 .dark .case-study-gallery-arrow:hover:not(:disabled) { background: hsl(var(--text-primary) / 0.16); }
-.dark .hero-print__paper { box-shadow: 0 26px 40px -18px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.3); }
-.dark .about-personal-photo { box-shadow: 0 18px 35px rgb(0 0 0 / 0.5), 0 3px 8px rgb(0 0 0 / 0.3); }
+.dark .hero-print__paper { box-shadow: 0 26px 40px -18px hsl(var(--shadow-color) / 0.75), 0 2px 6px hsl(var(--shadow-color) / 0.3); }
+.dark .about-personal-photo { box-shadow: 0 18px 35px hsl(var(--shadow-color) / 0.5), 0 3px 8px hsl(var(--shadow-color) / 0.3); }
 
 /* Screenshots sit on a paper mat, like the hero print, so their white reads as paper. */
 .dark .case-study-screenshot {
@@ -1151,7 +1145,7 @@ html.dark { color-scheme: dark; }
   background-color: hsl(var(--screenshot-mat));
   border-color: transparent;
   border-radius: 14px;
-  box-shadow: 0 26px 44px -22px rgb(0 0 0 / 0.75);
+  box-shadow: 0 26px 44px -22px hsl(var(--shadow-color) / 0.75);
 }
 
 /* Photos (including the tilted photo in a photo stack): a faint light hairline only. */
@@ -1161,7 +1155,7 @@ html.dark { color-scheme: dark; }
   background: none;
   border: 1px solid hsl(var(--img-hairline) / 0.12);
   border-radius: 10px;
-  box-shadow: 0 24px 40px -22px rgb(0 0 0 / 0.7);
+  box-shadow: 0 24px 40px -22px hsl(var(--shadow-color) / 0.7);
 }
 
 /* Untagged images marked `mat` (white diagrams and screenshots in the older
@@ -1171,11 +1165,11 @@ html.dark { color-scheme: dark; }
   background-color: hsl(var(--screenshot-mat));
   border-color: transparent;
   border-radius: 14px;
-  box-shadow: 0 26px 44px -22px rgb(0 0 0 / 0.75);
+  box-shadow: 0 26px 44px -22px hsl(var(--shadow-color) / 0.75);
 }
 
 /* Phone mock-ups: the frame is the edge, so only the shadow changes. */
-.dark .case-study-phone { filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.6)); }
+.dark .case-study-phone { filter: drop-shadow(0 18px 22px hsl(var(--shadow-color) / 0.6)); }
 
 
 /* ---------- Hand-drawn marker stroke (replaced the flat 3px rules) ---------- */

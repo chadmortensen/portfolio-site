@@ -5,10 +5,13 @@
   --color-neutral-0: 0 0% 0%;
   --color-neutral-8: 0 0% 8%;
   --color-neutral-15: 0 0% 15%;
+  --color-neutral-16: 0 0% 16.5%;
   --color-neutral-40: 0 0% 40%;
   --color-neutral-45: 0 0% 45%;
+  --color-neutral-62: 0 0% 62%;
   --color-neutral-85: 0 0% 85%;
   --color-neutral-90: 0 0% 90%;
+  --color-neutral-94: 0 0% 94%;
   --color-neutral-96: 0 0% 96%;
   --color-neutral-98: 0 0% 98%;
   --color-neutral-100: 0 0% 100%;
@@ -39,6 +42,7 @@
   --color-slate-18: 213 24% 18%;
   --color-slate-20: 212 32% 20%;
   --color-slate-26: 214 22% 26%;
+  --color-slate-45: 213 10% 45%;
   --color-slate-52: 213 12% 52%;
   --color-slate-68: 213 19% 68%;
   --color-slate-82: 213 24% 82%;
@@ -58,8 +62,26 @@
   --color-ember-90: 37 25% 90%;
   --color-ember-92: 35 40% 92%;
   --color-glow-92: 32 100% 92%;
+  --color-graphite-20: 224 14.85% 19.8%;
   --radius-base: 0rem;
   --font-family-sans: Outfit, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-14: 0.875rem;
+  --font-size-18: 1.1rem;
+  --font-size-19: 1.2rem;
+  --font-size-21: 1.3rem;
+  --font-size-26: 1.6rem;
+  --font-size-30: 1.875rem;
+  --font-size-36: 2.25rem;
+  --font-size-40: 2.5rem;
+  --font-size-80: 5rem;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-line-height-110: 1.1;
+  --font-line-height-120: 1.2;
+  --font-line-height-130: 1.3;
+  --font-line-height-140: 1.4;
+  --font-line-height-150: 1.5;
+  --font-line-height-160: 1.6;
   --space-18: 4.5rem;
   --space-22: 5.5rem;
 }
@@ -71,13 +93,16 @@
   --text-muted: var(--color-neutral-45);
   --text-on-primary: var(--color-neutral-98);
   --text-on-danger: var(--color-neutral-98);
+  --text-on-image: var(--color-cream-95);
   --surface-page: var(--color-neutral-100);
   --surface-raised: var(--color-neutral-100);
   --surface-subtle: var(--color-neutral-96);
   --surface-tint: var(--color-cream-98);
   --surface-paper: var(--color-neutral-98);
+  --surface-scrim: var(--color-neutral-0);
   --border-default: var(--color-neutral-90);
   --border-strong: var(--color-neutral-85);
+  --border-on-image: var(--color-neutral-100);
   --ink-strong: var(--color-neutral-15);
   --ink-shadow: var(--color-neutral-8);
   --accent-link: var(--color-blue-40);
@@ -90,17 +115,12 @@
   --photo-print-paper: var(--color-cream-99);
   --photo-screenshot-mat: var(--color-neutral-100);
   --photo-hairline: var(--color-neutral-85);
+  --photo-placeholder: var(--color-neutral-16);
+  --photo-caption-ink: var(--color-graphite-20);
   --nav-track: var(--color-gray-96);
   --nav-muted: var(--color-gray-46);
   --button-primary-hover: var(--color-stone-18);
-  --sidebar-background: var(--color-neutral-98);
-  --sidebar-foreground: var(--color-stone-7);
-  --sidebar-primary: var(--color-stone-7);
-  --sidebar-primary-foreground: var(--color-neutral-98);
-  --sidebar-accent: var(--color-neutral-96);
-  --sidebar-accent-foreground: var(--color-stone-7);
-  --sidebar-border: var(--color-neutral-90);
-  --sidebar-ring: var(--color-stone-7);
+  --shadow-color: var(--color-neutral-0);
 }
 
 /* Semantic tokens: dark theme. */
@@ -110,13 +130,16 @@
   --text-muted: var(--color-slate-52);
   --text-on-primary: var(--color-slate-11);
   --text-on-danger: var(--color-slate-94);
+  --text-on-image: var(--color-cream-95);
   --surface-page: var(--color-slate-11);
   --surface-raised: var(--color-slate-14);
   --surface-subtle: var(--color-slate-18);
   --surface-tint: var(--color-slate-14);
   --surface-paper: var(--color-slate-14);
+  --surface-scrim: var(--color-neutral-0);
   --border-default: var(--color-slate-26);
   --border-strong: var(--color-slate-26);
+  --border-on-image: var(--color-neutral-100);
   --ink-strong: var(--color-neutral-15);
   --ink-shadow: var(--color-neutral-0);
   --accent-link: var(--color-sky-72);
@@ -129,17 +152,12 @@
   --photo-print-paper: var(--color-slate-92);
   --photo-screenshot-mat: var(--color-slate-84);
   --photo-hairline: var(--color-ice-89);
+  --photo-placeholder: var(--color-neutral-16);
+  --photo-caption-ink: var(--color-graphite-20);
   --nav-track: var(--color-slate-18);
   --nav-muted: var(--color-slate-68);
   --button-primary-hover: var(--color-slate-82);
-  --sidebar-background: var(--color-neutral-98);
-  --sidebar-foreground: var(--color-stone-7);
-  --sidebar-primary: var(--color-stone-7);
-  --sidebar-primary-foreground: var(--color-neutral-98);
-  --sidebar-accent: var(--color-neutral-96);
-  --sidebar-accent-foreground: var(--color-stone-7);
-  --sidebar-border: var(--color-neutral-90);
-  --sidebar-ring: var(--color-stone-7);
+  --shadow-color: var(--color-neutral-0);
 }
 
 /* Semantic tokens: fireside theme. */
@@ -149,13 +167,16 @@
   --text-muted: var(--color-ember-52);
   --text-on-primary: var(--color-ember-10);
   --text-on-danger: var(--color-ember-92);
+  --text-on-image: var(--color-cream-95);
   --surface-page: var(--color-ember-10);
   --surface-raised: var(--color-ember-13);
   --surface-subtle: var(--color-ember-16);
   --surface-tint: var(--color-ember-13);
   --surface-paper: var(--color-ember-13);
+  --surface-scrim: var(--color-neutral-0);
   --border-default: var(--color-ember-24);
   --border-strong: var(--color-ember-24);
+  --border-on-image: var(--color-neutral-100);
   --ink-strong: var(--color-neutral-15);
   --ink-shadow: var(--color-neutral-0);
   --accent-link: var(--color-blue-72);
@@ -168,17 +189,56 @@
   --photo-print-paper: var(--color-ember-90);
   --photo-screenshot-mat: var(--color-ember-83);
   --photo-hairline: var(--color-glow-92);
+  --photo-placeholder: var(--color-neutral-16);
+  --photo-caption-ink: var(--color-graphite-20);
   --nav-track: var(--color-ember-16);
   --nav-muted: var(--color-ember-66);
   --button-primary-hover: var(--color-ember-82);
-  --sidebar-background: var(--color-neutral-98);
-  --sidebar-foreground: var(--color-stone-7);
-  --sidebar-primary: var(--color-stone-7);
-  --sidebar-primary-foreground: var(--color-neutral-98);
-  --sidebar-accent: var(--color-neutral-96);
-  --sidebar-accent-foreground: var(--color-stone-7);
-  --sidebar-border: var(--color-neutral-90);
-  --sidebar-ring: var(--color-stone-7);
+  --shadow-color: var(--color-neutral-0);
+}
+
+/* Styles: type and shadows, the same in every theme. */
+:root {
+  --type-display-size: var(--font-size-36);
+  --type-display-weight: var(--font-weight-regular);
+  --type-display-line-height: var(--font-line-height-110);
+  --type-headline-size: var(--font-size-30);
+  --type-headline-weight: var(--font-weight-regular);
+  --type-headline-line-height: var(--font-line-height-120);
+  --type-title-size: var(--font-size-19);
+  --type-title-weight: var(--font-weight-semibold);
+  --type-title-line-height: var(--font-line-height-130);
+  --type-title2-size: var(--font-size-19);
+  --type-title2-weight: var(--font-weight-regular);
+  --type-title2-line-height: var(--font-line-height-130);
+  --type-case-study-title-size: var(--font-size-21);
+  --type-case-study-title-weight: var(--font-weight-regular);
+  --type-case-study-title-line-height: var(--font-line-height-130);
+  --type-case-study-label-size: var(--font-size-18);
+  --type-case-study-label-weight: var(--font-weight-semibold);
+  --type-case-study-label-line-height: var(--font-line-height-140);
+  --type-case-study-body-size: var(--font-size-18);
+  --type-case-study-body-weight: var(--font-weight-regular);
+  --type-case-study-body-line-height: var(--font-line-height-160);
+  --type-body-size: var(--font-size-18);
+  --type-body-weight: var(--font-weight-regular);
+  --type-body-line-height: var(--font-line-height-160);
+  --type-nav-size: var(--font-size-18);
+  --type-nav-weight: var(--font-weight-regular);
+  --type-nav-line-height: var(--font-line-height-160);
+  --type-caption-size: var(--font-size-14);
+  --type-caption-weight: var(--font-weight-regular);
+  --type-caption-line-height: var(--font-line-height-150);
+  --shadow-nav-pill: 0px 8px 24px -12px hsl(0 0% 0% / 0.25);
+  --shadow-nav-indicator: 0px 1px 3px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px 0px hsl(0 0% 0% / 0.06);
+}
+@media (min-width: 768px) {
+  :root {
+    --type-display-size: var(--font-size-80);
+    --type-headline-size: var(--font-size-40);
+    --type-title-size: var(--font-size-21);
+    --type-title2-size: var(--font-size-26);
+  }
 }
 
 /* Earlier variable names, kept so existing classes and styles keep working.

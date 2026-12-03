@@ -19,6 +19,10 @@
     "on-danger": {
       "$type": "color",
       "$value": "{color.slate.94}"
+    },
+    "on-image": {
+      "$type": "color",
+      "$value": "{color.cream.95}"
     }
   },
   "surface": {
@@ -41,6 +45,10 @@
     "paper": {
       "$type": "color",
       "$value": "{color.slate.14}"
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.neutral.0}"
     }
   },
   "border": {
@@ -51,6 +59,10 @@
     "strong": {
       "$type": "color",
       "$value": "{color.slate.26}"
+    },
+    "on-image": {
+      "$type": "color",
+      "$value": "{color.neutral.100}"
     }
   },
   "ink": {
@@ -111,6 +123,14 @@
     "hairline": {
       "$type": "color",
       "$value": "{color.ice.89}"
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.neutral.16}"
+    },
+    "caption-ink": {
+      "$type": "color",
+      "$value": "{color.graphite.20}"
     }
   },
   "nav": {
@@ -129,38 +149,10 @@
       "$value": "{color.slate.82}"
     }
   },
-  "sidebar": {
-    "background": {
+  "shadow": {
+    "color": {
       "$type": "color",
-      "$value": "{color.neutral.98}"
-    },
-    "foreground": {
-      "$type": "color",
-      "$value": "{color.stone.7}"
-    },
-    "primary": {
-      "$type": "color",
-      "$value": "{color.stone.7}"
-    },
-    "primary-foreground": {
-      "$type": "color",
-      "$value": "{color.neutral.98}"
-    },
-    "accent": {
-      "$type": "color",
-      "$value": "{color.neutral.96}"
-    },
-    "accent-foreground": {
-      "$type": "color",
-      "$value": "{color.stone.7}"
-    },
-    "border": {
-      "$type": "color",
-      "$value": "{color.neutral.90}"
-    },
-    "ring": {
-      "$type": "color",
-      "$value": "{color.stone.7}"
+      "$value": "{color.neutral.0}"
     }
   }
 }

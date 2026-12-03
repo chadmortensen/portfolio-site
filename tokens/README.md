@@ -1,6 +1,6 @@
 # Design tokens
 
-The single source for the site's colors, radius, font and spacing. Files use the
+The single source for the site's colors, type, shadows, radius and spacing. Files use the
 [W3C Design Tokens (DTCG)](https://www.designtokens.org/) format.
 
 | File | Tier | What's in it |
@@ -8,10 +8,11 @@ The single source for the site's colors, radius, font and spacing. Files use the
 | `primitives.json` | Primitives | Raw values with no meaning: the color palette (named by family and lightness, e.g. `color.slate.11`), radius, font family, spacing |
 | `semantic/light.json` | Semantic | What each color is for (`text.primary`, `surface.page`, `border.default`, `accent.link`, ...), pointing at primitives |
 | `semantic/dark.json` | Semantic | The same tokens for dark mode (Portland Night) |
-| `semantic/fireside.json` | Semantic | The same tokens for the parked Fireside dark palette |
+| `semantic/fireside.json` | Semantic | The same tokens for the Fireside dark palette |
+| `styles.json` | Styles | Type styles (`type.body`, `type.display`, ...) and named shadows, the same in every theme |
 
 Every semantic file must define the same tokens. Component-level tokens (`nav.track`,
-`photo.print-paper`, `button.primary-hover`, `sidebar.*`) live in the semantic files
+`photo.print-paper`, `button.primary-hover`) live in the semantic files
 for now, under their own groups.
 
 ## Editing
@@ -21,6 +22,16 @@ for now, under their own groups.
 3. Commit both.
 
 Never edit `src/styles/tokens.css` by hand.
+
+## Using tokens
+
+- Colors: Tailwind classes (`text-text-primary`, `bg-surface-secondary`, `border-on-image/10`) or `hsl(var(--token))` in CSS.
+- Shadows: `hsl(var(--shadow-color) / 0.2)` for the color, or a named shadow such as `shadow-nav-pill`.
+- Type: the `.text-display`, `.text-headline`, `.text-title`, `.text-body`, `.text-caption` classes read the `--type-*` variables.
+
+`npm run lint` starts with `npm run lint:tokens` (`scripts/check-tokens.mjs`), which fails on
+Tailwind palette classes (`text-gray-500`), arbitrary values with raw colors (`text-[#FBF4EA]`)
+and raw color literals in CSS or TS. A line can opt out with a `token-ok: <reason>` comment.
 
 ## Earlier variable names
 

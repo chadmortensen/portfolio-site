@@ -63,7 +63,7 @@ const caseStudies = [
 ];
 
 const itemClass =
-  "relative z-10 flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[0.9375rem] font-medium leading-6 max-[374px]:px-2 max-[374px]:text-[0.875rem] max-[359px]:px-1.5 sm:px-4 sm:py-1.5 sm:text-[0.95rem] sm:leading-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent-blue focus-visible:outline-offset-2";
+  "relative z-10 flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[0.9375rem] font-medium leading-6 max-[374px]:px-2 max-[374px]:text-sm max-[359px]:px-1.5 sm:px-4 sm:py-1.5 sm:text-[0.95rem] sm:leading-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent-blue focus-visible:outline-offset-2";
 
 const THEME_OPTIONS: { value: Theme; label: string; Icon: typeof Sun }[] = [
   { value: "light", label: "Light", Icon: Sun },
@@ -199,17 +199,17 @@ const Navigation = () => {
   };
 
   const colorFor = (href: string) =>
-    activeHref === href ? "text-text-primary" : "text-[hsl(var(--nav-muted))] hover:text-text-primary";
+    activeHref === href ? "text-text-primary" : "text-nav-muted hover:text-text-primary";
 
   return (
     <nav
       aria-label="Main navigation"
       className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 sm:px-4 pt-[calc(1rem+env(safe-area-inset-top,0px))]"
     >
-      <div className={`pointer-events-auto relative flex items-center gap-0.5 rounded-full bg-[hsl(var(--nav-track)/0.85)] p-1 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl backdrop-saturate-150`}>
+      <div className={`pointer-events-auto relative flex items-center gap-0.5 rounded-full bg-nav-track/85 p-1 shadow-nav-pill backdrop-blur-xl backdrop-saturate-150`}>
         <span
           aria-hidden="true"
-          className="absolute top-1 bottom-1 rounded-full bg-surface-primary shadow-[0_1px_3px_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.06)] transition-all duration-300 ease-out"
+          className="absolute top-1 bottom-1 rounded-full bg-surface-primary shadow-nav-indicator transition-all duration-300 ease-out"
           style={{
             left: indicator?.left ?? 0,
             width: indicator?.width ?? 0,
