@@ -1,3 +1,4 @@
+import { MarginNote } from "@/components/ui/marker";
 import { Briefcase, Calendar, CircleMinus, CirclePlus, Download } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -91,8 +92,8 @@ const Experience = () => {
     <section id="experience" className="py-16 sm:py-24 bg-surface-primary">
       <div className="swiss-grid fade-in">
         <div className="col-span-12 text-center mb-12 sm:mb-16">
-          <p className="text-caption font-medium uppercase tracking-[0.08em] text-text-secondary mb-3">An experiment · work in progress</p>
-          <h2 className="text-headline text-text-primary mb-4">
+          <MarginNote accent="orange">an experiment, still in progress</MarginNote>
+          <h2 className="text-headline text-text-primary mb-6">
             <span className="sr-only">Experience: </span>
             Stories about{" "}
             {theme ? (
@@ -103,7 +104,6 @@ const Experience = () => {
               <span>the work</span>
             )}
           </h2>
-          <div className="h-[3px] w-[7rem] bg-accent-orange mx-auto mb-6"></div>
           <p className="text-body text-text-secondary max-w-3xl mx-auto px-4">
             More than 13 years leading design teams. That doesn't fit in a few case studies and a two-page résumé, so I'm trying something else: mapping the stories behind the work.
           </p>

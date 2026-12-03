@@ -1,11 +1,12 @@
+import { MarginNote } from "@/components/ui/marker";
 
 const About = () => {
   return (
     <section id="about" className="py-24 bg-surface-primary">
       <div className="swiss-grid fade-in">
         <div className="col-span-12 text-center mb-16">
-          <h2 className="text-headline text-text-primary mb-4">About Me</h2>
-          <div className="h-[3px] w-[7rem] bg-accent-teal mx-auto mb-6"></div>
+          <MarginNote accent="teal">the short version</MarginNote>
+          <h2 className="text-headline text-text-primary mb-6">About Me</h2>
           <p className="text-body text-text-secondary max-w-4xl mx-auto">
             A career in design, a love of people, and a belief that the best solutions start with empathy (and sometimes pie).
           </p>

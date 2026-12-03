@@ -1,3 +1,4 @@
+import { MarginNote } from "@/components/ui/marker";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -144,8 +145,8 @@ const CaseStudies = () => {
   return <section id="case-studies" className="case-study-gallery py-16 sm:py-24 bg-surface-secondary" aria-labelledby="case-studies-heading">
       <div className="swiss-grid fade-in">
         <div className="col-span-12 text-center mb-12 sm:mb-16">
-          <h2 id="case-studies-heading" className="text-headline text-text-primary mb-4">Case Studies: Product and Leadership</h2>
-          <div className="h-[3px] w-[7rem] bg-accent-blue mx-auto mb-6"></div>
+          <MarginNote accent="blue">the good stuff</MarginNote>
+          <h2 id="case-studies-heading" className="text-headline text-text-primary mb-6">Case Studies: Product and Leadership</h2>
           <p className="text-body text-text-secondary max-w-2xl mx-auto px-4">
             Product challenges, leadership decisions, and measurable outcomes across the work, people, and practices I’ve helped shape.
           </p>

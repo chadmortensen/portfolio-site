@@ -1,3 +1,4 @@
+import { MarkerStroke } from "@/components/ui/marker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import heroWeatherBackgrounds from "../../data/hero-weather-backgrounds.json";
 import { navigateToSection } from "@/lib/section-navigation";
@@ -698,7 +699,7 @@ const Hero = () => {
               <h1 className="text-display">
                 Chad Mortensen
               </h1>
-              <div className="hero-framed__rule h-[3px] w-[7rem] bg-current"></div>
+              <MarkerStroke className="hero-framed__rule h-[0.8rem] w-[7rem]" />
               <p className="hero-subhead">
                 {heroSubhead}
               </p>
@@ -792,7 +793,7 @@ const Hero = () => {
             <h1 className="text-display">
               Chad Mortensen
             </h1>
-            <div className="mx-auto h-[3px] w-[7rem] bg-current"></div>
+            <MarkerStroke className="mx-auto h-[0.8rem] w-[7rem]" />
             <p className="hero-subhead mx-auto max-w-xxl">
               I build teams. Ship products. <br />
               Stay calm when it gets messy.

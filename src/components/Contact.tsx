@@ -1,3 +1,4 @@
+import { MarginNote } from "@/components/ui/marker";
 
 import { Mail, Linkedin, Phone, MapPin, FileText } from "lucide-react";
 import { RESUME_URL } from "@/lib/resume";
@@ -7,8 +8,8 @@ const Contact = () => {
     <section id="contact" className="py-24 bg-surface-primary">
       <div className="swiss-grid fade-in">
         <div className="col-span-12 text-center mb-16">
-          <h2 className="text-headline text-text-primary mb-4">Let's Connect</h2>
-          <div className="h-[3px] w-[7rem] bg-accent-aqua mx-auto mb-6"></div>
+          <MarginNote accent="aqua">say hi!</MarginNote>
+          <h2 className="text-headline text-text-primary mb-6">Let's Connect</h2>
           <p className="text-body text-text-secondary max-w-3xl mx-auto">
             Ready to chat? I'd love to hear about your challenges and explore potential opportunities.
           </p>

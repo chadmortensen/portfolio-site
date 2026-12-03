@@ -1,3 +1,4 @@
+import { MarkerStroke } from "@/components/ui/marker";
 import { useEffect, type ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
@@ -23,7 +24,7 @@ export const CaseStudyShell = ({ title, subtitle, children }: CaseStudyShellProp
       <div className="swiss-grid"><div className="col-span-12 lg:col-span-8 lg:col-start-3 text-center">
         <h1 className="text-display text-text-primary">{title}</h1>
         {subtitle && <p className="text-xl text-text-secondary mt-4">{subtitle}</p>}
-        <div className="h-[3px] w-28 bg-accent-blue mx-auto mt-8" />
+        <MarkerStroke className="mx-auto mt-8 h-[0.8rem] w-28 text-accent-blue" />
       </div></div>
     </header>
     <main id="main-content" tabIndex={-1} className="py-16"><div className="swiss-grid"><div className="col-span-12 space-y-24">

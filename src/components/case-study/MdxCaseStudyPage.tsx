@@ -1,3 +1,4 @@
+import { MarkerStroke } from "@/components/ui/marker";
 import type { ComponentType, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -72,7 +73,7 @@ const SectionHeader = ({ title, subheader }: Pick<CaseStudySectionProps, "title"
   <header className="mb-8">
     <h2 className="text-headline text-text-primary font-light">{title}</h2>
     {subheader && <p className="text-xl text-text-secondary font-light mt-3 mb-5">{subheader}</p>}
-    <div className="h-[3px] w-12 bg-accent-blue mt-5" />
+    <MarkerStroke className="mt-5 h-[0.6rem] w-16 text-accent-blue" />
   </header>
 );
 

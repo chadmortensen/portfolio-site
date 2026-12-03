@@ -1268,3 +1268,45 @@ html.dark { color-scheme: dark; }
 /* Phone mock-ups: the frame is the edge, so only the shadow changes. */
 .dark .case-study-phone { filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.6)); }
 
+
+/* ---------- Hand-drawn title marks (replaced the flat 3px rules) ---------- */
+.marker-stroke {
+  display: block;
+  overflow: visible;
+}
+
+/* Handwritten aside that sits above a centered section title, nudged right and tilted. */
+.margin-note {
+  --note-ink: color-mix(in oklab, hsl(var(--note-accent)) 72%, hsl(var(--text-primary)));
+  position: relative;
+  width: max-content;
+  max-width: calc(100% - 3rem);
+  margin: 0 auto 1rem;
+  transform: translateX(40%) rotate(-4deg);
+  font-family: "Permanent Marker", "Outfit", cursive;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  color: var(--note-ink);
+}
+.dark .margin-note { --note-ink: hsl(var(--note-accent)); }
+.margin-note svg {
+  position: absolute;
+  left: -2.1rem;
+  top: 0.55rem;
+  width: 2rem;
+  height: 1.9rem;
+  overflow: visible;
+}
+.margin-note svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (min-width: 1024px) {
+  .margin-note { font-size: 1.2rem; }
+}
+@media (max-width: 639px) {
+  .margin-note { transform: translateX(12%) rotate(-4deg); }
+}
