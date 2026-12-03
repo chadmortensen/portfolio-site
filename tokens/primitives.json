@@ -12,6 +12,20 @@
           ]
         }
       },
+      "5": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            0,
+            5
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
       "8": {
         "$type": "color",
         "$value": {
@@ -21,6 +35,20 @@
             0,
             8
           ]
+        }
+      },
+      "10": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            0,
+            10
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
         }
       },
       "15": {
@@ -45,6 +73,34 @@
           ]
         }
       },
+      "20": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            0,
+            20
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            0,
+            30
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
       "40": {
         "$type": "color",
         "$value": {
@@ -67,6 +123,34 @@
           ]
         }
       },
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            0,
+            50
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            0,
+            60
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
       "62": {
         "$type": "color",
         "$value": {
@@ -76,6 +160,34 @@
             0,
             62
           ]
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            0,
+            70
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            0,
+            80
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
         }
       },
       "85": {
@@ -109,6 +221,20 @@
             0,
             94
           ]
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            0,
+            95
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
         }
       },
       "96": {
@@ -145,267 +271,35 @@
         }
       }
     },
-    "stone": {
-      "7": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            24,
-            14,
-            7
-          ]
-        }
-      },
-      "18": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            24,
-            10,
-            18
-          ]
-        }
-      }
-    },
-    "cream": {
-      "95": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            35,
-            68,
-            95
-          ]
-        }
-      },
-      "98": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            40,
-            100,
-            98
-          ]
-        }
-      },
-      "99": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            45,
-            67,
-            99
-          ]
-        }
-      }
-    },
-    "gray": {
-      "46": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            220,
-            9,
-            46
-          ]
-        }
-      },
-      "96": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            220,
-            14,
-            96
-          ]
-        }
-      }
-    },
-    "red": {
-      "40": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            0,
-            75,
-            40
-          ]
-        }
-      },
-      "45": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            0,
-            62,
-            45
-          ]
-        }
-      },
-      "50": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            0,
-            62,
-            50
-          ]
-        }
-      }
-    },
-    "blue": {
-      "40": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            210,
-            80,
-            40
-          ]
-        }
-      },
-      "72": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            212,
-            77,
-            72
-          ]
-        }
-      }
-    },
-    "sky": {
-      "72": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            196,
-            82,
-            72
-          ]
-        }
-      },
-      "76": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            196,
-            82,
-            76
-          ]
-        }
-      }
-    },
-    "aqua": {
-      "70": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            195,
-            85,
-            70
-          ]
-        }
-      },
-      "72": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            195,
-            85,
-            72
-          ]
-        }
-      }
-    },
-    "teal": {
-      "45": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            180,
-            75,
-            45
-          ]
-        }
-      },
-      "55": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            180,
-            55,
-            55
-          ]
-        }
-      },
-      "58": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            180,
-            55,
-            58
-          ]
-        }
-      }
-    },
-    "orange": {
-      "35": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            25,
-            85,
-            35
-          ]
-        }
-      },
-      "58": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            26,
-            64,
-            58
-          ]
-        }
-      },
-      "63": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "hsl",
-          "components": [
-            28,
-            71,
-            63
-          ]
-        }
-      }
-    },
     "slate": {
+      "5": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            215,
+            28,
+            5
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "10": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            215,
+            28,
+            10
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
       "11": {
         "$type": "color",
         "$value": {
@@ -439,6 +333,17 @@
           ]
         }
       },
+      "19": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            224,
+            14.85,
+            19.8
+          ]
+        }
+      },
       "20": {
         "$type": "color",
         "$value": {
@@ -461,6 +366,34 @@
           ]
         }
       },
+      "30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            214,
+            19,
+            30
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            213,
+            13,
+            40
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
       "45": {
         "$type": "color",
         "$value": {
@@ -470,6 +403,31 @@
             10,
             45
           ]
+        }
+      },
+      "46": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            220,
+            9,
+            46
+          ]
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            215,
+            11,
+            50
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
         }
       },
       "52": {
@@ -483,6 +441,20 @@
           ]
         }
       },
+      "60": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            213,
+            16,
+            60
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
       "68": {
         "$type": "color",
         "$value": {
@@ -492,6 +464,34 @@
             19,
             68
           ]
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            213,
+            20,
+            70
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            213,
+            23,
+            80
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
         }
       },
       "82": {
@@ -516,6 +516,20 @@
           ]
         }
       },
+      "90": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            210,
+            14,
+            90
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
       "92": {
         "$type": "color",
         "$value": {
@@ -537,22 +551,59 @@
             94
           ]
         }
-      }
-    },
-    "ice": {
-      "89": {
+      },
+      "95": {
         "$type": "color",
         "$value": {
           "colorSpace": "hsl",
           "components": [
-            212,
-            100,
-            89
+            216,
+            24,
+            95
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "96": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            220,
+            14,
+            96
           ]
         }
       }
     },
-    "ember": {
+    "stone": {
+      "5": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            24,
+            14,
+            5
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            24,
+            14,
+            7
+          ]
+        }
+      },
       "10": {
         "$type": "color",
         "$value": {
@@ -597,6 +648,31 @@
           ]
         }
       },
+      "18": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            24,
+            10,
+            18
+          ]
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            25,
+            11,
+            20
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
       "24": {
         "$type": "color",
         "$value": {
@@ -606,6 +682,48 @@
             12,
             24
           ]
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            29,
+            11,
+            30
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            30,
+            10,
+            40
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            31,
+            9,
+            50
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
         }
       },
       "52": {
@@ -619,6 +737,20 @@
           ]
         }
       },
+      "60": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            33,
+            12,
+            60
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
       "66": {
         "$type": "color",
         "$value": {
@@ -628,6 +760,34 @@
             14,
             66
           ]
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            34,
+            16,
+            70
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            35,
+            23,
+            80
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
         }
       },
       "82": {
@@ -673,9 +833,163 @@
             92
           ]
         }
+      },
+      "95": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            35,
+            40,
+            95
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
       }
     },
-    "glow": {
+    "cream": {
+      "5": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            32,
+            100,
+            5
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "10": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            32,
+            100,
+            10
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            32,
+            100,
+            20
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            32,
+            100,
+            30
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            32,
+            100,
+            40
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            32,
+            100,
+            50
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            32,
+            100,
+            60
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            32,
+            100,
+            70
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            32,
+            100,
+            80
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            32,
+            100,
+            90
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
       "92": {
         "$type": "color",
         "$value": {
@@ -686,18 +1000,927 @@
             92
           ]
         }
+      },
+      "95": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            35,
+            68,
+            95
+          ]
+        }
+      },
+      "98": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            40,
+            100,
+            98
+          ]
+        }
+      },
+      "99": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            45,
+            67,
+            99
+          ]
+        }
       }
     },
-    "graphite": {
+    "blue": {
+      "5": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            210,
+            80,
+            5
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "10": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            210,
+            80,
+            10
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
       "20": {
         "$type": "color",
         "$value": {
           "colorSpace": "hsl",
           "components": [
-            224,
-            14.85,
-            19.8
+            210,
+            80,
+            20
           ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            210,
+            80,
+            30
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            210,
+            80,
+            40
+          ]
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            211,
+            79,
+            50
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            211,
+            78,
+            60
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            212,
+            77,
+            70
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "72": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            212,
+            77,
+            72
+          ]
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            212,
+            88,
+            80
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "89": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            212,
+            100,
+            89
+          ]
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            212,
+            100,
+            90
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            212,
+            100,
+            95
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      }
+    },
+    "cyan": {
+      "5": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            195,
+            85,
+            5
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "10": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            195,
+            85,
+            10
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            195,
+            85,
+            20
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            195,
+            85,
+            30
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            195,
+            85,
+            40
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            195,
+            85,
+            50
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            195,
+            85,
+            60
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            195,
+            85,
+            70
+          ]
+        }
+      },
+      "72": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            196,
+            82,
+            72
+          ]
+        }
+      },
+      "76": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            196,
+            82,
+            76
+          ]
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            196,
+            82,
+            80
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            196,
+            82,
+            90
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            196,
+            82,
+            95
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      }
+    },
+    "teal": {
+      "5": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            75,
+            5
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "10": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            75,
+            10
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            75,
+            20
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            75,
+            30
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            75,
+            40
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "45": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            75,
+            45
+          ]
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            65,
+            50
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "55": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            55,
+            55
+          ]
+        }
+      },
+      "58": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            55,
+            58
+          ]
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            55,
+            60
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            55,
+            70
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            55,
+            80
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            55,
+            90
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            180,
+            55,
+            95
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      }
+    },
+    "orange": {
+      "5": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            25,
+            85,
+            5
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "10": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            25,
+            85,
+            10
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            25,
+            85,
+            20
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            25,
+            85,
+            30
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "35": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            25,
+            85,
+            35
+          ]
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            25,
+            80,
+            40
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            26,
+            71,
+            50
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "58": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            26,
+            64,
+            58
+          ]
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            27,
+            67,
+            60
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "63": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            28,
+            71,
+            63
+          ]
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            28,
+            71,
+            70
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            28,
+            71,
+            80
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            28,
+            71,
+            90
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            28,
+            71,
+            95
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      }
+    },
+    "red": {
+      "5": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            75,
+            5
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "10": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            75,
+            10
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            75,
+            20
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            75,
+            30
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            75,
+            40
+          ]
+        }
+      },
+      "45": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            62,
+            45
+          ]
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            62,
+            50
+          ]
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            62,
+            60
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            62,
+            70
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            62,
+            80
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            62,
+            90
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            0,
+            62,
+            95
+          ]
+        },
+        "$extensions": {
+          "site.generated": true
         }
       }
     }

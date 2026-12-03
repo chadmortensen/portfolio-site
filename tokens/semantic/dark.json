@@ -78,7 +78,7 @@
   "accent": {
     "link": {
       "$type": "color",
-      "$value": "{color.sky.72}"
+      "$value": "{color.cyan.72}"
     },
     "teal": {
       "$type": "color",
@@ -90,13 +90,13 @@
     },
     "aqua": {
       "$type": "color",
-      "$value": "{color.sky.76}"
+      "$value": "{color.cyan.76}"
     }
   },
   "focus": {
     "ring": {
       "$type": "color",
-      "$value": "{color.sky.72}"
+      "$value": "{color.cyan.72}"
     }
   },
   "status": {
@@ -122,7 +122,7 @@
     },
     "hairline": {
       "$type": "color",
-      "$value": "{color.ice.89}"
+      "$value": "{color.blue.89}"
     },
     "placeholder": {
       "$type": "color",
@@ -130,7 +130,7 @@
     },
     "caption-ink": {
       "$type": "color",
-      "$value": "{color.graphite.20}"
+      "$value": "{color.slate.19}"
     }
   },
   "nav": {

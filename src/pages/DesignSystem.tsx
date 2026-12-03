@@ -210,16 +210,23 @@ const Foundations = () => {
         </div>
       </DocSection>
 
-      <DocSection id="palette" title="Palette" description="The raw colors (primitives). Components never use these directly; semantic tokens point at them.">
+      <DocSection
+        id="palette"
+        title="Palette"
+        description="The raw colors (primitives), nine families with a full ramp each. A step's number is its lightness, from 0 (black) to 100 (white). Steps with a dot are the original colors the site uses; the others fill out the ramp. Components never use these directly; semantic tokens point at them."
+      >
         <div className="space-y-5">
           {paletteFamilies.map(({ family, steps }) => (
             <div key={family} className="grid gap-3 sm:grid-cols-[96px_1fr] sm:items-center">
               <p className="font-mono text-sm text-text-secondary">{family}</p>
               <div className="flex flex-wrap gap-2">
                 {steps.map((step) => (
-                  <div key={step.name} className="w-14">
+                  <div key={step.name} className="w-12">
                     <Swatch cssVar={step.cssVar} className="h-10" />
-                    <p className="mt-1 text-center font-mono text-xs text-text-secondary">{step.name.split(".").pop()}</p>
+                    <p className="mt-1 flex items-center justify-center gap-1 font-mono text-xs text-text-secondary">
+                      {!step.generated && <span className="size-1.5 rounded-full bg-accent-blue" aria-label="in use" />}
+                      {step.step}
+                    </p>
                   </div>
                 ))}
               </div>

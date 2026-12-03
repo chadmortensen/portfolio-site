@@ -197,7 +197,7 @@
     },
     "aqua": {
       "$type": "color",
-      "$value": "{color.aqua.70}"
+      "$value": "{color.cyan.70}"
     }
   },
   "focus": {
@@ -265,18 +265,18 @@
     },
     "caption-ink": {
       "$type": "color",
-      "$value": "{color.graphite.20}",
+      "$value": "{color.slate.19}",
       "$description": "Marker ink for the handwritten photo caption."
     }
   },
   "nav": {
     "track": {
       "$type": "color",
-      "$value": "{color.gray.96}"
+      "$value": "{color.slate.96}"
     },
     "muted": {
       "$type": "color",
-      "$value": "{color.gray.46}"
+      "$value": "{color.slate.46}"
     }
   },
   "button": {

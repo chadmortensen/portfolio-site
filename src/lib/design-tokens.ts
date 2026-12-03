@@ -61,10 +61,19 @@ export const semanticColors: SemanticColor[] = [...walk(light)].map(([trail, tok
   refs: refsFor(trail),
 }));
 
-/** Primitive color families, in file order: neutral, stone, cream, … */
+/**
+ * Primitive color families, in file order. Each step is named for its lightness.
+ * Steps the site uses came from the original design; the rest were generated to
+ * fill out the ramp (marked "site.generated" in the JSON).
+ */
 export const paletteFamilies = Object.entries(primitives.color).map(([family, steps]) => ({
   family,
-  steps: Object.keys(steps).map((step) => ({ name: `color.${family}.${step}`, cssVar: `--color-${family}-${step}` })),
+  steps: Object.entries(steps as Record<string, TokenNode>).map(([step, token]) => ({
+    name: `color.${family}.${step}`,
+    step,
+    cssVar: `--color-${family}-${step}`,
+    generated: !!(token.$extensions as Record<string, unknown> | undefined)?.["site.generated"],
+  })),
 }));
 
 export type TypeStyleDoc = {
