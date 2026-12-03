@@ -257,6 +257,59 @@ main article figure figcaption p {
     --nav-muted: 34 14% 66%;
     --btn-primary-hover: 35 24% 82%;
   }
+
+  /* Holiday: "Portland Night", a deep blue slate with cool white type, aqua links
+     and the orange rule as a warm counterpoint. Always paired with .dark, so the
+     dark image treatments (paper mat, hairlines, shadows) carry over; only the
+     palette changes. Lifted one step from the mockup, like Fireside. Snow is
+     drawn by src/components/HolidaySnow.tsx. */
+  .dark.holiday {
+    --background: 215 28% 11%;
+    --foreground: 213 33% 94%;
+    --card: 214 26% 14%;
+    --card-foreground: 213 33% 94%;
+    --popover: 214 26% 14%;
+    --popover-foreground: 213 33% 94%;
+    --primary: 213 33% 94%;
+    --primary-foreground: 215 28% 11%;
+    --secondary: 213 24% 18%;
+    --secondary-foreground: 213 33% 94%;
+    --muted: 213 24% 18%;
+    --muted-foreground: 213 19% 68%;
+    --accent: 213 24% 18%;
+    --accent-foreground: 213 33% 94%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 213 33% 94%;
+    --border: 214 22% 26%;
+    --input: 214 22% 26%;
+    --ring: 196 82% 72%;
+
+    --swiss-medium: 213 12% 52%;
+    --swiss-light: 214 22% 26%;
+    --swiss-paper: 214 26% 14%;
+    --swiss-pure: 215 28% 11%;
+
+    --accent-blue: 196 82% 72%;
+    --accent-teal: 180 55% 58%;
+    --accent-orange: 28 71% 63%;
+    --accent-aqua: 196 82% 76%;
+
+    --text-primary: 213 33% 94%;
+    --text-secondary: 213 19% 68%;
+    --text-tertiary: 213 33% 94%;
+    --surface-primary: 215 28% 11%;
+    --surface-secondary: 214 26% 14%;
+    --surface-tertiary: 214 22% 26%;
+
+    --page-gradient-top: 212 32% 20%;
+    --page-gradient-end: 215 28% 11%;
+    --print-paper: 210 14% 92%;
+    --screenshot-mat: 210 14% 84%;
+    --img-hairline: 212 100% 89%;
+    --nav-track: 213 24% 18%;
+    --nav-muted: 213 19% 68%;
+    --btn-primary-hover: 213 24% 82%;
+  }
 }
 
 @layer base {
@@ -1166,52 +1219,91 @@ h4 {
   .about-photo-frame { padding-inline: 5%; }
 }
 
-/* Nav light/dark switch */
+/* Nav theme switch: a radio group. Icons sit in the track at fixed slots and the
+   knob slides to the active slot (--theme-pos, set in Navigation.tsx). In the
+   holiday season a third slot (snowflake) widens the track by one step. */
 .theme-switch {
-  display: inline-flex;
-  align-items: center;
+  --switch-knob: 1.5rem;
+  --switch-step: 1.625rem;
+  --switch-inset: 0.1875rem;
+  --switch-slots: 2;
+  position: relative;
+  display: inline-block;
   flex: none;
-  width: 3.5rem;
-  height: 1.875rem;
-  padding: 0 0.4rem;
-  justify-content: space-between;
+  width: calc(var(--switch-inset) * 2 + var(--switch-knob) + (var(--switch-slots) - 1) * var(--switch-step));
+  height: calc(var(--switch-knob) + var(--switch-inset) * 2);
   border-radius: 9999px;
   background: hsl(var(--nav-muted) / 0.16);
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
-  cursor: pointer;
 }
-.theme-switch__icon { color: hsl(var(--nav-muted)); }
-.theme-switch__knob {
+.theme-switch--three { --switch-slots: 3; }
+.theme-switch__option {
   position: absolute;
-  top: 0.1875rem;
-  left: 0.1875rem;
+  top: var(--switch-inset);
+  left: var(--switch-inset);
   display: grid;
   place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+  border-radius: 9999px;
+  color: hsl(var(--nav-muted));
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+.theme-switch__option:hover { color: hsl(var(--text-primary)); }
+.theme-switch__option:nth-of-type(2) { left: calc(var(--switch-inset) + var(--switch-step)); }
+.theme-switch__option:nth-of-type(3) { left: calc(var(--switch-inset) + var(--switch-step) * 2); }
+.theme-switch__knob {
+  position: absolute;
+  top: var(--switch-inset);
+  left: var(--switch-inset);
+  display: grid;
+  place-items: center;
+  width: var(--switch-knob);
+  height: var(--switch-knob);
   border-radius: 9999px;
   background: hsl(var(--surface-primary));
   color: hsl(var(--text-primary));
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.1);
+  pointer-events: none;
+  transform: translateX(calc(var(--theme-pos, 0) * var(--switch-step)));
   transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.theme-switch[aria-checked="true"] .theme-switch__knob { transform: translateX(1.625rem); }
 .dark .theme-switch { background: hsl(0 0% 0% / 0.3); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4); }
 .dark .theme-switch__knob { background: hsl(var(--text-primary)); color: hsl(var(--surface-primary)); }
 @media (prefers-reduced-motion: reduce) { .theme-switch__knob { transition: none; } }
-/* Phones: a bigger switch to match the 44px-tall nav items; the hit area extends to 44px. */
+/* Phones: a bigger switch to match the 44px-tall nav items; each slot's hit area extends to 44px tall. */
 @media (max-width: 639px) {
-  .theme-switch { width: 3.75rem; height: 2.25rem; padding: 0 0.5rem; }
-  .theme-switch::before { content: ""; position: absolute; inset: -0.25rem 0; }
+  .theme-switch { --switch-knob: 1.875rem; --switch-step: 1.5rem; }
+  .theme-switch--three { --switch-step: 1.375rem; }
+  /* The three-slot switch is 20px wider, so nav items give back 2px a side. */
+  .nav-pill--three .nav-item { padding-inline: 0.5rem; }
+}
+@media (max-width: 374px) {
+  .nav-pill--three .nav-item { padding-inline: 0.375rem; }
+}
+@media (max-width: 359px) {
+  .nav-pill--three .nav-item { padding-inline: 0.25rem; }
+}
+@media (max-width: 639px) {
+  .theme-switch__option::before { content: ""; position: absolute; inset: -0.4375rem 0; }
   .theme-switch svg { width: 15px; height: 15px; }
-  .theme-switch__knob { width: 1.875rem; height: 1.875rem; }
-  .theme-switch[aria-checked="true"] .theme-switch__knob { transform: translateX(1.5rem); }
 }
 
 /* ---------- Dark mode (Fireside) ----------
    Theme follows the system setting until the visitor picks one with the nav
    toggle (src/hooks/use-theme.ts; index.html sets the class before first paint). */
 html.dark { color-scheme: dark; }
+
+/* Holiday snow canvas (HolidaySnow.tsx): over the page, under the nav (z-50), never clickable. */
+.holiday-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  pointer-events: none;
+}
 
 /* Tailwind Typography colors, so case study prose follows the tokens. */
 .dark .prose {

@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
+import HolidaySnow from "./components/HolidaySnow";
 import { trackClicks } from "./lib/analytics";
 // The homepage is loaded eagerly so the hero doesn't wait on a second chunk request.
 import Index from "./pages/Index";
@@ -45,6 +46,7 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <ClickTracking />
+        <HolidaySnow />
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<Index />} />

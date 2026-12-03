@@ -5,19 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
 
-    <!-- Dark mode before first paint: a saved choice from the nav toggle, else the system setting.
-         Keep the "theme" key in sync with src/hooks/use-theme.ts. -->
+    <!-- Theme before first paint: ?theme= preview, else a saved choice from the nav switch,
+         else the system setting. Holiday (Nov 20 - Jan 6, or ?theme=holiday) adds .holiday on top of .dark.
+         Keep the "theme" key and the season window in sync with src/hooks/use-theme.ts. -->
     <script>
       (function () {
-        var dark = false;
+        var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+        var theme = mq && mq.matches ? "dark" : "light";
+        var preview = null;
         try {
+          preview = new URLSearchParams(location.search).get("theme");
           var saved = localStorage.getItem("theme");
-          dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-        } catch (e) {
-          dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        }
-        document.documentElement.classList.toggle("dark", dark);
-        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          if (saved === "light" || saved === "dark" || saved === "holiday") theme = saved;
+        } catch (e) {}
+        if (preview === "light" || preview === "dark" || preview === "holiday") theme = preview;
+        var d = new Date(), m = d.getMonth(), day = d.getDate();
+        var season = (m === 10 && day >= 20) || m === 11 || (m === 0 && day <= 6);
+        if (theme === "holiday" && !season && preview !== "holiday") theme = "dark";
+        var root = document.documentElement;
+        root.classList.toggle("dark", theme !== "light");
+        root.classList.toggle("holiday", theme === "holiday");
+        root.style.colorScheme = theme === "light" ? "light" : "dark";
       })();
     </script>
     
