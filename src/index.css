@@ -1,3 +1,5 @@
+@import './styles/tokens.css';
+
 
 @tailwind base;
 @tailwind components;
@@ -16,7 +18,7 @@
 .portfolio-mdx-editor-content {
   min-height: 65vh;
   padding: 2rem clamp(1.25rem, 4vw, 3.5rem);
-  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-sans);
   font-size: 1.1rem;
   line-height: 1.7;
 }
@@ -130,189 +132,8 @@ main article figure figcaption p {
   margin: 0.35rem 0 0 !important;
 }
 
-/* Swiss-Inspired Minimal Design System */
-
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 24 14% 7%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 24 14% 7%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 24 14% 7%;
-
-    --primary: 24 14% 7%;
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 24 14% 7%;
-
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 40%;
-
-    --accent: 0 0% 96%;
-    --accent-foreground: 24 14% 7%;
-
-    --destructive: 0 75% 40%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 24 14% 7%;
-
-    --radius: 0rem;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 24 14% 7%;
-    --sidebar-primary: 24 14% 7%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 0 0% 96%;
-    --sidebar-accent-foreground: 24 14% 7%;
-    --sidebar-border: 0 0% 90%;
-    --sidebar-ring: 24 14% 7%;
-
-    /* Swiss Minimal Color Palette */
-    --swiss-charcoal: 0 0% 8%;
-    --swiss-gray: 0 0% 15%;
-    --swiss-medium: 0 0% 45%;
-    --swiss-light: 0 0% 85%;
-    --swiss-paper: 0 0% 98%;
-    --swiss-pure: 0 0% 100%;
-    
-    /* Accent Colors - Subtle but Present */
-    --accent-blue: 210 80% 40%;
-    --accent-teal: 180 75% 45%;
-    --accent-orange: 25 85% 35%;
-    --accent-aqua: 195 85% 70%;
-
-    /* Functional Colors */
-    --text-primary: 24 14% 7%;
-    --text-secondary: 0 0% 40%;
-    --text-tertiary: 24 14% 7%;
-    --surface-primary: 0 0% 100%;
-    --surface-secondary: 40 100% 98%;
-    --surface-tertiary: 0 0% 85%;
-
-    /* Page gradient, photo paper, nav pill and image edges. .dark sets the Portland Night values. */
-    --page-gradient-top: 35 68% 95%;
-    --page-gradient-end: 0 0% 100%;
-    --print-paper: 45 67% 99%;
-    --screenshot-mat: 0 0% 100%;
-    --img-hairline: 0 0% 85%;
-    --nav-track: 220 14% 96%;
-    --nav-muted: 220 9% 46%;
-    --btn-primary-hover: 24 10% 18%;
-  }
-
-  /* "Fireside", the first dark palette: a warm charcoal where the cream page
-     gradient becomes a firelit brown. Parked, not in use: Portland Night below
-     is the dark mode now. To bring Fireside back, add the "fireside" class next
-     to "dark" on <html> (or rename this selector back to .dark).
-     --swiss-charcoal and --swiss-gray stay dark: they are shadow and ink colors. */
-  .dark.fireside {
-    --background: 24 12% 10%;
-    --foreground: 35 40% 92%;
-    --card: 26 12% 13%;
-    --card-foreground: 35 40% 92%;
-    --popover: 26 12% 13%;
-    --popover-foreground: 35 40% 92%;
-    --primary: 35 40% 92%;
-    --primary-foreground: 24 12% 10%;
-    --secondary: 28 12% 16%;
-    --secondary-foreground: 35 40% 92%;
-    --muted: 28 12% 16%;
-    --muted-foreground: 34 14% 66%;
-    --accent: 28 12% 16%;
-    --accent-foreground: 35 40% 92%;
-    --destructive: 0 62% 45%;
-    --destructive-foreground: 35 40% 92%;
-    --border: 28 12% 24%;
-    --input: 28 12% 24%;
-    --ring: 212 77% 72%;
-
-    --swiss-charcoal: 0 0% 0%;
-    --swiss-medium: 31 9% 52%;
-    --swiss-light: 28 12% 24%;
-    --swiss-paper: 26 12% 13%;
-    --swiss-pure: 24 12% 10%;
-
-    --accent-blue: 212 77% 72%;
-    --accent-teal: 180 55% 55%;
-    --accent-orange: 26 64% 58%;
-    --accent-aqua: 195 85% 72%;
-
-    --text-primary: 35 40% 92%;
-    --text-secondary: 34 14% 66%;
-    --text-tertiary: 35 40% 92%;
-    --surface-primary: 24 12% 10%;
-    --surface-secondary: 26 12% 13%;
-    --surface-tertiary: 28 12% 24%;
-
-    --page-gradient-top: 28 24% 17%;
-    --page-gradient-end: 24 12% 10%;
-    --print-paper: 37 25% 90%;
-    --screenshot-mat: 38 22% 83%;
-    --img-hairline: 32 100% 92%;
-    --nav-track: 28 12% 16%;
-    --nav-muted: 34 14% 66%;
-    --btn-primary-hover: 35 24% 82%;
-  }
-
-  /* Dark mode: "Portland Night", a deep blue slate with cool white type, aqua
-     links and the orange rule as a warm counterpoint. Lifted one step from the
-     mockup. In the holiday season (Nov 20 - Jan 6) <html> also gets .holiday and
-     src/components/HolidaySnow.tsx adds faint snow. */
-  .dark {
-    --swiss-charcoal: 0 0% 0%;
-    --background: 215 28% 11%;
-    --foreground: 213 33% 94%;
-    --card: 214 26% 14%;
-    --card-foreground: 213 33% 94%;
-    --popover: 214 26% 14%;
-    --popover-foreground: 213 33% 94%;
-    --primary: 213 33% 94%;
-    --primary-foreground: 215 28% 11%;
-    --secondary: 213 24% 18%;
-    --secondary-foreground: 213 33% 94%;
-    --muted: 213 24% 18%;
-    --muted-foreground: 213 19% 68%;
-    --accent: 213 24% 18%;
-    --accent-foreground: 213 33% 94%;
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 213 33% 94%;
-    --border: 214 22% 26%;
-    --input: 214 22% 26%;
-    --ring: 196 82% 72%;
-
-    --swiss-medium: 213 12% 52%;
-    --swiss-light: 214 22% 26%;
-    --swiss-paper: 214 26% 14%;
-    --swiss-pure: 215 28% 11%;
-
-    --accent-blue: 196 82% 72%;
-    --accent-teal: 180 55% 58%;
-    --accent-orange: 28 71% 63%;
-    --accent-aqua: 196 82% 76%;
-
-    --text-primary: 213 33% 94%;
-    --text-secondary: 213 19% 68%;
-    --text-tertiary: 213 33% 94%;
-    --surface-primary: 215 28% 11%;
-    --surface-secondary: 214 26% 14%;
-    --surface-tertiary: 214 22% 26%;
-
-    --page-gradient-top: 212 32% 20%;
-    --page-gradient-end: 215 28% 11%;
-    --print-paper: 210 14% 92%;
-    --screenshot-mat: 210 14% 84%;
-    --img-hairline: 212 100% 89%;
-    --nav-track: 213 24% 18%;
-    --nav-muted: 213 19% 68%;
-    --btn-primary-hover: 213 24% 82%;
-  }
-}
+/* Color, radius, font and spacing tokens live in tokens/*.json and are built into
+   src/styles/tokens.css (npm run tokens), imported at the top of this file. */
 
 @layer base {
   * {
