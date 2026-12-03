@@ -283,7 +283,7 @@
   --text-on-image: var(--color-cream-95);
   --surface-page: var(--color-stone-10);
   --surface-raised: var(--color-stone-15);
-  --surface-subtle: var(--color-stone-15);
+  --surface-subtle: var(--color-stone-20);
   --surface-tint: var(--color-stone-15);
   --surface-paper: var(--color-stone-15);
   --surface-scrim: var(--color-neutral-0);
@@ -298,13 +298,13 @@
   --accent-aqua: var(--color-cyan-70);
   --focus-ring: var(--color-blue-70);
   --status-danger: var(--color-red-45);
-  --page-gradient-top: var(--color-stone-15);
+  --page-gradient-top: var(--color-stone-20);
   --photo-print-paper: var(--color-stone-90);
   --photo-screenshot-mat: var(--color-stone-85);
   --photo-hairline: var(--color-cream-90);
   --photo-placeholder: var(--color-neutral-15);
   --photo-caption-ink: var(--color-slate-20);
-  --nav-track: var(--color-stone-15);
+  --nav-track: var(--color-stone-20);
   --nav-muted: var(--color-stone-65);
   --button-primary-hover: var(--color-stone-80);
   --shadow-color: var(--color-neutral-0);

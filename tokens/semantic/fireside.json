@@ -36,7 +36,7 @@
     },
     "subtle": {
       "$type": "color",
-      "$value": "{color.stone.15}"
+      "$value": "{color.stone.20}"
     },
     "tint": {
       "$type": "color",
@@ -108,7 +108,7 @@
   "page": {
     "gradient-top": {
       "$type": "color",
-      "$value": "{color.stone.15}"
+      "$value": "{color.stone.20}"
     }
   },
   "photo": {
@@ -136,7 +136,7 @@
   "nav": {
     "track": {
       "$type": "color",
-      "$value": "{color.stone.15}"
+      "$value": "{color.stone.20}"
     },
     "muted": {
       "$type": "color",
