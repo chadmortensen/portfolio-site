@@ -1,4 +1,3 @@
-import { MarginNote } from "@/components/ui/marker";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import uxTipsData from "../../data/ux-tips.json";
@@ -37,7 +36,6 @@ const UXTips = () => {
     <section id="ux-tips" className="py-24 bg-surface-primary">
       <div className="swiss-grid fade-in">
         <div className="col-span-12 text-center">
-          <MarginNote accent="blue">free advice</MarginNote>
           <h2 className="text-headline text-text-primary mb-6">UX Tips</h2>
           <p className="text-body text-text-secondary max-w-3xl mx-auto mb-6">
             Oh, you came here for some tips? Here you go!

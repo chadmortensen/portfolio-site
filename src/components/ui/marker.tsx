@@ -1,4 +1,4 @@
-import { useId, type CSSProperties } from "react";
+import { useId } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -27,18 +27,3 @@ export const MarkerStroke = ({ className }: { className?: string }) => {
     </svg>
   );
 };
-
-type Accent = "blue" | "teal" | "orange" | "aqua";
-
-/**
- * Handwritten aside above a section title, with a little arrow pointing down at it.
- * Same Permanent Marker hand as the hero print's weather caption.
- */
-export const MarginNote = ({ children, accent, className }: { children: React.ReactNode; accent: Accent; className?: string }) => (
-  <p className={cn("margin-note", className)} style={{ "--note-accent": `var(--accent-${accent})` } as CSSProperties}>
-    <svg viewBox="0 0 32 30" aria-hidden="true" focusable="false">
-      <path d="M30 4 C 18 2, 6 8, 4 24 M 1 17 L 4 25 L 10 19" />
-    </svg>
-    {children}
-  </p>
-);

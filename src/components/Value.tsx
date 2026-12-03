@@ -1,4 +1,3 @@
-import { MarginNote } from "@/components/ui/marker";
 
 
 const Value = () => {
@@ -33,7 +32,6 @@ const Value = () => {
     <section id="value" className="py-24 bg-surface-primary">
       <div className="swiss-grid fade-in">
         <div className="col-span-12 text-center mb-20">
-          <MarginNote accent="orange">where I help most</MarginNote>
           <h2 className="text-headline text-text-primary mb-6">Value I Bring</h2>
           <p className="text-body text-text-secondary max-w-3xl mx-auto">
             As a product design leader, I wear many hats and I focus on the work that drives clarity, alignment, and impact across the organization.

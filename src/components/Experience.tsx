@@ -1,4 +1,3 @@
-import { MarginNote } from "@/components/ui/marker";
 import { Briefcase, Calendar, CircleMinus, CirclePlus, Download } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -92,7 +91,7 @@ const Experience = () => {
     <section id="experience" className="py-16 sm:py-24 bg-surface-primary">
       <div className="swiss-grid fade-in">
         <div className="col-span-12 text-center mb-12 sm:mb-16">
-          <MarginNote accent="orange">an experiment, still in progress</MarginNote>
+          <p className="text-caption font-medium uppercase tracking-[0.08em] text-text-secondary mb-3">An experiment · work in progress</p>
           <h2 className="text-headline text-text-primary mb-6">
             <span className="sr-only">Experience: </span>
             Stories about{" "}

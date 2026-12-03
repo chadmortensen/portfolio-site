@@ -1,4 +1,3 @@
-import { MarginNote } from "@/components/ui/marker";
 
 import { Shield, TrendingUp, Users, Award } from "lucide-react";
 
@@ -30,7 +29,6 @@ const Leadership = () => {
     <section id="leadership" className="py-24 bg-surface-primary">
       <div className="swiss-grid fade-in">
         <div className="col-span-12 text-center mb-16">
-          <MarginNote accent="aqua">how I run a team</MarginNote>
           <h2 className="text-headline text-text-primary mb-6">My Leadership Style</h2>
           <p className="text-body text-text-secondary max-w-4xl mx-auto">
             Leading design teams is about more than setting direction; it's about creating an environment where people can thrive, grow, and do their best work. Here's what I believe makes that possible:
