@@ -18,6 +18,7 @@ const useStartingPoint = () => {
   const theme = params.get("theme");
   if (role && (role === ACROSS_ROLES || ERAS.some((e) => e.key === role))) return { view: "career" as const, group: role };
   if (theme && data.themes.includes(theme)) return { view: "theme" as const, group: theme };
+  if (params.get("view") === "theme") return { view: "theme" as const, group: null };
   return { view: "career" as const, group: null };
 };
 

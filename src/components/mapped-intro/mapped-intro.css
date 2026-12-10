@@ -1,0 +1,45 @@
+/* "Chad, mapped" home section (MappedIntro.tsx) and its still map picture (MapPreview.tsx). */
+
+/* ---------- The still map ---------- */
+.mp { display: block; width: 100%; height: auto; overflow: visible; font-family: "Outfit", system-ui, sans-serif; }
+.mp--empty { aspect-ratio: 16 / 10; }
+.mp-edge { fill: none; stroke: hsl(var(--swiss-light)); stroke-width: 1.3; vector-effect: non-scaling-stroke; transition: stroke 0.5s ease, opacity 0.5s ease; }
+.mp-leaf circle { fill: hsl(var(--color-neutral-60)); stroke: hsl(var(--surface-primary)); stroke-width: 2; transition: fill 0.5s ease, opacity 0.5s ease; }
+.mp-leaf text { font-size: 12px; fill: hsl(var(--text-primary)); transition: opacity 0.5s ease; }
+.mp-hub rect { fill: hsl(var(--surface-primary)); stroke: hsl(var(--text-primary)); stroke-width: 1.2; vector-effect: non-scaling-stroke; transition: fill 0.5s ease, stroke 0.5s ease, opacity 0.5s ease; }
+.mp-hub text { font-weight: 600; fill: hsl(var(--text-primary)); transition: fill 0.5s ease; }
+.mp-me circle { fill: hsl(var(--text-primary)); }
+.mp-me text { fill: hsl(var(--surface-primary)); font-family: "Young Serif", Georgia, serif; font-size: 16px; }
+
+/* ---------- The panel the map sits on: a quiet window onto the real page ---------- */
+.mi-panel {
+  position: relative;
+  display: block;
+  border: 1px solid hsl(var(--swiss-light));
+  border-radius: 16px;
+  background: linear-gradient(to bottom, hsl(var(--page-gradient-top)), hsl(var(--surface-primary)) 70%);
+  box-shadow: 0 24px 48px -30px hsl(var(--swiss-charcoal) / 0.3);
+}
+.dark .mi-panel { box-shadow: 0 26px 44px -22px hsl(var(--shadow-color) / 0.75); }
+
+/* ---------- Handwritten notes on the map, in the hero print's marker ---------- */
+.mi-note {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+  font-family: "Permanent Marker", "Outfit", cursive;
+  font-size: 1.05rem;
+  line-height: 1.1;
+  color: hsl(var(--photo-caption-ink));
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dark .mi-note { color: hsl(var(--text-secondary)); }
+.mi-note svg { width: 2.6rem; height: 2.2rem; flex: none; }
+.mi-note path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- The big window ---------- */
+.mi-window { overflow: hidden; padding: clamp(1rem, 2.5vw, 2rem) clamp(0.75rem, 3vw, 2.5rem) 4.5rem; }
+/* Centred by a full-width row, not a transform, so the button's own hover lift doesn't knock it sideways. */
+.mi-window-cta { position: absolute; left: 0; right: 0; bottom: 1.25rem; display: flex; justify-content: center; }

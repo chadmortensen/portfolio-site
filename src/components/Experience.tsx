@@ -1,13 +1,11 @@
 import { Briefcase, Calendar, CircleMinus, CirclePlus, Download } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { mapLink, useCareerStrip } from "@/components/CareerStrip";
-import { Button, Section, SectionHeader, SubsectionTitle } from "@/components/ds";
+import { Button, Section, SubsectionTitle } from "@/components/ds";
+import { MappedIntro } from "@/components/mapped-intro/MappedIntro";
 import { RESUME_URL } from "@/lib/resume";
 
 const Experience = () => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const { theme, strip } = useCareerStrip();
   
   const experiences = [
     {
@@ -89,61 +87,38 @@ const Experience = () => {
 
   return (
     <Section id="experience" spacing="compact">
-        <SectionHeader
-          className="mb-12 sm:mb-16"
-          eyebrow="An experiment · work in progress"
-          title={
-            <>
-              <span className="sr-only">Experience: </span>
-              Stories about{" "}
-              {theme ? (
-                <Link key={theme} to={mapLink("theme", theme)} data-track-label={`Experience theme: ${theme}`} className="cs-theme text-accent-blue underline-offset-4 hover:underline">
-                  {theme.toLowerCase()}
-                </Link>
-              ) : (
-                <span>the work</span>
-              )}
-            </>
+        <MappedIntro
+          buttons={
+            <div className="flex flex-wrap justify-center gap-3">
+              <Button
+                onClick={() => setIsExpanded(!isExpanded)}
+                variant="secondary"
+                aria-expanded={isExpanded}
+              >
+                {isExpanded ? (
+                  <>
+                    Hide résumé
+                    <CircleMinus size={16} className="-mr-[0.2rem]" />
+                  </>
+                ) : (
+                  <>
+                    View résumé
+                    <CirclePlus size={16} className="-mr-[0.2rem]" />
+                  </>
+                )}
+              </Button>
+              <Button asChild variant="secondary">
+                <a href={RESUME_URL} target="_blank" rel="noopener" aria-label="Download résumé (PDF, opens in a new tab)">
+                  Download résumé
+                  <Download size={16} className="-mr-[0.2rem]" aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
           }
-          description="More than 13 years leading design teams. That doesn't fit in a few case studies and a two-page résumé, so I'm trying something else: mapping the stories behind the work."
-          width="3xl"
-          descriptionClassName="px-4"
-        >
-          {/* The timeline graphic is left off phones; the buttons below lead to the map. */}
-          <div className="hidden md:block mt-10 mx-auto max-w-[1040px]">{strip}</div>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button asChild>
-              <Link to="/chad-mapped">Explore the career map</Link>
-            </Button>
-            <Button
-              onClick={() => setIsExpanded(!isExpanded)}
-              variant="secondary"
-              aria-expanded={isExpanded}
-            >
-              {isExpanded ? (
-                <>
-                  Hide résumé
-                  <CircleMinus size={16} className="-mr-[0.2rem]" />
-                </>
-              ) : (
-                <>
-                  Résumé view
-                  <CirclePlus size={16} className="-mr-[0.2rem]" />
-                </>
-              )}
-            </Button>
-            <Button asChild variant="secondary">
-              <a href={RESUME_URL} target="_blank" rel="noopener" aria-label="Download résumé (PDF, opens in a new tab)">
-                Download PDF
-                <Download size={16} className="-mr-[0.2rem]" aria-hidden="true" />
-              </a>
-            </Button>
-          </div>
-        </SectionHeader>
+        />
 
         {isExpanded && (
-          <div className="col-span-12 max-w-[950px] mx-auto space-y-12 sm:space-y-16">
+          <div className="col-span-12 max-w-[950px] mx-auto space-y-12 sm:space-y-16 mt-12 sm:mt-16">
             {experiences.map((experience, index) => (
               <div key={index} className="border-l-2 border-swiss-light pl-6 sm:pl-8 relative">
                 <div className="absolute left-[-1px] -translate-x-1/2 top-0 w-3 h-3 bg-accent-blue rounded-full"></div>

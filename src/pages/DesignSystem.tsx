@@ -351,14 +351,14 @@ const Components = () => (
           label="As a link, with an icon, disabled"
           className="flex flex-wrap items-center gap-3"
           code={`<Button asChild><Link to="/chad-mapped">Explore the career map</Link></Button>
-<Button variant="secondary">Download PDF <Download /></Button>
+<Button variant="secondary">Download résumé <Download /></Button>
 <Button disabled>Disabled</Button>`}
         >
           <Button asChild>
             <Link to="/chad-mapped">Explore the career map</Link>
           </Button>
           <Button variant="secondary">
-            Download PDF <Download />
+            Download résumé <Download />
           </Button>
           <Button disabled>Disabled</Button>
         </Example>
@@ -401,7 +401,7 @@ const Components = () => (
           >
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Button>Explore the career map</Button>
-              <Button variant="secondary">Résumé view</Button>
+              <Button variant="secondary">View résumé</Button>
             </div>
           </SectionHeader>
         </Example>
