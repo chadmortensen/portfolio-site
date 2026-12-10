@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
@@ -14,6 +14,40 @@ import {
   loadKnowledgeGraph,
   updateKnowledgeGraphFile,
 } from "./scripts/chad-mapped.mjs";
+import { PAGE_META, SITE_URL } from "./src/lib/page-meta";
+
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/**
+ * After a build, writes one HTML file per page in src/lib/page-meta.ts (dist/case-study-1.html and so on),
+ * each with its own title, description, canonical URL and social tags. Static hosts serve
+ * /case-study-1 from case-study-1.html, so crawlers and link previews see the page's own title.
+ */
+const pageMetaHtml = (): Plugin => ({
+  name: "page-meta-html",
+  apply: "build",
+  async closeBundle() {
+    const outDir = path.resolve(__dirname, "dist");
+    const template = await readFile(path.join(outDir, "index.html"), "utf8");
+    for (const [route, meta] of Object.entries(PAGE_META)) {
+      if (route === "/") continue;
+      const url = `${SITE_URL}${route}`;
+      const title = escapeHtml(meta.title);
+      const description = escapeHtml(meta.description);
+      const html = template
+        .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+        .replace(/(<meta name="description" content=")[^"]*(")/, `$1${description}$2`)
+        .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
+        .replace(/(<meta property="(?:og|twitter):url" content=")[^"]*(")/g, `$1${url}$2`)
+        .replace(/(<meta property="(?:og|twitter):title" content=")[^"]*(")/g, `$1${title}$2`)
+        .replace(/(<meta property="(?:og|twitter):description" content=")[^"]*(")/g, `$1${description}$2`);
+      const file = path.join(outDir, `${route.slice(1)}.html`);
+      await mkdir(path.dirname(file), { recursive: true });
+      await writeFile(file, html);
+    }
+  },
+});
 
 const editableCaseStudies = new Map([
   ["case-study-1", "baby-registry-revamp.mdx"],
@@ -165,6 +199,7 @@ export default defineConfig(({ mode }) => ({
       remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter],
     }),
     react(),
+    pageMetaHtml(),
     mode === 'development' &&
     componentTagger(),
   ].filter(Boolean),

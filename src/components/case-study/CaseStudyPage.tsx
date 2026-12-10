@@ -1,7 +1,8 @@
 import { MarkerStroke } from "@/components/ui/marker";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { Separator } from "@/components/ui/separator";
 import { CaseStudySectionView } from "./SectionLibrary";
 import type { CaseStudyData } from "./types";
@@ -13,9 +14,7 @@ type CaseStudyShellProps = {
 };
 
 export const CaseStudyShell = ({ title, subtitle, children }: CaseStudyShellProps) => {
-  useEffect(() => {
-    document.title = `${title} — Chad Mortensen`;
-  }, [title]);
+  usePageMeta(`${title} | Chad Mortensen`);
 
   return (
   <div className="min-h-screen bg-surface-primary">

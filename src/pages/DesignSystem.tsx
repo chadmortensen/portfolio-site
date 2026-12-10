@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { ArrowRight, Download } from "lucide-react";
 import { Button, CaseStudyCard, Eyebrow, MarkerStroke, SectionHeader, SubsectionTitle } from "@/components/ds";
 import { Badge } from "@/components/ui/badge";
@@ -66,9 +67,7 @@ const useThemePreview = () => {
 const DesignSystem = () => {
   const { theme, setTheme } = useThemePreview();
 
-  useEffect(() => {
-    document.title = "Design System — Chad Mortensen";
-  }, []);
+  usePageMeta();
 
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-surface-primary text-text-primary">
@@ -429,7 +428,7 @@ const Components = () => (
       <Example
         className="flex overflow-x-auto"
         code={`<CaseStudyCard
-  route="/case-study-3"
+  route="/work/brightside-product-vision"
   company="Brightside Health"
   title="…"
   summary="…"
@@ -437,7 +436,7 @@ const Components = () => (
 />`}
       >
         <CaseStudyCard
-          route="/case-study-4"
+          route="/work/how-i-lead"
           title="How I Lead and Grow High Performing Teams"
           summary="Examples of how I build teams, grow designers and shape product strategy through design leadership."
           image="/img/case-additional-projects.jpg?auto=format&fit=crop&w=800&q=80"

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -13,17 +13,15 @@ import Navigation from "@/components/Navigation";
 // import PixelBird from "@/components/PixelBird";
 
 const Index = () => {
-  useEffect(() => {
-    document.title = "Chad Mortensen - Empathetic Design Leader";
-  }, []);
+  usePageMeta();
   return (
     <div className="min-h-screen bg-surface-primary">
       <Navigation />
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <CaseStudies />
-        <About />
         <Experience />
+        <About />
         <Leadership />
         <Value />
         <Contact />

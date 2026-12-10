@@ -1,5 +1,5 @@
-import { useEffect } from "react";
 import { track } from "@/lib/analytics";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { useSearchParams } from "react-router-dom";
 import { ACROSS_ROLES, ERAS, publicNodes } from "@/components/chad-mapped/groups";
 import Navigation from "@/components/Navigation";
@@ -23,9 +23,7 @@ const useStartingPoint = () => {
 
 const ChadMapped = () => {
   const start = useStartingPoint();
-  useEffect(() => {
-    document.title = "Chad, mapped — Chad Mortensen";
-  }, []);
+  usePageMeta();
 
   return (
     <>
