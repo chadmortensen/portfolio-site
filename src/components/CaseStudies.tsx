@@ -174,7 +174,20 @@ const CaseStudies = () => {
     setIsDragging(false);
     if (drag.current.moved) moveTo(nearestIndex());
   };
-  const caseStudies = [{
+  const caseStudies = [
+    {
+    id: 4,
+    summary: caseStudySummaries.leadership.card,
+    title: "How I Lead and Grow High Performing Teams",
+    company: "",
+    duration: "Ongoing",
+    teamSize: "Various",
+    image: "/img/case-additional-projects.jpg?auto=format&fit=crop&w=800&q=80",
+    challenge: "Here are some past examples of my influence in driving product strategy through design leadership",
+    results: ["Multiple successful product launches", "Cross-functional team leadership", "Strategic planning and execution", "User research and insights"],
+    route: "/work/how-i-lead"
+  },
+  {
     id: 1,
     summary: caseStudySummaries.brightside.card,
     title: "Product Vision, Alignment and Coaching a Senior Designer to be a Strategic Partner",
@@ -221,18 +234,6 @@ const CaseStudies = () => {
     challenge: "Show the depth of a career beyond what a résumé and a few case studies can hold.",
     results: ["Interactive career map with Career, Themes and 3D views", "24 published stories and practices", "Self-hosted with no database"],
     route: "/work/chad-mapped-ai-design-process"
-  },
-    {
-    id: 4,
-    summary: caseStudySummaries.leadership.card,
-    title: "How I Lead and Grow High Performing Teams",
-    company: "",
-    duration: "Ongoing",
-    teamSize: "Various",
-    image: "/img/case-additional-projects.jpg?auto=format&fit=crop&w=800&q=80",
-    challenge: "Here are some past examples of my influence in driving product strategy through design leadership",
-    results: ["Multiple successful product launches", "Cross-functional team leadership", "Strategic planning and execution", "User research and insights"],
-    route: "/work/how-i-lead"
   }];
 
   return <section

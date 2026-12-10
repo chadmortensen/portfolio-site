@@ -30,8 +30,10 @@
 .cm-hub.is-on rect { fill: var(--cm-accent); stroke: var(--cm-accent); }
 .cm-hub.is-on text { fill: hsl(var(--surface-primary)); }
 .cm-hub:focus-visible rect { stroke: var(--cm-accent); stroke-width: 3; }
-.cm-me circle { fill: var(--cm-ink); }
-.cm-me text { fill: hsl(var(--surface-primary)); font-family: "Young Serif", Georgia, serif; font-size: 16px; }
+/* The centre: Chad's photo in a ring, with a small name tag over its lower edge. */
+.cm-me-ring { fill: var(--cm-ink); }
+.cm-me-tag rect { fill: var(--cm-ink); stroke: hsl(var(--surface-primary)); stroke-width: 2; }
+.cm-me-tag text { fill: hsl(var(--surface-primary)); font-family: "Young Serif", Georgia, serif; font-size: 13px; }
 .cm-leaf { cursor: pointer; outline: none; }
 .cm-leaf circle { fill: var(--cm-node); stroke: hsl(var(--surface-primary)); stroke-width: 2; }
 .cm-leaf text { font-size: 12px; fill: var(--cm-ink); }

@@ -8,6 +8,9 @@ import "./chad-mapped.css";
 // three.js only loads when someone opens the 3D view.
 const MindMap3D = lazy(() => import("./MindMap3D"));
 
+/** Chad's photo, in the middle of the Themes view (and the home page's still of it). */
+const ME_PHOTO = "/img/chad-mapped/chad-avatar.webp";
+
 type Layout = "map" | "list";
 type ViewBox = { x: number; y: number; w: number; h: number };
 
@@ -640,9 +643,18 @@ export function MindMap<T extends MapNode>({ nodes, themes, title, subtitle, con
               </g>
             ))}
           </g>
-          <g className="cm-me">
-            <circle r={36} />
-            <text textAnchor="middle" y={6}>Chad</text>
+          <g className="cm-me" aria-label="Chad">
+            <defs>
+              <clipPath id="cm-me-photo">
+                <circle r={50} />
+              </clipPath>
+            </defs>
+            <circle className="cm-me-ring" r={53} />
+            <image href={ME_PHOTO} x={-50} y={-50} width={100} height={100} clipPath="url(#cm-me-photo)" preserveAspectRatio="xMidYMid slice" />
+            <g className="cm-me-tag" transform="translate(0 54)">
+              <rect x={-25} y={-11} width={50} height={22} rx={11} />
+              <text textAnchor="middle" y={4.5}>Chad</text>
+            </g>
           </g>
           </>
           )}

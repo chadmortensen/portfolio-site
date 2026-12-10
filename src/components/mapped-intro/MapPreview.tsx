@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import type { PublicData, PublicNode } from "@/components/chad-mapped/types";
+
+/** Kept in step with ME_PHOTO in chad-mapped/MindMap.tsx (copied, not imported, so the home page stays light). */
+const ME_PHOTO = "/img/chad-mapped/chad-avatar.webp";
 import "./mapped-intro.css";
 
 /**
@@ -46,7 +49,7 @@ const HUB_H = 40;
 const CHARS = 38; // titles are cut to one line
 const CHAR_W = 7.2;
 const FONT = 13;
-const ME = 36; // radius of the centre circle
+const ME = 48; // radius of the centre photo
 
 const truncate = (text: string, max: number) => {
   if (text.length <= max) return text;
@@ -141,11 +144,20 @@ export function MapPreview({ groups, className }: { groups: Group[]; className?:
           </g>
         ))}
       </g>
-      <g className="mp-me">
-        <circle r={ME} />
-        <text textAnchor="middle" y={6}>
-          Chad
-        </text>
+      <g className="mp-me" aria-hidden="true">
+        <defs>
+          <clipPath id="mp-me-photo">
+            <circle r={ME} />
+          </clipPath>
+        </defs>
+        <circle className="mp-me-ring" r={ME + 3} />
+        <image href={ME_PHOTO} x={-ME} y={-ME} width={ME * 2} height={ME * 2} clipPath="url(#mp-me-photo)" preserveAspectRatio="xMidYMid slice" />
+        <g className="mp-me-tag" transform={`translate(0 ${ME + 4})`}>
+          <rect x={-25} y={-11} width={50} height={22} rx={11} />
+          <text textAnchor="middle" y={4.5}>
+            Chad
+          </text>
+        </g>
       </g>
     </svg>
   );
