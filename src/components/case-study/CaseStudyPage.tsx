@@ -23,7 +23,7 @@ export const CaseStudyShell = ({ title, subtitle, children }: CaseStudyShellProp
     <header className="pb-16 pt-32 bg-surface-secondary">
       <div className="swiss-grid"><div className="col-span-12 lg:col-span-8 lg:col-start-3 text-center">
         <h1 className="text-display text-text-primary">{title}</h1>
-        {subtitle && <p className="text-xl text-text-secondary mt-4">{subtitle}</p>}
+        {subtitle && <p className="text-xl text-text-secondary mt-4 mx-auto max-w-3xl text-balance">{subtitle}</p>}
         <MarkerStroke className="mx-auto mt-8 h-[0.4rem] w-[22rem] max-w-full text-accent-blue" />
       </div></div>
     </header>

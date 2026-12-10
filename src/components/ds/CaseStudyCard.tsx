@@ -17,9 +17,13 @@ export type CaseStudyCardProps = {
   linkLabel?: string;
   /** Carousel position, read out as "2 of 5". */
   position?: { index: number; total: number };
+  /** CSS object-position for the cropped image, e.g. "60% 50%" to keep a screenshot's subject in view. */
+  imageObjectPosition?: string;
+  /** Zoom into the image (1 = no zoom), anchored at imageObjectPosition. */
+  imageZoom?: number;
 };
 
-export const CaseStudyCard = ({ route, title, summary, image, company, linkLabel = "View Case Study", position }: CaseStudyCardProps) => {
+export const CaseStudyCard = ({ route, title, summary, image, company, linkLabel = "View Case Study", position, imageObjectPosition, imageZoom }: CaseStudyCardProps) => {
   const name = company || "Leadership";
   return (
     <article
@@ -28,7 +32,7 @@ export const CaseStudyCard = ({ route, title, summary, image, company, linkLabel
       aria-label={position ? `${position.index + 1} of ${position.total}: ${name}` : undefined}
     >
       <Link to={route} data-track-label={`Case study card image: ${name}`} className="case-study-slide-image" tabIndex={-1} aria-hidden="true" draggable={false}>
-        <img src={image} alt={`${company || "Design leadership"} case study`} className="case-study-card-image" draggable={false} loading="lazy" />
+        <img src={image} alt={`${company || "Design leadership"} case study`} className="case-study-card-image" style={imageObjectPosition || imageZoom ? { objectPosition: imageObjectPosition, transform: imageZoom ? `scale(${imageZoom})` : undefined, transformOrigin: imageObjectPosition } : undefined} draggable={false} loading="lazy" />
       </Link>
       <div className="case-study-slide-copy">
         {company && <p className="text-case-study-label text-accent-blue font-medium">{company}</p>}

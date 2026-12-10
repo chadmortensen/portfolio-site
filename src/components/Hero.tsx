@@ -683,6 +683,12 @@ const Hero = () => {
     </>
   );
 
+  const heroOpenToLine = (
+    <p className="hero-open-to !mt-8 md:!mt-12">
+      13+ years leading design at Brightside Health, Etsy and Walmart. Now open to Director and Head of Design roles.
+    </p>
+  );
+
   if (heroLayout !== "classic") {
     const framedPhotoStyle = activeBackground && !hasVideoBackground
       ? { backgroundImage: `url("${activeBackground.src}")` }
@@ -703,9 +709,7 @@ const Hero = () => {
               <p className="hero-subhead">
                 {heroSubhead}
               </p>
-              <p className="hero-companies !mt-8 md:!mt-12">
-                Brightside Health, Etsy, Walmart
-              </p>
+              {heroOpenToLine}
             </div>
 
             <div className="hero-framed__actions mt-8 flex w-full max-w-md flex-col gap-3 sm:mt-10 sm:flex-row">
@@ -802,9 +806,7 @@ const Hero = () => {
               Stay calm when it gets messy.
               <span className="hero-aside">Let's be real, it always gets a little messy.</span>
             </p>
-            <p className="hero-companies !mt-8 md:!mt-12">
-              Brightside Health, Etsy, Walmart
-            </p>
+            {heroOpenToLine}
           </div>
 
           <div className="mt-8 flex w-full max-w-md flex-col gap-3 sm:mt-10 sm:flex-row sm:justify-center">
@@ -826,7 +828,6 @@ const Hero = () => {
               More About Me
             </Button>
           </div>
-           
 
           <div className="mt-10 sm:mt-12">
             <button

@@ -286,15 +286,20 @@ section.hero-photo-bg--overlay::after {
   opacity: 0.75;
 }
 
-.hero-companies {
-  font-size: 1.2rem;
+/* "Open to" role line under the tagline (replaced the bare company list, Dec 2026) */
+.hero-open-to {
+  max-width: 40rem;
+  font-size: 1.1rem;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.4;
+}
+@media (max-width: 767px) {
+  .hero-open-to { margin-inline: auto; }
 }
 
 @media (min-width: 768px) {
+  .hero-open-to { font-size: 1.35rem; }
   .hero-subhead { font-size: 3rem; line-height: 1.15; }
-  .hero-companies { font-size: 1.6rem; }
   .hero-aside { font-size: 1.5rem; }
 }
 
@@ -820,8 +825,11 @@ h4 {
   scroll-snap-align: start;
 }
 
-.case-study-slide-image { position: relative; display: block; min-width: 0; }
+.case-study-slide-image { position: relative; display: block; min-width: 0; overflow: hidden; }
 .case-study-slide-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Divider between image and copy, same as the card border, so light screenshots don't melt into the card */
+.case-study-slide-image::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 1px; background: hsl(var(--swiss-light)); pointer-events: none; }
+
 .case-study-slide-copy {
   display: flex;
   flex-direction: column;
@@ -887,6 +895,7 @@ h4 {
     min-height: 0;
   }
   .case-study-slide-image { aspect-ratio: 32 / 15; } /* 25% shorter than 16:10 */
+  .case-study-slide-image::after { top: auto; left: 0; width: auto; height: 1px; } /* image stacks above copy: divider goes underneath */
   .case-study-slide-copy { padding: 1.25rem; gap: 0.75rem; }
   .case-study-gallery-controls { padding-inline: 1rem; }
 }

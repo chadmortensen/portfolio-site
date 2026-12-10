@@ -4,6 +4,15 @@ import { cn } from "@/lib/utils";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { caseStudySummaries } from "./case-study/summaries";
 
+// Real work from each case study, cropped to fill the card (replaced the AI desk scenes, Dec 2026).
+// objectPosition picks which part of a wide image shows in the tall desktop slot.
+const REAL_THUMBS: Record<number, { src: string; objectPosition: string; zoom?: number }> = {
+  1: { src: "/img/bright-challenge.jpg", objectPosition: "60% 50%" },
+  2: { src: "/img/case-etsy-miro.jpg", objectPosition: "58% 50%" },
+  3: { src: "/img/case-walmart-hmw.jpg", objectPosition: "0% 100%", zoom: 1.35 },
+};
+
+
 /** Pin the section and let vertical scroll move the carousel: wide and tall enough screens, motion allowed. */
 const PIN_QUERY = "(min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
 
@@ -317,7 +326,9 @@ const CaseStudies = () => {
             route={study.route}
             title={study.title}
             summary={study.summary}
-            image={study.image}
+            image={REAL_THUMBS[study.id]?.src ?? study.image}
+            imageObjectPosition={REAL_THUMBS[study.id]?.objectPosition}
+            imageZoom={REAL_THUMBS[study.id]?.zoom}
             company={study.company}
             linkLabel={study.id === 4 ? "View Examples" : "View Case Study"}
             position={{ index, total: caseStudies.length }}
