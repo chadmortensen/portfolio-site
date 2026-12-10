@@ -4,8 +4,16 @@ import { cn } from "@/lib/utils";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { caseStudySummaries } from "./case-study/summaries";
 
+/** Pin the section and let vertical scroll move the carousel: wide and tall enough screens, motion allowed. */
+const PIN_QUERY = "(min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
+
 const CaseStudies = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState(() => typeof window !== "undefined" && window.matchMedia(PIN_QUERY).matches);
+  /** The scrollLeft the page scroll last set, so other track scrolls (focus) can be told apart. */
+  const syncedScroll = useRef<number | null>(null);
   const [canGoBack, setCanGoBack] = useState(false);
   const [canGoForward, setCanGoForward] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
@@ -26,6 +34,77 @@ const CaseStudies = () => {
   }, []);
 
   useEffect(() => {
+    const query = window.matchMedia(PIN_QUERY);
+    const onChange = () => setPinned(query.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  /** How far the page scrolls while pinned, and how far the track scrolls in that time (1:1). */
+  const pinMetrics = useCallback(() => {
+    const section = sectionRef.current, panel = panelRef.current, track = trackRef.current;
+    if (!section || !panel || !track) return null;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    return { section, panel, track, maxScroll, sectionTop, distance: maxScroll };
+  }, []);
+
+  /** Page position that shows the track scrolled to `left`. */
+  const pageYFor = useCallback((left: number) => {
+    const m = pinMetrics();
+    if (!m || m.maxScroll === 0) return window.scrollY;
+    return m.sectionTop + (Math.min(Math.max(left, 0), m.maxScroll) / m.maxScroll) * m.distance;
+  }, [pinMetrics]);
+
+  useEffect(() => {
+    const section = sectionRef.current, panel = panelRef.current, track = trackRef.current;
+    if (!pinned || !section || !panel || !track) return;
+    let frame: number | null = null;
+
+    const sync = () => {
+      frame = null;
+      const m = pinMetrics();
+      if (!m) return;
+      const progress = m.distance > 0 ? Math.min(Math.max((window.scrollY - m.sectionTop) / m.distance, 0), 1) : 0;
+      const left = Math.round(progress * m.maxScroll);
+      syncedScroll.current = left;
+      m.track.scrollLeft = left;
+      updateControls();
+    };
+    const requestSync = () => { if (frame === null) frame = requestAnimationFrame(sync); };
+
+    const layout = () => {
+      const m = pinMetrics();
+      if (!m) return;
+      // Tall enough to hold the pinned panel plus the horizontal travel.
+      m.section.style.height = `${m.panel.offsetHeight + m.distance}px`;
+      // In the framed hero the page gradient runs behind the hero and this section. Paint the
+      // slice of it that sits behind the panel when it pins, so the background holds still.
+      const main = document.getElementById("main-content");
+      const offset = main ? m.section.getBoundingClientRect().top - main.getBoundingClientRect().top : m.section.offsetTop;
+      m.panel.style.setProperty("--case-pin-top", `${offset}px`);
+      requestSync();
+    };
+
+    const observer = new ResizeObserver(layout);
+    observer.observe(track);
+    observer.observe(panel);
+    observer.observe(document.body);
+    window.addEventListener("scroll", requestSync, { passive: true });
+    window.addEventListener("resize", layout);
+    layout();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", requestSync);
+      window.removeEventListener("resize", layout);
+      if (frame !== null) cancelAnimationFrame(frame);
+      section.style.removeProperty("height");
+      panel.style.removeProperty("--case-pin-top");
+      syncedScroll.current = null;
+    };
+  }, [pinned, pinMetrics, updateControls]);
+
+  useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
     const observer = new ResizeObserver(() => { cancelAnimation(); updateControls(); });
@@ -41,6 +120,11 @@ const CaseStudies = () => {
     const card = cards[Math.max(0, Math.min(cards.length - 1, index))];
     const inset = parseFloat(getComputedStyle(track).paddingLeft);
     const destination = Math.min(card.offsetLeft - inset, track.scrollWidth - track.clientWidth);
+    if (pinned) {
+      // The page scroll drives the track, so move the page.
+      window.scrollTo({ top: pageYFor(destination), behavior: "smooth" });
+      return;
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       track.scrollTo({ left: destination, behavior: "instant" });
       updateControls();
@@ -142,10 +226,17 @@ const CaseStudies = () => {
     route: "/case-study-4"
   }];
 
-  return <section id="case-studies" className={cn("case-study-gallery", sectionVariants({ tone: "subtle", spacing: "compact" }))} aria-labelledby="case-studies-heading">
+  return <section
+      ref={sectionRef}
+      id="case-studies"
+      data-pinned={pinned ? "true" : undefined}
+      className={cn("case-study-gallery", pinned ? "case-study-gallery--pinned" : sectionVariants({ tone: "subtle", spacing: "compact" }))}
+      aria-labelledby="case-studies-heading"
+    >
+      <div ref={panelRef} className={cn("case-study-pin", pinned && sectionVariants({ tone: "subtle" }))}>
       <div className="swiss-grid fade-in">
         <SectionHeader
-          className="mb-12 sm:mb-16"
+          className={pinned ? "mb-6" : "mb-12 sm:mb-16"}
           titleId="case-studies-heading"
           title="Case Studies: Product and Leadership"
           description="Product challenges, leadership decisions, and measurable outcomes across the work, people, and practices I’ve helped shape."
@@ -156,13 +247,32 @@ const CaseStudies = () => {
       <div
         ref={trackRef}
         id="case-study-track"
-        className={`case-study-track${isDragging ? " is-dragging" : ""}`}
+        className={cn("case-study-track", isDragging && "is-dragging", pinned && "is-pinned")}
         role="region"
         aria-roledescription="carousel"
         aria-label="Product and leadership case studies"
         tabIndex={0}
-        onScroll={() => { if (animationFrame.current === null) updateControls(); }}
-        onWheel={cancelAnimation}
+        onScroll={(event) => {
+          const left = event.currentTarget.scrollLeft;
+          if (pinned) {
+            // Something other than the page scroll moved the track (a focused card scrolled into
+            // view): move the page to match, which keeps the track there.
+            if (syncedScroll.current !== null && Math.abs(left - syncedScroll.current) > 1) {
+              syncedScroll.current = left;
+              window.scrollTo({ top: pageYFor(left), behavior: "instant" });
+            }
+            return;
+          }
+          if (animationFrame.current === null) updateControls();
+        }}
+        onWheel={(event) => {
+          // Sideways trackpad swipes move the page too while pinned.
+          if (pinned) {
+            if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) window.scrollBy({ top: event.deltaX, behavior: "instant" });
+            return;
+          }
+          cancelAnimation();
+        }}
         onKeyDown={(event) => {
           drag.current.moved = false;
           if (event.target !== event.currentTarget || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -175,7 +285,7 @@ const CaseStudies = () => {
         onPointerDown={(event) => {
           cancelAnimation();
           if (event.pointerType !== "mouse" || event.button !== 0) return;
-          drag.current = { startX: event.clientX, startScroll: event.currentTarget.scrollLeft, active: true, moved: false };
+          drag.current = { startX: event.clientX, startScroll: pinned ? window.scrollY : event.currentTarget.scrollLeft, active: true, moved: false };
         }}
         onPointerMove={(event) => {
           if (!drag.current.active) return;
@@ -183,8 +293,13 @@ const CaseStudies = () => {
           if (!drag.current.moved && Math.abs(delta) < 8) return;
           drag.current.moved = true;
           setIsDragging(true);
-          event.currentTarget.style.scrollSnapType = "none";
           event.currentTarget.setPointerCapture(event.pointerId);
+          if (pinned) {
+            // Track and page move 1:1 while pinned.
+            window.scrollTo({ top: drag.current.startScroll - delta, behavior: "instant" });
+            return;
+          }
+          event.currentTarget.style.scrollSnapType = "none";
           event.currentTarget.scrollLeft = drag.current.startScroll - delta;
         }}
         onPointerUp={finishDrag}
@@ -212,6 +327,7 @@ const CaseStudies = () => {
       <div className="case-study-gallery-controls" role="group" aria-label="Case study carousel navigation">
         <button type="button" className="case-study-gallery-arrow" aria-label="Previous case study" aria-controls="case-study-track" disabled={!canGoBack} onClick={() => moveTo(nearestIndex() - 1)}><ChevronLeft size={22} aria-hidden="true" /></button>
         <button type="button" className="case-study-gallery-arrow" aria-label="Next case study" aria-controls="case-study-track" disabled={!canGoForward} onClick={() => moveTo(nearestIndex() + 1)}><ChevronRight size={22} aria-hidden="true" /></button>
+      </div>
       </div>
     </section>;
 };

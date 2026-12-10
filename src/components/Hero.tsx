@@ -626,7 +626,10 @@ const Hero = () => {
     const caseStudies = document.getElementById("case-studies");
     const updateGradientEnd = () => {
       if (caseStudies) {
-        root.style.setProperty("--framed-gradient-end", `${caseStudies.offsetTop + caseStudies.offsetHeight}px`);
+        // While the case studies are pinned the section is tall (it holds the scroll distance),
+        // so end the gradient at the bottom of the pinned panel instead.
+        const panel = caseStudies.dataset.pinned ? caseStudies.querySelector<HTMLElement>(".case-study-pin") : null;
+        root.style.setProperty("--framed-gradient-end", `${caseStudies.offsetTop + (panel?.offsetHeight ?? caseStudies.offsetHeight)}px`);
       }
     };
 
