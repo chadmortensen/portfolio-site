@@ -10,6 +10,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { CASE_STUDY_THUMBS, thumbStyle } from "@/components/case-study/thumbnails";
 
 type NavItem = { href: string; label: string; sections: string[] };
 
@@ -52,6 +55,13 @@ const caseStudies = [
     headline: "Designing and Building an Interactive Career Map with AI in 20 Hours",
     route: "/work/chad-mapped-ai-design-process",
     image: "/img/case-chad-mapped.jpg",
+  },
+  {
+    title: "Designers to Builders",
+    company: "Designers to Builders",
+    headline: "A Plan for Making a 30-Person Design Team AI-Native",
+    route: "/work/ai-native-design-team",
+    image: "/img/case-ai-native.jpg",
   },
   {
     title: "How I Lead",
@@ -249,13 +259,15 @@ const Navigation = () => {
                       </DropdownMenuItem>
                     </Fragment>
                   ))}
-                  <div aria-hidden="true" className="mx-4 h-px bg-swiss-light/70" />
-                  <DropdownMenuItem
-                    onClick={() => goToSection(item.href)}
-                    className="min-h-[3.25rem] cursor-pointer rounded-xl px-4 py-3 text-base font-medium leading-6 text-text-secondary focus:bg-surface-secondary focus:text-text-primary"
-                  >
-                    View all case studies
-                  </DropdownMenuItem>
+                  <div className="flex justify-end px-2.5 pb-2.5 pt-2">
+                    <DropdownMenuItem
+                      onClick={() => goToSection(item.href)}
+                      className={cn(buttonVariants({ variant: "tertiary", size: "md" }), "cursor-pointer focus:text-text-primary")}
+                    >
+                      View all case studies
+                      <ArrowRight aria-hidden="true" />
+                    </DropdownMenuItem>
+                  </div>
                 </DropdownMenuContent>
               ) : (
                 // Desktop: a small card per case study, styled like the home carousel cards.
@@ -271,7 +283,7 @@ const Navigation = () => {
                       <DropdownMenuItem key={study.route} asChild className="nav-case-card focus:bg-surface-primary focus:text-text-primary">
                         <Link to={study.route} data-track-label={`Work menu: ${study.company}`}>
                           <span className="nav-case-card-image">
-                            <img src={study.image} alt="" draggable={false} />
+                            <img src={CASE_STUDY_THUMBS[study.route]?.src ?? study.image} style={thumbStyle(CASE_STUDY_THUMBS[study.route])} alt="" draggable={false} />
                           </span>
                           <span className="nav-case-card-copy">
                             <span className="nav-case-card-company">{study.company}</span>
@@ -280,13 +292,14 @@ const Navigation = () => {
                         </Link>
                       </DropdownMenuItem>
                     ))}
-                    {/* Fills the empty cell next to the fifth card. */}
+                  </div>
+                  <div className="nav-menu-footer">
                     <DropdownMenuItem
                       onClick={() => goToSection(item.href)}
-                      className="nav-case-card nav-case-card-all focus:bg-surface-secondary"
+                      className={cn(buttonVariants({ variant: "tertiary", size: "md" }), "cursor-pointer focus:text-text-primary")}
                     >
-                      <span>View all case studies</span>
-                      <ArrowRight size={18} aria-hidden="true" />
+                      View all case studies
+                      <ArrowRight aria-hidden="true" />
                     </DropdownMenuItem>
                   </div>
                 </DropdownMenuContent>

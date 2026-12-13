@@ -10,6 +10,8 @@ import {
 } from "./SectionLibrary";
 import { CaseStudyShell } from "./CaseStudyPage";
 import { TeamSeatsDiagram } from "./TeamSeatsDiagram";
+import { AiNativeRoadmap } from "./AiNativeRoadmap";
+import { DesignProcessLoop, MetricsLadder, PrinciplesGrid, ProcessComparison, SystemToCodeDiagram, WeeklyRhythm } from "./AiNativeVisuals";
 import type { CaseStudyModule, CaseStudySectionLayout } from "./types";
 
 type MdxComponents = Record<string, ComponentType<Record<string, unknown>>>;
@@ -67,6 +69,7 @@ type CaseStudyTableProps = {
   title?: string;
   headers: string[];
   rows: string[][];
+  boldColumns?: number[];
 };
 
 const SectionHeader = ({ title, subheader }: Pick<CaseStudySectionProps, "title" | "subheader">) => (
@@ -205,10 +208,10 @@ const CaseStudyQuote = ({ title, variant = "default", children }: CaseStudyQuote
   </div>
 );
 
-const CaseStudyTable = ({ title, headers, rows }: CaseStudyTableProps) => {
+const CaseStudyTable = ({ title, headers, rows, boldColumns }: CaseStudyTableProps) => {
   const module: CaseStudyModule = {
     type: "table",
-    content: { title, headers, rows },
+    content: { title, headers, rows, boldColumns },
   };
 
   return <CaseStudyTableView module={module} />;
@@ -226,6 +229,13 @@ const mdxComponents = {
   CaseStudyQuote,
   CaseStudyTable,
   TeamSeatsDiagram,
+  AiNativeRoadmap,
+  ProcessComparison,
+  WeeklyRhythm,
+  PrinciplesGrid,
+  SystemToCodeDiagram,
+  MetricsLadder,
+  DesignProcessLoop,
 } as unknown as MdxComponents;
 
 export const MdxCaseStudyPage = ({ title, subtitle, Content }: MdxCaseStudyPageProps) => (

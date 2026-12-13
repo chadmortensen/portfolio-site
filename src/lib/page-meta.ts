@@ -40,6 +40,11 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "An AI-native design process for telling a career beyond the résumé: research, synthesis and an interactive career map.",
   },
+  "/work/ai-native-design-team": {
+    title: "Designers to Builders: An AI-Native Design Team Plan | Chad Mortensen",
+    description:
+      "A gated 12 to 18 month plan to help a 30-person design team become AI-native and ship UI as code.",
+  },
   "/chad-mapped": {
     title: "Chad, mapped: Interactive Career Map | Chad Mortensen",
     description:

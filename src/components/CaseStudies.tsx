@@ -3,15 +3,7 @@ import { CaseStudyCard, SectionHeader, sectionVariants } from "@/components/ds";
 import { cn } from "@/lib/utils";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { caseStudySummaries } from "./case-study/summaries";
-
-// Real work from each case study, cropped to fill the card (replaced the AI desk scenes, Dec 2026).
-// objectPosition picks which part of a wide image shows in the tall desktop slot.
-const REAL_THUMBS: Record<number, { src: string; objectPosition: string; zoom?: number }> = {
-  1: { src: "/img/bright-challenge.jpg", objectPosition: "60% 50%" },
-  2: { src: "/img/case-etsy-miro.jpg", objectPosition: "58% 50%" },
-  3: { src: "/img/case-walmart-hmw.jpg", objectPosition: "0% 100%", zoom: 1.35 },
-};
-
+import { CASE_STUDY_THUMBS } from "./case-study/thumbnails";
 
 /** Pin the section and let vertical scroll move the carousel: wide and tall enough screens, motion allowed. */
 const PIN_QUERY = "(min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
@@ -234,6 +226,18 @@ const CaseStudies = () => {
     challenge: "Show the depth of a career beyond what a résumé and a few case studies can hold.",
     results: ["Interactive career map with Career, Themes and 3D views", "24 published stories and practices", "Self-hosted with no database"],
     route: "/work/chad-mapped-ai-design-process"
+  },
+    {
+    id: 6,
+    summary: caseStudySummaries.aiNative.card,
+    title: "A Plan for Making a 30-Person Design Team AI-Native",
+    company: "Designers to Builders",
+    duration: "12 to 18 months",
+    teamSize: "30 designers",
+    image: "/img/case-ai-native.jpg",
+    challenge: "Help a design team become AI-native and ship UI as code.",
+    results: ["Six principles", "Four gated phases", "Design system connected to code", "Outcome metrics against a baseline"],
+    route: "/work/ai-native-design-team"
   }];
 
   return <section
@@ -327,9 +331,9 @@ const CaseStudies = () => {
             route={study.route}
             title={study.title}
             summary={study.summary}
-            image={REAL_THUMBS[study.id]?.src ?? study.image}
-            imageObjectPosition={REAL_THUMBS[study.id]?.objectPosition}
-            imageZoom={REAL_THUMBS[study.id]?.zoom}
+            image={CASE_STUDY_THUMBS[study.route]?.src ?? study.image}
+            imageObjectPosition={CASE_STUDY_THUMBS[study.route]?.objectPosition}
+            imageZoom={CASE_STUDY_THUMBS[study.route]?.zoom}
             company={study.company}
             linkLabel={study.id === 4 ? "View Examples" : "View Case Study"}
             position={{ index, total: caseStudies.length }}
