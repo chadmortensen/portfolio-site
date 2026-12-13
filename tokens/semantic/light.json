@@ -123,6 +123,11 @@
       "$type": "color",
       "$value": "{color.neutral.0}",
       "$description": "Dark overlay behind text on photos. Use with an opacity, e.g. bg-scrim/70."
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.blue.95}",
+      "$description": "Light blue fill for highlighted cards, such as case study principle cards."
     }
   },
   "border": {
@@ -152,6 +157,11 @@
       "$type": "color",
       "$value": "{color.neutral.100}",
       "$description": "Hairlines on photo overlays. Use with an opacity."
+    },
+    "emphasis": {
+      "$type": "color",
+      "$value": "{color.neutral.70}",
+      "$description": "Darker outline for diagram boxes and cards that need to read clearly."
     }
   },
   "ink": {

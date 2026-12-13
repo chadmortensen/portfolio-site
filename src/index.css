@@ -96,6 +96,32 @@
   font-size: 1.1rem;
 }
 
+/* Case study source lists: two columns of quiet, footnote-sized links. */
+.prose.case-study-mdx-content .case-study-sources ul {
+  margin-top: 0;
+}
+.prose.case-study-mdx-content .case-study-sources li {
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line-height);
+  margin: 0 0 0.5rem;
+  break-inside: avoid;
+}
+.prose.case-study-mdx-content .case-study-sources a {
+  font-weight: 400;
+  color: hsl(var(--text-secondary));
+  text-decoration-color: hsl(var(--border-emphasis));
+  text-underline-offset: 2px;
+}
+.prose.case-study-mdx-content .case-study-sources a:hover {
+  color: hsl(var(--text-primary));
+}
+@media (min-width: 768px) {
+  .case-study-sources {
+    columns: 2;
+    column-gap: 3rem;
+  }
+}
+
 .portfolio-mdx-editor-content img,
 .prose.case-study-mdx-content img {
   margin-top: 0;
@@ -884,6 +910,19 @@ h4 {
 .case-study-gallery-arrow:hover:not(:disabled) { background: hsl(var(--swiss-charcoal) / 0.15); }
 .case-study-gallery-arrow:disabled { opacity: 0.3; cursor: default; }
 
+/* Tertiary button (<Button variant="tertiary">): the same grey as the carousel arrows. */
+.btn-tertiary {
+  /* Repeats rounded-pill so a menu item's own radius can't square it off. */
+  border-radius: var(--radius-pill);
+  background: hsl(var(--swiss-charcoal) / 0.08);
+  transition: background-color 180ms ease;
+}
+.btn-tertiary:hover,
+.btn-tertiary[data-highlighted],
+.btn-tertiary:focus[data-highlighted] { background: hsl(var(--swiss-charcoal) / 0.15); }
+/* In a menu, the darker grey marks the highlighted item (menus move focus on hover), so no outline. */
+[role="menuitem"].btn-tertiary:focus { outline: none; }
+
 @media (max-width: 767px) {
   .case-study-gallery { --gallery-inset: 1rem; }
   .case-study-track { gap: 1rem; }
@@ -954,7 +993,9 @@ html.hero-framed-active .case-study-gallery--pinned .case-study-pin {
   box-shadow: 0 28px 48px -24px hsl(var(--swiss-charcoal) / 0.32);
 }
 .nav-case-card:focus-visible { outline: none; } /* highlight = lift + blue title */
-.nav-case-card-image { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: hsl(var(--surface-secondary)); }
+.nav-case-card-image { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: hsl(var(--surface-secondary)); }
+/* Divider under the image, like the carousel cards, so light screenshots don't melt into the copy. */
+.nav-case-card-image::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: hsl(var(--swiss-light)); pointer-events: none; }
 .nav-case-card-image img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
 .nav-case-card-copy { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem 0.875rem 0.875rem; }
 .nav-case-card-company {
@@ -971,17 +1012,12 @@ html.hero-framed-active .case-study-gallery--pinned .case-study-pin {
   transition: color 180ms ease;
 }
 .nav-case-card[data-highlighted] .nav-case-card-title { color: hsl(var(--accent-blue)); }
-.nav-case-card-all {
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: hsl(var(--surface-secondary));
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: hsl(var(--text-primary));
+/* Work menu footer: the "View all case studies" tertiary button sits bottom right. */
+.nav-menu-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
 }
-.nav-case-card-all[data-highlighted] { color: hsl(var(--accent-blue)); }
 @media (prefers-reduced-motion: reduce) {
   .nav-case-card { transition: none; }
   .nav-case-card[data-highlighted] { transform: none; }
@@ -1175,6 +1211,10 @@ html.dark { color-scheme: dark; }
 .dark .btn-shadow:hover { box-shadow: 0 11px 20px -9px hsl(var(--shadow-color) / 0.8); }
 .dark .case-study-gallery-arrow { background: hsl(var(--text-primary) / 0.08); }
 .dark .case-study-gallery-arrow:hover:not(:disabled) { background: hsl(var(--text-primary) / 0.16); }
+.dark .btn-tertiary { background: hsl(var(--text-primary) / 0.08); }
+.dark .btn-tertiary:hover,
+.dark .btn-tertiary[data-highlighted],
+.dark .btn-tertiary:focus[data-highlighted] { background: hsl(var(--text-primary) / 0.16); }
 .dark .hero-print__paper { box-shadow: 0 26px 40px -18px hsl(var(--shadow-color) / 0.75), 0 2px 6px hsl(var(--shadow-color) / 0.3); }
 .dark .about-personal-photo { box-shadow: 0 18px 35px hsl(var(--shadow-color) / 0.5), 0 3px 8px hsl(var(--shadow-color) / 0.3); }
 

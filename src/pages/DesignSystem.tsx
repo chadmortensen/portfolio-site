@@ -2,10 +2,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { ArrowRight, Download } from "lucide-react";
-import { Button, CaseStudyCard, Eyebrow, MarkerStroke, SectionHeader, SubsectionTitle } from "@/components/ds";
+import { Button, CaseStudyCard, DataTable, Eyebrow, MarkerStroke, SectionHeader, SubsectionTitle } from "@/components/ds";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { SectionLibraryShowcase } from "@/components/case-study/SectionLibraryShowcase";
 import { cn } from "@/lib/utils";
@@ -34,6 +33,7 @@ const NAV = [
   { id: "button", label: "Button" },
   { id: "section-header", label: "Section header" },
   { id: "subsection-title", label: "Subsection title" },
+  { id: "table", label: "Table" },
   { id: "case-study-card", label: "Case study card" },
   { id: "marker", label: "Marker stroke" },
   { id: "case-study-sections", label: "Case study sections" },
@@ -316,7 +316,7 @@ const Components = () => (
     <DocSection
       id="button"
       title="Button"
-      description="The pill button. Pair a filled button with an outlined one for a main and a second action. Use size lg in the hero and the default size inside sections."
+      description="The pill button. Pair a filled button with an outlined one for a main and a second action. Use the grey tertiary button (size md) for a quiet supporting action, like View all case studies in the Work menu. Use size lg in the hero and the default size inside sections."
     >
       <div className="space-y-6">
         <Example
@@ -324,11 +324,13 @@ const Components = () => (
           className="flex flex-wrap items-center gap-3"
           code={`<Button>View My Work</Button>
 <Button variant="secondary">More About Me</Button>
+<Button variant="tertiary" size="md">View all case studies <ArrowRight /></Button>
 <Button variant="ghost">Ghost</Button>
 <Button variant="link">Link</Button>`}
         >
           <Button>View My Work</Button>
           <Button variant="secondary">More About Me</Button>
+          <Button variant="tertiary" size="md">View all case studies <ArrowRight /></Button>
           <Button variant="ghost">Ghost</Button>
           <Button variant="link">Link</Button>
         </Example>
@@ -336,11 +338,13 @@ const Components = () => (
           label="Sizes"
           className="flex flex-wrap items-center gap-3"
           code={`<Button size="lg">Large</Button>
+<Button size="md">Medium</Button>
 <Button>Default</Button>
 <Button size="sm">Small</Button>
 <Button size="icon" aria-label="Next"><ArrowRight /></Button>`}
         >
           <Button size="lg">Large</Button>
+          <Button size="md">Medium</Button>
           <Button>Default</Button>
           <Button size="sm">Small</Button>
           <Button size="icon" aria-label="Next">
@@ -418,6 +422,36 @@ const Components = () => (
           Body text under a subsection title uses .text-body in the secondary text color.
         </p>
       </Example>
+    </DocSection>
+
+    <DocSection
+      id="table"
+      title="Table"
+      description="Case study tables. One cream header bar with rounded corners, quiet caption-size headings and thin dividers between the header columns. Body rows have horizontal lines only. Pass boldColumns (for example [0]) only when a column labels the rows. Cells take text or rich content, and wide tables scroll sideways on phones."
+    >
+      <Example
+        code={`<DataTable
+  headers={["Goals", "Results"]}
+  rows={[
+    ["Increase sharing by 20%", <strong>+8% increase</strong>],
+    …
+  ]}
+/>`}
+      >
+        <DataTable
+          headers={["Goals", "Results"]}
+          rows={[
+            ["Increase quality registry creations", <strong key="a" className="text-text-primary">+28% vs. last year</strong>],
+            ["Increase curation by 10%", <strong key="b" className="text-text-primary">+20% increase</strong>],
+            ["Increase sharing by 20%", <strong key="c" className="text-text-primary">+8% increase</strong>],
+          ]}
+        />
+      </Example>
+      <p className="mt-4 text-sm text-text-secondary">
+        In MDX case studies use <code>{"<CaseStudyTable headers={[…]} rows={[…]} />"}</code>, which renders DataTable.
+        The primitives (<code>Table</code>, <code>TableHeader</code>, <code>TableRow</code>, <code>TableHead</code>, <code>TableCell</code>) are
+        exported from the ds library too and carry the same style.
+      </p>
     </DocSection>
 
     <DocSection
@@ -504,26 +538,6 @@ const Primitives = () => {
           <Badge>Default</Badge>
           <Badge variant="secondary">Secondary</Badge>
           <Badge variant="outline">Outline</Badge>
-        </Example>
-        <Example label="Table (case study results)" code={`<Table>…</Table>`}>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Measure</TableHead>
-                <TableHead>Outcome</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              <TableRow>
-                <TableCell>Completion</TableCell>
-                <TableCell>+18%</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell>Satisfaction</TableCell>
-                <TableCell>+12 pts</TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
         </Example>
       </div>
     </DocSection>

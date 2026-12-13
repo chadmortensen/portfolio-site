@@ -79,7 +79,8 @@ Figma: [Button](https://www.figma.com/design/wYGC0aiDXKccXIW5X8llkf?node-id=2-36
 | Figma | Prop |
 | --- | --- |
 | Variant = Default / Secondary / Ghost / Link | `variant="default"` / `"secondary"` / `"ghost"` / `"link"` |
-| Size = Default / Small / Large | `size="default"` / `"sm"` / `"lg"` |
+| (not in Figma yet) Tertiary | `variant="tertiary" size="md"`: carousel-arrow grey, 44px, no shadow |
+| Size = Default / Small / Large | `size="default"` / `"sm"` / `"lg"` (plus `"md"`, 44px, not in Figma yet) |
 | Label text | children |
 | State = Hover | none (CSS hover) |
 
@@ -123,6 +124,18 @@ Figma: [Case study card](https://www.figma.com/design/wYGC0aiDXKccXIW5X8llkf?nod
 | Image fill | `image` (a path under `public/img`) |
 | State = Hover | none (CSS hover) |
 | (not in Figma) | `route`, required; `position` for carousel slides |
+
+### Table
+Figma: not built yet (code only). Code: `<DataTable>` in `src/components/ds/DataTable.tsx`; the style lives in the primitives in `src/components/ui/table.tsx`.
+
+| Part | Code |
+| --- | --- |
+| Header bar | `bg-surface-secondary` (`color/surface/tint`, cream), outer corners `rounded-xl` (12px), `text-caption font-semibold text-text-primary` (14px), 24px side and 10px vertical padding |
+| Header column divider | 1px inset line, `color/border/strong` (`bg-surface-tertiary`), 10px from top and bottom; not on the first column |
+| Bold column | optional, `boldColumns={[i]}`: `font-semibold text-text-primary` (e.g. a row label column) |
+| Body cells | 24px side and 14px vertical padding |
+| Body row divider | 1px bottom line, `color/border/default`; none on the last row; no vertical lines |
+| Props | `headers`, `rows` (arrays of cells), optional `boldColumns`, optional `title` (a Subsection title above) |
 
 ### Marker stroke
 Figma: [Marker stroke](https://www.figma.com/design/wYGC0aiDXKccXIW5X8llkf?node-id=4-36). Code: `src/components/ui/marker.tsx`

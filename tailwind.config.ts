@@ -76,7 +76,8 @@ export default {
 				'text-tertiary': 'hsl(var(--text-tertiary))',
 				'surface-primary': 'hsl(var(--surface-primary))',
 				'surface-secondary': 'hsl(var(--surface-secondary))',
-				'surface-tertiary': 'hsl(var(--surface-tertiary))'
+				'surface-tertiary': 'hsl(var(--surface-tertiary))',
+				'surface-accent': 'hsl(var(--surface-accent))'
 			},
 			// Token colors that need an opacity modifier (bg-scrim/70) or apply to one property only.
 			textColor: {
@@ -90,6 +91,7 @@ export default {
 			},
 			borderColor: {
 				'on-image': 'hsl(var(--border-on-image) / <alpha-value>)',
+				emphasis: 'hsl(var(--border-emphasis))',
 			},
 			boxShadow: {
 				'nav-pill': 'var(--shadow-nav-pill)',

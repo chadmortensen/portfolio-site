@@ -22,7 +22,8 @@ Styling comes from tokens and the component library. Don't add raw values.
 - **Type:** use the type classes (`text-display`, `text-headline`, `text-title`, `text-body`,
   `text-caption` and the case-study ones), not `text-[13px]`. Base body text is 17.6px.
 - **Components:** import from `@/components/ds` first: Button, Section, SectionHeader, Eyebrow,
-  SubsectionTitle, CaseStudyCard and MarkerStroke. Variants use `cva`. Combine classes with `cn()` from
+  SubsectionTitle, CaseStudyCard, MarkerStroke and DataTable (tables; the `Table*` primitives are
+  exported there too). Variants use `cva`. Combine classes with `cn()` from
   `@/lib/utils`. It knows the type classes are font sizes.
 - **Docs:** `/ds` (`src/pages/DesignSystem.tsx`) shows every token and component and reads the token
   JSON directly. Add new components there.

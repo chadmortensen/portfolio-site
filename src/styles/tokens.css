@@ -213,9 +213,11 @@
   --surface-tint: var(--color-cream-95);
   --surface-paper: var(--color-neutral-100);
   --surface-scrim: var(--color-neutral-0);
+  --surface-accent: var(--color-blue-95);
   --border-default: var(--color-neutral-90);
   --border-strong: var(--color-neutral-85);
   --border-on-image: var(--color-neutral-100);
+  --border-emphasis: var(--color-neutral-70);
   --ink-strong: var(--color-neutral-15);
   --ink-shadow: var(--color-neutral-10);
   --accent-link: var(--color-blue-40);
@@ -250,9 +252,11 @@
   --surface-tint: var(--color-slate-15);
   --surface-paper: var(--color-slate-15);
   --surface-scrim: var(--color-neutral-0);
+  --surface-accent: var(--color-blue-15);
   --border-default: var(--color-slate-25);
   --border-strong: var(--color-slate-25);
   --border-on-image: var(--color-neutral-100);
+  --border-emphasis: var(--color-slate-35);
   --ink-strong: var(--color-neutral-15);
   --ink-shadow: var(--color-neutral-0);
   --accent-link: var(--color-cyan-70);
@@ -287,9 +291,11 @@
   --surface-tint: var(--color-stone-15);
   --surface-paper: var(--color-stone-15);
   --surface-scrim: var(--color-neutral-0);
+  --surface-accent: var(--color-blue-15);
   --border-default: var(--color-stone-25);
   --border-strong: var(--color-stone-25);
   --border-on-image: var(--color-neutral-100);
+  --border-emphasis: var(--color-stone-35);
   --ink-strong: var(--color-neutral-15);
   --ink-shadow: var(--color-neutral-0);
   --accent-link: var(--color-blue-70);

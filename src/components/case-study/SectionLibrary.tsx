@@ -1,13 +1,13 @@
 import { MarkerStroke } from "@/components/ui/marker";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { DataTable } from "@/components/ds";
 import { cn } from "@/lib/utils";
 import type { CaseStudyModule, CaseStudySection, CaseStudySectionLayout } from "./types";
 
 type TextContent = { title?: string; text?: string };
 type ImageContent = { src?: string; alt?: string; heightPercent?: string | number; widthPercent?: string | number; screenshot?: boolean; mat?: boolean; frame?: "phone" };
 type ListContent = { title?: string; items?: string[] };
-type TableContent = { title?: string; headers?: string[]; rows?: string[][] };
+type TableContent = { title?: string; headers?: string[]; rows?: string[][]; boldColumns?: number[] };
 
 const asRecord = (value: unknown): Record<string, unknown> =>
   value && typeof value === "object" ? value as Record<string, unknown> : {};
@@ -70,13 +70,12 @@ export const CaseStudyQuote = ({ module }: { module: CaseStudyModule }) => {
 export const CaseStudyTable = ({ module }: { module: CaseStudyModule }) => {
   const content = asRecord(module.content) as TableContent;
   return (
-    <div className="space-y-4 overflow-x-auto">
-      {content.title && <h3 className="text-title text-text-primary font-light">{content.title}</h3>}
-      <Table>
-        {content.headers && <TableHeader><TableRow className="bg-surface-secondary">{content.headers.map((header, index) => <TableHead scope="col" key={index} className="font-semibold text-text-primary py-4 px-6">{header}</TableHead>)}</TableRow></TableHeader>}
-        {content.rows && <TableBody>{content.rows.map((row, rowIndex) => <TableRow key={rowIndex}>{row.map((cell, cellIndex) => <TableCell key={cellIndex} className="py-4 px-6"><RichText html={cell} /></TableCell>)}</TableRow>)}</TableBody>}
-      </Table>
-    </div>
+    <DataTable
+      title={content.title}
+      headers={content.headers}
+      boldColumns={content.boldColumns}
+      rows={(content.rows ?? []).map((row) => row.map((cell) => <RichText html={cell} />))}
+    />
   );
 };
 

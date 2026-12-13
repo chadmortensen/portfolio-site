@@ -49,6 +49,11 @@
     "scrim": {
       "$type": "color",
       "$value": "{color.neutral.0}"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.blue.15}",
+      "$description": "Light blue fill for highlighted cards, such as case study principle cards."
     }
   },
   "border": {
@@ -63,6 +68,11 @@
     "on-image": {
       "$type": "color",
       "$value": "{color.neutral.100}"
+    },
+    "emphasis": {
+      "$type": "color",
+      "$value": "{color.slate.35}",
+      "$description": "Darker outline for diagram boxes and cards that need to read clearly."
     }
   },
   "ink": {
