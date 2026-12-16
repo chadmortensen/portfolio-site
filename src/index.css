@@ -25,7 +25,7 @@
 
 .portfolio-mdx-editor-content h1,
 .prose.case-study-mdx-content h1 {
-  font-family: "Young Serif", "Bricolage Grotesque", 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-serif);
   font-size: 2.25rem;
   font-weight: 700;
   line-height: 2.5rem;
@@ -33,7 +33,7 @@
 
 .portfolio-mdx-editor-content h2,
 .prose.case-study-mdx-content h2 {
-  font-family: "Young Serif", "Bricolage Grotesque", 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-serif);
   font-size: 1.875rem;
   font-weight: 700;
   line-height: 2.25rem;
@@ -211,7 +211,7 @@ main article figure figcaption p {
     line-height: 1.2;
     letter-spacing: -0.04em;
     font-weight: 400;
-    font-family: "Young Serif", "Bricolage Grotesque",'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-family-serif);
   }
   h3, h4, h5, h6 {
     line-height: 1.2;
@@ -763,10 +763,10 @@ html.hero-framed-active #main-content > #case-studies {
   }
 }
 
-/* Type styles. Sizes, weights and line heights come from tokens/styles.json;
+/* Type styles. Families, sizes, weights and line heights come from tokens/styles.json;
    sizes that step up at 768px are switched in tokens.css, not here. */
-.text-display { font-size: var(--type-display-size); font-weight: var(--type-display-weight); line-height: var(--type-display-line-height); }
-.text-headline { font-size: var(--type-headline-size); font-weight: var(--type-headline-weight); line-height: var(--type-headline-line-height); }
+.text-display { font-family: var(--type-display-family); font-size: var(--type-display-size); font-weight: var(--type-display-weight); line-height: var(--type-display-line-height); }
+.text-headline { font-family: var(--type-headline-family); font-size: var(--type-headline-size); font-weight: var(--type-headline-weight); line-height: var(--type-headline-line-height); }
 .text-title { font-size: var(--type-title-size); font-weight: var(--type-title-weight); line-height: var(--type-title-line-height); }
 .text-title2 { font-size: var(--type-title2-size); font-weight: var(--type-title2-weight); line-height: var(--type-title2-line-height); }
 .text-case-study-title { font-size: var(--type-case-study-title-size) !important; font-weight: var(--type-case-study-title-weight); line-height: var(--type-case-study-title-line-height); }

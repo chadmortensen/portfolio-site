@@ -76,10 +76,27 @@ export const paletteFamilies = Object.entries(primitives.color).map(([family, st
   })),
 }));
 
+/** Font families, in file order, with the type styles that use each one. */
+export const fontFamilies = Object.entries(primitives.font.family).map(([name, token]) => {
+  const stack = (token as TokenNode).$value as string[];
+  return {
+    name,
+    family: stack[0],
+    stack: stack.join(", "),
+    cssVar: `--font-family-${name}`,
+    className: `font-${name}`,
+    description: (token as TokenNode).$description,
+    usedBy: Object.entries(styles.type)
+      .filter(([, t]) => refPath((t.$value as Record<string, string>).fontFamily) === `font.family.${name}`)
+      .map(([style]) => `text-${style}`),
+  };
+});
+
 export type TypeStyleDoc = {
   name: string;
   className: string;
   description?: string;
+  family: string;
   size: string;
   sizeFromMd?: string;
   weight: number;
@@ -94,6 +111,7 @@ export const typeStyles: TypeStyleDoc[] = Object.entries(styles.type).map(([name
     name,
     className: `text-${name}`,
     description: token.$description,
+    family: String((primitive(value.fontFamily)?.$value as string[] | undefined)?.[0] ?? ""),
     size: formatDimension(primitive(value.fontSize)?.$value),
     sizeFromMd: mdSize ? formatDimension(primitive(mdSize)?.$value) : undefined,
     weight: Number(primitive(value.fontWeight)?.$value),

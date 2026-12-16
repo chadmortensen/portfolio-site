@@ -2333,7 +2333,22 @@
           "Segoe UI",
           "Roboto",
           "sans-serif"
-        ]
+        ],
+        "$description": "Outfit. Body copy, UI, navigation, labels and every heading from h3 down."
+      },
+      "serif": {
+        "$type": "fontFamily",
+        "$value": [
+          "Young Serif",
+          "Bricolage Grotesque",
+          "Outfit",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "Roboto",
+          "sans-serif"
+        ],
+        "$description": "Young Serif. Headline font for h1 and h2: hero and page titles (type.display) and section headlines (type.headline). Regular weight only."
       }
     },
     "size": {

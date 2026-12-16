@@ -106,6 +106,7 @@ export default {
 			},
 			fontFamily: {
 				'sans': ['var(--font-family-sans)'],
+				'serif': ['var(--font-family-serif)'],
 			},
 			spacing: {
 				'18': 'var(--space-18)',

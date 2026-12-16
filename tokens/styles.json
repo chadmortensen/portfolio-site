@@ -3,7 +3,7 @@
     "display": {
       "$type": "typography",
       "$value": {
-        "fontFamily": "{font.family.sans}",
+        "fontFamily": "{font.family.serif}",
         "fontSize": "{font.size.36}",
         "fontWeight": "{font.weight.regular}",
         "lineHeight": "{font.line-height.110}"
@@ -15,12 +15,12 @@
           }
         }
       },
-      "$description": "Page and hero titles. 80px from 768px wide."
+      "$description": "Page and hero titles, set in Young Serif. 80px from 768px wide."
     },
     "headline": {
       "$type": "typography",
       "$value": {
-        "fontFamily": "{font.family.sans}",
+        "fontFamily": "{font.family.serif}",
         "fontSize": "{font.size.30}",
         "fontWeight": "{font.weight.regular}",
         "lineHeight": "{font.line-height.120}"
@@ -32,7 +32,7 @@
           }
         }
       },
-      "$description": "Section headlines. 40px from 768px wide."
+      "$description": "Section headlines, set in Young Serif. 40px from 768px wide."
     },
     "title": {
       "$type": "typography",

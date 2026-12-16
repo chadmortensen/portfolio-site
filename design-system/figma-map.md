@@ -20,7 +20,7 @@ and this file.
 | Collections **Semantic (Portland Night)** and **Semantic (Fireside)** | The same names in `tokens/semantic/dark.json` and `fireside.json` | Starter allows one mode per collection, so each theme is its own collection. In code it's one variable that changes with `.dark` / `.dark.fireside` |
 | `radius/pill`, `radius/base` | `--radius-pill` (`rounded-pill`), `--radius-base` | |
 | `space/18`, `space/22` | `--space-18`, `--space-22` | |
-| `font/size/<n>`, `font/weight/*`, `font/family/sans` | `--font-size-<n>`, `--font-weight-*`, `--font-family-sans` | Font sizes are named for rounded px: `font/size/18` is 17.6px (1.1rem) |
+| `font/size/<n>`, `font/weight/*`, `font/family/sans`, `font/family/serif` | `--font-size-<n>`, `--font-weight-*`, `--font-family-sans` (Outfit), `--font-family-serif` (Young Serif) | Font sizes are named for rounded px: `font/size/18` is 17.6px (1.1rem). Young Serif is the headline font (Display, Headline; h1 and h2), Outfit everything else |
 
 Every variable's WEB code syntax holds its CSS variable, so the MCP returns `var(--text-primary)`
 rather than a hex value.
@@ -44,8 +44,8 @@ Figma shows the desktop size. The code steps down below 768px where noted in eac
 
 | Figma style | Class |
 | --- | --- |
-| Display | `text-display` |
-| Headline | `text-headline` |
+| Display | `text-display` (Young Serif) |
+| Headline | `text-headline` (Young Serif) |
 | Title | `text-title` |
 | Title 2 | `text-title2` |
 | Subsection title | `text-title font-light` (use `<SubsectionTitle>`) |

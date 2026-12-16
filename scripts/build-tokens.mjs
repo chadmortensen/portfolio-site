@@ -104,12 +104,12 @@ for (const [mode, selector] of Object.entries(MODES)) {
 }
 
 // Styles: typography composites become one variable per property
-// (--type-body-size, --type-body-weight, --type-body-line-height), plus a
+// (--type-body-family, --type-body-size, --type-body-weight, --type-body-line-height), plus a
 // min-width media block for sizes that step up on wider screens.
 const BREAKPOINTS = { md: "768px" };
 const styleLines = [];
 const responsiveLines = Object.fromEntries(Object.keys(BREAKPOINTS).map((bp) => [bp, []]));
-const TYPE_PARTS = { fontSize: "size", fontWeight: "weight", lineHeight: "line-height" };
+const TYPE_PARTS = { fontFamily: "family", fontSize: "size", fontWeight: "weight", lineHeight: "line-height" };
 for (const [trail, token] of walk(read("styles.json"))) {
   const where = `styles:${trail.join(".")}`;
   const name = cssName(trail);

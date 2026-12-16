@@ -13,6 +13,7 @@ import {
   paletteFamilies,
   radii,
   semanticColors,
+  fontFamilies,
   shadowStyles,
   spacing,
   typeStyles,
@@ -239,17 +240,43 @@ const Foundations = () => {
         title="Typography"
         description={
           <>
-            One family, Outfit. Each style is a class that sets size, weight and line height together; the larger ones step up at 768px.
+            Two families: Young Serif for h1 and h2 headlines, Outfit for everything else. Each style is a class that sets family, size, weight
+            and line height together; the larger ones step up at 768px.
           </>
         }
       >
+        <div className="mb-12 grid gap-6 md:grid-cols-2">
+          {fontFamilies.map((f) => (
+            <div key={f.name} className="rounded-xl border border-swiss-light p-6">
+              <p className="text-text-primary" style={{ fontFamily: `var(${f.cssVar})`, fontSize: "4rem", lineHeight: 1 }}>
+                Aa
+              </p>
+              <p className="mt-4 text-title text-text-primary" style={{ fontFamily: `var(${f.cssVar})` }}>
+                {f.family}
+              </p>
+              {f.description && <p className="mt-2 text-sm text-text-secondary">{f.description}</p>}
+              <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-mono text-xs text-text-secondary">
+                <dt>CSS</dt>
+                <dd className="text-text-primary">{f.cssVar}</dd>
+                <dt>Class</dt>
+                <dd className="text-text-primary">.{f.className}</dd>
+                {f.usedBy.length > 0 && (
+                  <>
+                    <dt>Styles</dt>
+                    <dd className="text-text-primary">{f.usedBy.map((c) => `.${c}`).join(", ")}</dd>
+                  </>
+                )}
+              </dl>
+            </div>
+          ))}
+        </div>
         <div className="divide-y divide-swiss-light border-y border-swiss-light">
           {typeStyles.map((t) => (
             <div key={t.name} className="grid gap-4 py-6 md:grid-cols-[220px_1fr]">
               <div className="space-y-1">
                 <p className="font-mono text-sm text-text-primary">.{t.className}</p>
                 <p className="font-mono text-xs text-text-secondary">
-                  {t.size}
+                  {t.family} · {t.size}
                   {t.sizeFromMd && ` → ${t.sizeFromMd}`} · {t.weight} · {t.lineHeight}
                 </p>
                 {t.description && <p className="text-sm text-text-secondary">{t.description}</p>}

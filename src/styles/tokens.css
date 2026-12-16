@@ -178,6 +178,7 @@
   --radius-base: 0rem;
   --radius-pill: 4rem;
   --font-family-sans: Outfit, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-serif: 'Young Serif', 'Bricolage Grotesque', Outfit, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-size-14: 0.875rem;
   --font-size-18: 1.1rem;
   --font-size-19: 1.2rem;
@@ -318,33 +319,43 @@
 
 /* Styles: type and shadows, the same in every theme. */
 :root {
+  --type-display-family: var(--font-family-serif);
   --type-display-size: var(--font-size-36);
   --type-display-weight: var(--font-weight-regular);
   --type-display-line-height: var(--font-line-height-110);
+  --type-headline-family: var(--font-family-serif);
   --type-headline-size: var(--font-size-30);
   --type-headline-weight: var(--font-weight-regular);
   --type-headline-line-height: var(--font-line-height-120);
+  --type-title-family: var(--font-family-sans);
   --type-title-size: var(--font-size-19);
   --type-title-weight: var(--font-weight-semibold);
   --type-title-line-height: var(--font-line-height-130);
+  --type-title2-family: var(--font-family-sans);
   --type-title2-size: var(--font-size-19);
   --type-title2-weight: var(--font-weight-regular);
   --type-title2-line-height: var(--font-line-height-130);
+  --type-case-study-title-family: var(--font-family-sans);
   --type-case-study-title-size: var(--font-size-21);
   --type-case-study-title-weight: var(--font-weight-regular);
   --type-case-study-title-line-height: var(--font-line-height-130);
+  --type-case-study-label-family: var(--font-family-sans);
   --type-case-study-label-size: var(--font-size-18);
   --type-case-study-label-weight: var(--font-weight-semibold);
   --type-case-study-label-line-height: var(--font-line-height-140);
+  --type-case-study-body-family: var(--font-family-sans);
   --type-case-study-body-size: var(--font-size-18);
   --type-case-study-body-weight: var(--font-weight-regular);
   --type-case-study-body-line-height: var(--font-line-height-160);
+  --type-body-family: var(--font-family-sans);
   --type-body-size: var(--font-size-18);
   --type-body-weight: var(--font-weight-regular);
   --type-body-line-height: var(--font-line-height-160);
+  --type-nav-family: var(--font-family-sans);
   --type-nav-size: var(--font-size-18);
   --type-nav-weight: var(--font-weight-regular);
   --type-nav-line-height: var(--font-line-height-160);
+  --type-caption-family: var(--font-family-sans);
   --type-caption-size: var(--font-size-14);
   --type-caption-weight: var(--font-weight-regular);
   --type-caption-line-height: var(--font-line-height-150);
