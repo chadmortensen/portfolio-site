@@ -7,5 +7,6 @@ export { Section, sectionVariants } from "./Section";
 export { SectionHeader, Eyebrow, sectionDescriptionVariants } from "./SectionHeader";
 export { SubsectionTitle } from "./SubsectionTitle";
 export { CaseStudyCard, type CaseStudyCardProps } from "./CaseStudyCard";
+export { SegmentedControl, type SegmentedControlProps, type SegmentedControlOption } from "./SegmentedControl";
 export { DataTable, type DataTableProps } from "./DataTable";
 export { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption } from "@/components/ui/table";

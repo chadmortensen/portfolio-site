@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Navigation from "@/components/Navigation";
+import { SegmentedControl } from "@/components/ds";
 import { MindMap, RelatedList } from "@/components/chad-mapped/MindMap";
 import type { PrivateNode, PublicData } from "@/components/chad-mapped/types";
 import { nodeMeta } from "@/components/chad-mapped/types";
@@ -132,10 +133,16 @@ const ChadMappedEditor = () => {
   const publishable = data.nodes.filter((n) => n.publishable);
   const live = publishable.filter((n) => n.publish === "approved").length;
   const controls = (
-    <div className="cm-seg" role="group" aria-label="Audience">
-      <button type="button" aria-pressed={view === "public"} onClick={() => setView("public")}>Public</button>
-      <button type="button" aria-pressed={view === "private"} onClick={() => setView("private")}>Private</button>
-    </div>
+    <SegmentedControl
+      size="sm"
+      label="Audience"
+      options={[
+        { value: "public", label: "Public" },
+        { value: "private", label: "Private" },
+      ]}
+      value={view}
+      onChange={setView}
+    />
   );
   const note = (
     <p className="cm-note">

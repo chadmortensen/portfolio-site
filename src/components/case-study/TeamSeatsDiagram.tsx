@@ -32,7 +32,7 @@ export const TeamSeatsDiagram = () => (
       className="block w-full h-auto mx-auto max-w-[440px]"
       role="img"
       aria-label="Registry design team: Adam, the lead, joined by Ashley and Kaushiki, designers borrowed from the Wedding Registry team, and Alex and Juanfer from the contractor pool."
-      style={{ fontFamily: "'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
+      style={{ fontFamily: "var(--font-family-sans)" }}
     >
       {groups.map((g) => (
         <g key={g.tag}>

@@ -14,6 +14,8 @@ export type CaseStudyCardProps = {
   image: string;
   /** Shown above the title in the accent color. Leave empty for non-company work. */
   company?: string;
+  /** Show the blue company label. Articles hide it; the name still labels the card for screen readers and analytics. */
+  showCompany?: boolean;
   linkLabel?: string;
   /** Carousel position, read out as "2 of 5". */
   position?: { index: number; total: number };
@@ -23,7 +25,7 @@ export type CaseStudyCardProps = {
   imageZoom?: number;
 };
 
-export const CaseStudyCard = ({ route, title, summary, image, company, linkLabel = "View Case Study", position, imageObjectPosition, imageZoom }: CaseStudyCardProps) => {
+export const CaseStudyCard = ({ route, title, summary, image, company, showCompany = true, linkLabel = "View Case Study", position, imageObjectPosition, imageZoom }: CaseStudyCardProps) => {
   const name = company || "Leadership";
   return (
     <article
@@ -35,10 +37,10 @@ export const CaseStudyCard = ({ route, title, summary, image, company, linkLabel
         <img src={image} alt={`${company || "Design leadership"} case study`} className="case-study-card-image" style={imageObjectPosition || imageZoom ? { objectPosition: imageObjectPosition, transform: imageZoom ? `scale(${imageZoom})` : undefined, transformOrigin: imageObjectPosition } : undefined} draggable={false} loading="lazy" />
       </Link>
       <div className="case-study-slide-copy">
-        {company && <p className="text-case-study-label text-accent-blue font-medium">{company}</p>}
+        {company && showCompany && <p className="text-case-study-label text-accent-blue font-medium">{company}</p>}
         <h3 className="text-case-study-title text-text-primary !font-bold">{title}</h3>
         <p className="text-body text-text-secondary">{summary}</p>
-        <Link to={route} data-track-label={`Case study card: ${name}`} className="case-study-slide-link text-body font-medium" aria-label={`View ${title} case study`}>
+        <Link to={route} data-track-label={`Case study card: ${name}`} className="case-study-slide-link text-body font-medium" aria-label={`${linkLabel}: ${title}`}>
           {linkLabel}
           <ArrowRight size={18} aria-hidden="true" />
         </Link>

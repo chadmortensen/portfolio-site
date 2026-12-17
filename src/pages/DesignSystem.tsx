@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { ArrowRight, Download } from "lucide-react";
-import { Button, CaseStudyCard, DataTable, Eyebrow, MarkerStroke, SectionHeader, SubsectionTitle } from "@/components/ds";
+import { Button, CaseStudyCard, DataTable, Eyebrow, MarkerStroke, SectionHeader, SegmentedControl, SubsectionTitle } from "@/components/ds";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -36,6 +36,7 @@ const NAV = [
   { id: "subsection-title", label: "Subsection title" },
   { id: "table", label: "Table" },
   { id: "case-study-card", label: "Case study card" },
+  { id: "segmented-control", label: "Segmented control" },
   { id: "marker", label: "Marker stroke" },
   { id: "case-study-sections", label: "Case study sections" },
   { id: "primitives", label: "Primitives" },
@@ -240,7 +241,7 @@ const Foundations = () => {
         title="Typography"
         description={
           <>
-            Two families: Young Serif for h1 and h2 headlines, Outfit for everything else. Each style is a class that sets family, size, weight
+            Two families: Young Serif for h1 and h2 headlines, {fontFamilies.find((f) => f.name === "sans")?.family} for everything else. Each style is a class that sets family, size, weight
             and line height together; the larger ones step up at 768px.
           </>
         }
@@ -507,6 +508,23 @@ const Components = () => (
     </DocSection>
 
     <DocSection
+      id="segmented-control"
+      title="Segmented control"
+      description="Picks one of a few options, like the filter above the homepage carousel. Same track and sliding white thumb as the nav pill. It is a radio group, so arrow keys move the selection."
+    >
+      <Example
+        code={`<SegmentedControl
+  label="Show"
+  options={[{ value: "all", label: "All" }, …]}
+  value={filter}
+  onChange={setFilter}
+/>`}
+      >
+        <SegmentedControlDemo />
+      </Example>
+    </DocSection>
+
+    <DocSection
       id="marker"
       title="Marker stroke"
       description="A hand-drawn swipe under big titles. It takes the text color, so set it with a text-* class."
@@ -525,6 +543,17 @@ const Components = () => (
     </DocSection>
   </>
 );
+
+const DEMO_FILTERS = [
+  { value: "case-study", label: "Case studies" },
+  { value: "article", label: "Articles" },
+  { value: "all", label: "All" },
+] as const;
+
+const SegmentedControlDemo = () => {
+  const [value, setValue] = useState<(typeof DEMO_FILTERS)[number]["value"]>("case-study");
+  return <SegmentedControl label="Show" options={DEMO_FILTERS} value={value} onChange={setValue} />;
+};
 
 /* ---------- Primitives ---------- */
 

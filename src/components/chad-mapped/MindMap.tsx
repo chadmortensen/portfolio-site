@@ -4,6 +4,7 @@ import { formatYears, nodeMeta, type MapNode } from "./types";
 import { ACROSS_ROLES, ERAS, eraOf, eraYears, groupLabel, inGroup, type View } from "./groups";
 import type { MindMap3DHandle } from "./MindMap3D";
 import "./chad-mapped.css";
+import { SegmentedControl } from "@/components/ds";
 
 // three.js only loads when someone opens the 3D view.
 const MindMap3D = lazy(() => import("./MindMap3D"));
@@ -36,6 +37,11 @@ type MindMapProps<T extends MapNode> = {
 type Sector = { key: string; label: string; sub: string; items: MapNode[] };
 
 const VIEW_LABELS: Record<View, string> = { career: "Career", theme: "Themes", "3d": "3D" };
+const VIEW_OPTIONS = (Object.keys(VIEW_LABELS) as View[]).map((value) => ({ value, label: VIEW_LABELS[value] }));
+const LAYOUT_OPTIONS = [
+  { value: "map", label: "Map" },
+  { value: "list", label: "List" },
+] as const;
 
 type Dot = { x: number; y: number; d: number };
 const PANEL_CLEAR = 400; // px the Themes map slides left when the details panel opens over it
@@ -680,16 +686,26 @@ export function MindMap<T extends MapNode>({ nodes, themes, title, subtitle, con
         </div>
         <div className="cm-controls">
           {controls}
-          <div className="cm-seg" role="group" aria-label="View">
-            {(Object.keys(VIEW_LABELS) as View[]).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => changeView(v)}>{VIEW_LABELS[v]}</button>
-            ))}
-          </div>
+          <SegmentedControl
+            size="sm"
+            label="View"
+            options={VIEW_OPTIONS}
+            value={view}
+            onChange={changeView}
+          />
           {view !== "3d" && (
-            <div className="cm-seg" role="group" aria-label="Layout">
-              <button type="button" aria-pressed={layout === "map"} onClick={() => { if (layout === "map") return; enter(); setLayout("map"); emit("map_layout_change", { map_layout: "map" }); }}>Map</button>
-              <button type="button" aria-pressed={layout === "list"} onClick={() => { if (layout === "list") return; setLayout("list"); emit("map_layout_change", { map_layout: "list" }); }}>List</button>
-            </div>
+            <SegmentedControl
+              size="sm"
+              label="Layout"
+              options={LAYOUT_OPTIONS}
+              value={layout}
+              onChange={(next) => {
+                if (next === layout) return;
+                if (next === "map") enter();
+                setLayout(next);
+                emit("map_layout_change", { map_layout: next });
+              }}
+            />
           )}
         </div>
         {note && <div className="cm-top-note">{note}</div>}
