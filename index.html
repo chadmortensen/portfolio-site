@@ -128,7 +128,18 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-QD0WGVVM5J');
+      // Chad's own devices: visit any page with ?internal=1 once per browser to mark its visits as internal
+      // (GA's Internal Traffic filter drops them on any network). ?internal=0 turns it off again.
+      var internalTraffic = false;
+      try {
+        var internalParam = new URLSearchParams(location.search).get('internal');
+        if (internalParam === '1') localStorage.setItem('ga_internal', '1');
+        if (internalParam === '0') localStorage.removeItem('ga_internal');
+        internalTraffic = localStorage.getItem('ga_internal') === '1';
+      } catch (e) {}
+      if (internalTraffic) gtag('set', { traffic_type: 'internal' });
+
+      gtag('config', 'G-QD0WGVVM5J', internalTraffic ? { traffic_type: 'internal' } : {});
     </script>
 
     <!-- Preconnect for fonts performance -->
