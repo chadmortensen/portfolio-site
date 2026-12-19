@@ -136,6 +136,8 @@
         if (internalParam === '1') localStorage.setItem('ga_internal', '1');
         if (internalParam === '0') localStorage.removeItem('ga_internal');
         internalTraffic = localStorage.getItem('ga_internal') === '1';
+        // Lovable's preview screenshotter loads /?forceHideBadge=true (shows up as Boca Raton, iPhone, 0s).
+        if (new URLSearchParams(location.search).has('forceHideBadge')) internalTraffic = true;
       } catch (e) {}
       if (internalTraffic) gtag('set', { traffic_type: 'internal' });
 

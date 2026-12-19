@@ -6,7 +6,6 @@ import mdx from "@mdx-js/rollup";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import path from "path";
-import { componentTagger } from "lovable-tagger";
 import {
   OTHER_THEME,
   THEME_GROUPS,
@@ -187,7 +186,7 @@ const localChadMappedApi = (): Plugin => ({
 });
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(() => ({
   server: {
     host: "::",
     port: 8080,
@@ -200,9 +199,7 @@ export default defineConfig(({ mode }) => ({
     }),
     react(),
     pageMetaHtml(),
-    mode === 'development' &&
-    componentTagger(),
-  ].filter(Boolean),
+  ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
