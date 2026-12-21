@@ -3,6 +3,7 @@ import type { ComponentType, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { ExecutiveSummary } from "./ExecutiveSummary";
+import { ArticleSummary, ArticleSummaryPart } from "./ArticleSummary";
 import { cn } from "@/lib/utils";
 import {
   CaseStudyImage as CaseStudyImageView,
@@ -208,6 +209,18 @@ const CaseStudyQuote = ({ title, variant = "default", children }: CaseStudyQuote
   </div>
 );
 
+type CaseStudyCalloutProps = {
+  children: ReactNode;
+};
+
+/**
+ * A lightly tinted block that sets firsthand experience or personal reflection apart from
+ * the rest of the page. Uses the surface accent token, so it holds up in light and dark mode.
+ */
+const CaseStudyCallout = ({ children }: CaseStudyCalloutProps) => (
+  <div className="case-study-callout space-y-6">{children}</div>
+);
+
 const CaseStudyTable = ({ title, headers, rows, boldColumns }: CaseStudyTableProps) => {
   const module: CaseStudyModule = {
     type: "table",
@@ -219,6 +232,9 @@ const CaseStudyTable = ({ title, headers, rows, boldColumns }: CaseStudyTablePro
 
 const mdxComponents = {
   ExecutiveSummary,
+  ArticleSummary,
+  ArticleSummaryPart,
+  CaseStudyCallout,
   CaseStudySection,
   CaseStudyColumns,
   CaseStudyColumn,

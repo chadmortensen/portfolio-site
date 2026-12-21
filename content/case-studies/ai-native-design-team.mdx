@@ -3,62 +3,102 @@ title: "Designers to Builders"
 subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
 ---
 
+<ArticleSummary lead={"How I'd take a design team of about 30 from a traditional process to an AI native one, built on what worked when I did the same thing with my team of 8 designers at Brightside Health."}>
+  <ArticleSummaryPart title={"The challenge"}>
+    A design team of about 30, with five design leads and about ten product teams, is asked to become "AI native." Designers hand static files to engineering, engineers rebuild them by hand, and the design system is only half connected to code. AI use is uneven: a few designers experiment, most are curious but wary, and some worry about what it means for their role.
+  </ArticleSummaryPart>
+
+  <ArticleSummaryPart title={"What I've already done"}>
+    At Brightside, I took a team of 8 designers through this change. We mapped our process together, marked the slow and cumbersome steps, and matched them to AI tools. One research synthesis project went from about a week and a half to half a day.
+  </ArticleSummaryPart>
+
+  <ArticleSummaryPart title={"How I'd scale it"}>
+    With 8 designers, I could sit with everyone and see the change working. With 30 designers, five leads and ten product teams, I can't, so scaling is mostly a change management problem. I don't ask the organization to commit to the whole change up front. I start with four weeks of listening and a baseline, then ask for a small pilot with volunteers. Each phase has to prove its value with measured results before leadership is asked for the next step. Over 12 to 18 months, trust grows with each result, and at every gate leadership can widen the scope, hold steady, or pause.
+  </ArticleSummaryPart>
+
+  <ArticleSummaryPart title={"What success looks like"}>
+    I measure results against a week one baseline: handoff time, rework, how much shipped UI uses the design system, and time from idea to shipped change. For the business, that means features reach customers sooner, more ideas get tested before engineering commits, and engineers stop rebuilding UI by hand. Tools are the smallest cost. Most of the investment is people's time in the first six months.
+  </ArticleSummaryPart>
+</ArticleSummary>
+
+<CaseStudySection title={"The Path to an AI Native Team"} subheader={"Four phases, each one earning the next"}>
+  <CaseStudyColumns layout={"stacked"}>
+    <CaseStudyColumn side={"full"}>
+      <div className="space-y-6 lg:w-4/5">
+
+      **The change happens in four phases over 12 to 18 months. Shipping code is the last step, not the whole goal.**
+
+      </div>
+
+      <AiNativeRoadmap compact />
+    </CaseStudyColumn>
+  </CaseStudyColumns>
+</CaseStudySection>
+
 <CaseStudySection title={"Starting from Experience"} subheader={"Proven first on a smaller team"}>
   <CaseStudyColumns layout={"split"}>
     <CaseStudyColumn side={"left"}>
-      This approach comes from my own experience. In my last role at Brightside Health, I took a smaller design team through this same process as we became "AI native," and it worked. I've combined that experience with research into published best practices to show what the process looks like at a larger scale. I didn't track formal metrics at Brightside, so the projected numbers later in this piece are estimates based on published results from other companies.
+      **This approach comes from my own experience at Brightside Health, combined with research into published best practices.**
 
-      ### What made the difference at Brightside
-
-      At Brightside, what made it work was tying the ask to become AI native to what AI could do for designers. We started with a brainstorm and mapped our current process together. Then we marked the parts we wished we did less of, the steps that felt cumbersome or took a lot of time, and matched those to AI tools and new ways of working. AI went on top of the process we already had, to make the work better without replacing what was already working.
-
-      Three things kept it going. We defined our fundamentals and principles first, decided together where AI actually improved the process, and gave people open office hours and time to learn. Those three stay at the core of the plan below.
-
-      ### Scaling it to 30 designers
-
-      The plan scales that approach to a design team of about 30 that's asked to become "AI native." I don't start with tools. I keep the team's design process as the foundation and add AI one stage at a time, proving each step before spreading it. Connecting the design system to code is what lets AI tools produce work that matches it. Over 12 to 18 months, designers move from handing off static files to shipping UI changes as pull requests that engineers review.
+      In my last role at Brightside Health, I took a smaller design team through this same process as we became "AI native," and it worked. I've combined that experience with research into published best practices to show what the process looks like at a larger scale. I didn't track formal metrics at Brightside, so the projected numbers later in this piece are estimates based on published results from other companies.
     </CaseStudyColumn>
 
     <CaseStudyColumn side={"right"}>
-      <CaseStudyImage src={"/img/case-ai-native.jpg"} alt={"A designer's desk with a design file on one monitor, a code review on the other, and a sketchbook of layouts in front."} screenshot />
+      <CaseStudyImage src={"/img/case-ai-native-cropped.jpg"} alt={"A designer's desk with a design file on one monitor and a code review on the other."} screenshot />
     </CaseStudyColumn>
   </CaseStudyColumns>
+
+  <CaseStudyCallout>
+    <div className="case-study-mdx-content prose prose-slate max-w-none lg:w-4/5 space-y-6 text-case-study-body text-text-secondary leading-relaxed">
+
+    ### What I did at Brightside
+
+    What made it work was tying the ask to become AI native to what AI could do for designers. I started with a brainstorm where we mapped our current process together. Then we marked the parts we wished we did less of, the steps that felt cumbersome or took a lot of time, and matched those to AI tools and new ways of working. AI went on top of the process we already had, to make the work better without replacing what was already working.
+
+    ### One workflow, before and after
+
+    Research synthesis came out of that brainstorm as one of the first places to try. Rashel, a designer on my team, had a few hundred survey responses to work through. Multiple choice answers were easy to count, but every open ended answer had to be read and categorized by hand. With AI, she could have it read the open ended answers, summarize the findings, and find common themes and similar responses. The results still went into the tools we already used. She captured hers in Notion.
+
+    </div>
+
+    <CaseStudyTable
+      boldColumns={[0]}
+      headers={["", "Before", "With AI"]}
+      rows={[
+        ["How it worked", "Multiple choice answers counted; every open ended answer read and categorized by hand", "AI reads the open ended answers and finds common themes and similar responses; Rashel checks and interprets them"],
+        ["Time", "About a week to a week and a half", "About half a day"],
+        ["Where her time went", "Reading and sorting", "Deciding what the patterns meant for the product"]
+      ]}
+    />
+
+    <div className="case-study-mdx-content prose prose-slate max-w-none lg:w-4/5 space-y-6 text-case-study-body text-text-secondary leading-relaxed">
+
+    ### I encouraged caution along the way
+
+    AI wasn't very reliable at the time, and it hallucinated often. As director of design, I encouraged the team to move forward carefully. I asked them to double check the results for accuracy and to write prompts that validated the answers, to cut down on hallucinations as much as possible. I wanted the team to use AI and to hold it to the same quality bar as their own work.
+
+    ### What got people comfortable
+
+    Three things kept it going. We reserved time on our calendars to experiment with AI. I made clear that becoming AI native was a company wide initiative, supported at every level of the company. And I held office hours as part of our weekly reflection, where I answered questions and opened the floor to talk through hurdles.
+
+    ### What changed
+
+    Work turned around faster, starting with that synthesis project. Momentum built too: the more reasons the team found to use AI, the more open they were to trying new ideas and approaches with it. Defining our principles first, deciding together where AI improved the process, and giving people time to learn all stay at the core of the plan below.
+
+    </div>
+  </CaseStudyCallout>
 </CaseStudySection>
 
-<CaseStudySection title={"The Design Process"} subheader={"What good design has always looked like"}>
+<CaseStudySection title={"The Challenge"} subheader={"What stands in the way at 30 designers"}>
   <CaseStudyColumns layout={"stacked"}>
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
 
-      Every product change follows the same path, from a problem or idea to shipped work. Design sits in the middle, and it's where most of the thinking happens. Product, design and engineering work through the problem together, following the design process most designers know by heart.
+      **Bring AI into the design process in a way that speeds up both learning and delivery, while keeping the value that comes from a thoughtful process.**
 
-      </div>
+      The plan scales the Brightside approach to a design team of about 30 that's asked to become "AI native." I don't start with tools. I keep the team's design process as the foundation and add AI one stage at a time, proving each step before spreading it. Over 12 to 18 months, designers move from handing off static files to shipping UI changes as pull requests that engineers review.
 
-      <DesignProcessLoop />
-
-      <div className="space-y-6 lg:w-4/5">
-
-      ### The worry about AI slop
-
-      Many designers worry that AI will trade the rigor of that design step for speed: jumping from an idea straight to generated screens or code, and producing work that looks finished but was never thought through. That's what people mean by AI slop. The worry is widespread. In Nielsen Norman Group's 2026 survey of UX practitioners, 69% of open comments about AI carried some negative sentiment. Auth0's VP of Design names the core risk: "AI makes it easy to generate. It does not make it easy to be right."
-
-      ### Keeping every stage
-
-      The worry is fair when AI is used to skip design. This plan keeps every design stage and uses AI inside each one to move faster, while designers make the judgment calls. The biggest time savings come from the slow, leaky steps after design: handoff and build.
-
-      </div>
-    </CaseStudyColumn>
-  </CaseStudyColumns>
-</CaseStudySection>
-
-<CaseStudySection title={"The Challenge"} subheader={"What stands in the way"}>
-  <CaseStudyColumns layout={"stacked"}>
-    <CaseStudyColumn side={"full"}>
-      <div className="space-y-6 lg:w-4/5">
-
-      The challenge is to bring AI into the design process in a way that speeds up both learning and delivery, while keeping the value that comes from a thoughtful process.
-
-      ### Moving faster at every stage
+      ### A slow path from idea to shipped UI
 
       The team does good work, but the path from idea to shipped UI could be faster. Designers hand static Figma files to engineering, engineers rebuild them by hand, and the result drifts from the design system.
 
@@ -79,12 +119,42 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
   </CaseStudyColumns>
 </CaseStudySection>
 
+<CaseStudySection title={"The Design Process"} subheader={"What good design has always looked like"}>
+  <CaseStudyColumns layout={"stacked"}>
+    <CaseStudyColumn side={"full"}>
+      <div className="space-y-6 lg:w-4/5">
+
+      **AI is layered on top of the design process the team already knows. Every stage stays, and designers make the judgment calls.**
+
+      Every product change follows the same path, from a problem or idea to shipped work. Design sits in the middle, and it's where most of the thinking happens. Product, design and engineering work through the problem together, following the design process most designers know by heart.
+
+      </div>
+
+      <DesignProcessLoop />
+
+      <div className="space-y-6 lg:w-4/5">
+
+      ### The worry about AI slop
+
+      Many designers worry that AI will trade the rigor of that design step for speed: jumping from an idea straight to generated screens or code, and producing work that looks finished but was never thought through. That's what people mean by AI slop. The worry is widespread. In Nielsen Norman Group's 2026 survey of UX practitioners, 69% of open comments about AI carried some negative sentiment. Auth0's VP of Design names the core risk: "AI makes it easy to generate. It does not make it easy to be right."
+
+      ### Keeping every stage
+
+      The worry is fair when AI is used to skip design. I keep every stage because I believe the rigor of design thinking is worth protecting, and AI can rush right past it. Understanding users, their motivations and pain points, exploring ideas creatively, and validating them early, before we build the final thing: those are the parts I want AI to strengthen, not skip. AI works inside each stage to move faster, while designers make the judgment calls. The biggest time savings come from the slow, leaky steps after design: handoff and build.
+
+      </div>
+    </CaseStudyColumn>
+  </CaseStudyColumns>
+</CaseStudySection>
+
 <CaseStudySection title={"Principles"} subheader={"Start by establishing principles"}>
   <CaseStudyColumns layout={"stacked"}>
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
 
-      Principles come first because they outlast any tool. Whatever ends up in the workflow, they give the team core beliefs it can get behind and a steady reference point for the decisions this change will bring. The six below are some solid examples of where I'd start.
+      **Principles come first because they outlast any tool.**
+
+      Whatever ends up in the workflow, they give the team core beliefs it can get behind and a steady reference point for the decisions this change will bring. The six below are some solid examples of where I'd start.
 
       </div>
 
@@ -106,11 +176,11 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
 
-      For the first four weeks I listen and measure, and change nothing. Without a baseline now, I can't show value later.
+      **For the first four weeks I listen and measure, and change nothing. Without a baseline now, I can't show value later.**
 
       ### Map the process with the team
 
-      Each design lead runs a working session with their group to map how work actually moves from brief to shipped UI, marking where time goes and where work gets redone. We combine the various teams' maps to find the pain points the teams share.
+      Each design lead runs a working session with their group to map how work actually moves from brief to shipped UI, marking where time goes and where work gets redone. We combine the various teams' maps to find the pain points the teams share. This is the same exercise that worked at Brightside, run by five leads instead of one team.
 
       ### Take baselines
 
@@ -136,7 +206,9 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
 
-      We layer in AI wherever it can do a task faster and better than a person can. It speeds up the process while keeping people in the loop: designers still own understanding users, choosing the problem and making the final quality call. This map is the team's shared agreement on where that line falls, and we revise it as we learn. The rows follow the same steps as the diagram at the top.
+      **AI takes on tasks it can do faster and better than a person. Designers keep understanding users, choosing the problem and the final quality call.**
+
+      Until we have our own baseline, I draw the line from past experience and what AI is known to do faster: analysis, comprehension, writing and generating content. Once the baseline is in, the data decides. The map below is the team's shared agreement, and we revise it as we learn.
 
       </div>
 
@@ -168,7 +240,9 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
 
-      Designers can't ship good code until AI tools know our components, tokens and rules, so this work starts in parallel with the pilots and is finished before anyone ships production UI.
+      **Designers can't ship good code until AI tools know our components, tokens and rules.**
+
+      This is a separate track of technical work, so I run it alongside phases 1 to 3 instead of waiting for the team to get up to speed on AI tools. Design and engineering build the components in Figma and in code, then connect the two so AI tools produce work that matches the system. It's finished before anyone ships production UI.
 
       </div>
 
@@ -177,12 +251,14 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
   </CaseStudyColumns>
 </CaseStudySection>
 
-<CaseStudySection title={"The Path to Builders"} subheader={"Four phases, each one earning the next"}>
+<CaseStudySection title={"The Four Phases in Detail"} subheader={"What happens in each phase, and what leadership decides at each gate"}>
   <CaseStudyColumns layout={"stacked"}>
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
 
-      The change happens in four phases, and each must earn the next. I use Prosci's "tide and waves" model: steady, always-on support for the whole team (the tide), plus one small workflow change at a time (each wave), proven before it spreads.
+      **Each phase has to earn the next, and each gate is an investment decision for leadership.**
+
+      I use Prosci's "tide and waves" model: steady, always-on support for the whole team (the tide), plus one small workflow change at a time (each wave), proven before it spreads.
 
       <AiNativeRoadmap />
 
@@ -192,7 +268,7 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
 
       ### Codify and connect
 
-      What worked becomes team practice: the connected design system, templates, and a shared playbook of tested prompts and patterns. Each designer gets an engineering buddy for code questions and reviews.
+      What worked becomes team practice: the connected design system, templates, and a shared playbook of tested prompts and patterns. Each designer gets an engineering buddy for code questions and reviews, because we have to earn engineering's trust that designers won't cause serious problems in the codebase. Changes need to be made carefully, and the best way to start is with engineers assisting and observing.
 
       ### Designers ship
 
@@ -210,15 +286,13 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
 
-      Designers shipping code changes how the whole product team works, so product and engineering co-own this plan from week one.
+      **Designers shipping code changes how the whole product team works, so product and engineering co-own this plan from week one.**
 
-      ### Bring engineering in at the problem stage
-
-      I've advocated for this for years, and it matters more now that designers write code. Engineers bring a new perspective, and they help shape what "on-system" means and where designer pull requests are safe.
+      I share ownership because this isn't only a design process. Touching the code and changing the product in fundamental ways have always needed alignment between product, engineering and design. AI doesn't change that.
 
       ### Agree on what designers own
 
-      A shared baseline agreement sets what designers can change directly, what needs pairing, and what stays with engineering. Each of the product teams can adjust it to fit, while the shared baseline keeps practice consistent. It starts narrow and widens as the review record builds trust.
+      Engineering and design write a shared baseline agreement that sets what designers can change directly, what needs pairing, and what stays with engineering. Each of the product teams can adjust it to fit, while the shared baseline keeps practice consistent. It starts narrow and widens as the review record builds trust.
 
       ### Protect engineering time
 
@@ -242,15 +316,15 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
 
-      I aim for calibrated trust, where designers know when AI is reliable and when it isn't.
+      **I aim for calibrated trust, where designers know when AI is reliable and when it isn't.**
 
-      ### Managers go first, visibly
+      ### Managers go first
 
-      This matters most at 30 designers, because the five design leads carry the change to their groups. They use the tools in their own work and talk openly about what didn't work. BCG's 2025 survey of 10,600+ workers found positive feelings about AI rose from 15% to 55% with strong leadership support, but only about a quarter of frontline employees got that support.
+      The five design leads manage their groups, so they set the tone. They make time for learning, use the tools in their own work and talk openly about what didn't work. This matters most at 30 designers, where I can't reach everyone myself. BCG's 2025 survey of 10,600+ workers found positive feelings about AI rose from 15% to 55% with strong leadership support, but only about a quarter of frontline employees got that support.
 
       ### Ongoing practice
 
-      Gusto ran a day where every designer shipped a pull request, and found few designers shipped again in the following months until it added office hours, engineering buddies and a shared channel. So the plan has standing weekly practice time, office hours, and pairing. BCG found regular use is much higher with at least five hours of training plus in-person coaching.
+      Gusto ran a day where every designer shipped a pull request, and found few designers shipped again in the following months until it added office hours, engineering buddies and a shared channel. So the plan has standing weekly practice time, office hours, and pairing, the same things that kept the change going at Brightside. BCG found regular use is much higher with at least five hours of training plus in-person coaching.
 
       </div>
 
@@ -260,7 +334,7 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
 
       ### Champions from inside the team
 
-      Three or four designers, spread across product areas, become champions. They run office hours on a fixed weekly schedule and keep the playbook current.
+      Champions are designers, not managers. Three or four of them, spread across product areas, give hands-on help: they run weekly office hours and keep the playbook current. Leads give the team permission and time to learn, and champions show how. I pick champions from the team because peers are proof. When designers see a colleague succeed with a new practice, they trust it will work for them too. The same message from leadership can feel like a directive.
 
       ### Honest talk about roles
 
@@ -271,12 +345,96 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
   </CaseStudyColumns>
 </CaseStudySection>
 
+<CaseStudySection title={"The Investment"}>
+  <CaseStudyColumns layout={"stacked"}>
+    <CaseStudyColumn side={"full"}>
+      <div className="space-y-6 lg:w-4/5">
+
+      **The tools cost the least. Most of the investment is people's time, concentrated in the first six months, so I track it openly.**
+
+      The costs below are rough estimates for a team of about 30, based on list prices in December 2026. A real budget would depend on the company's existing contracts.
+
+      </div>
+
+      <CaseStudyTable
+        boldColumns={[0]}
+        headers={["Area", "What it covers", "Estimated cost"]}
+        rows={[
+          ["AI coding tool seats", "One AI coding tool per designer, such as Claude Code or Cursor. Pilot volunteers get seats first, then the rest of the team.", "About $7K to $12K a year on standard seats, up to about $35K a year if everyone needs heavier-usage seats"],
+          ["Design tool AI", "Most teams already pay for Figma. AI credits and features come on top of existing seats.", "Depends on the current Figma contract"],
+          ["Design operations owner", "Runs the baseline, the scoreboard and the playbook", "About half of one role, often an existing design ops or program role"],
+          ["Champions", "Three or four designers running office hours and keeping the playbook current", "About 10% of each champion's time"],
+          ["Design leads", "Coaching their groups and going first with the tools", "About 10% of each lead's time in the first two phases"],
+          ["Learning time", "Weekly practice time, office hours and pairing for everyone", "1 to 2 hours a week per designer, highest in the first six months"],
+          ["Engineering: design system to code", "Mapping Figma components to coded ones and setting up the design system for AI tools", "One to two engineers part time for one to two quarters"],
+          ["Engineering: reviews", "Reviewing designer pull requests and acting as buddies", "A visible share of reviewer time at first, tracked so it shrinks as quality holds"]
+        ]}
+      />
+
+      <div className="space-y-6 lg:w-4/5">
+
+      ### The first 90 days
+
+      By day 90, leadership should have enough evidence to decide whether to keep investing.
+
+      </div>
+
+      <CaseStudyTable
+        boldColumns={[0]}
+        headers={["By", "What leadership sees"]}
+        rows={[
+          ["Day 30", "Baselines recorded, principles agreed with the team, pilot steps chosen, governance approved"],
+          ["Day 60", "Pilots running in two or three product areas, weekly demos, design system coverage tracked"],
+          ["Day 90", "Pilot results against the baseline for time and rework, team sentiment, and a clear recommendation to continue, expand or pause"]
+        ]}
+      />
+    </CaseStudyColumn>
+  </CaseStudyColumns>
+</CaseStudySection>
+
+<CaseStudySection title={"Governance"} subheader={"Privacy, intellectual property, security and AI-generated code"}>
+  <CaseStudyColumns layout={"stacked"}>
+    <CaseStudyColumn side={"full"}>
+      <div className="space-y-6 lg:w-4/5">
+
+      **Governance is set up before anyone ships, with a clear owner for each area.**
+
+      </div>
+
+      <CaseStudyTable
+        boldColumns={[0]}
+        headers={["Area", "How it's handled", "Owned with"]}
+        rows={[
+          ["Data privacy", "An approved tools list on enterprise terms, and clear rules on what data can never go into AI tools", "Security and legal"],
+          ["Intellectual property", "Tool terms reviewed, and clarity on who owns generated work", "Legal"],
+          ["Security", "Single sign-on and access controls on every tool", "Information security"],
+          ["AI-generated code", "The same review, tests and checks as any other code, inside the agreed limits on what designers can change", "Engineering"]
+        ]}
+      />
+    </CaseStudyColumn>
+  </CaseStudyColumns>
+
+  <CaseStudyCallout>
+    <div className="case-study-mdx-content prose prose-slate max-w-none lg:w-4/5 space-y-6 text-case-study-body text-text-secondary leading-relaxed">
+
+    ### How we handled it at Brightside
+
+    As a healthcare company, Brightside had strict HIPAA rules: no personally identifiable information could be stored in unapproved tools, and the data had to be handled very securely. Engineering leadership and information security leadership both helped select our tools and make sure they met those requirements. We used a closed access version of ChatGPT, separate from the public one, covered by a signed business associate agreement (BAA) with OpenAI. We also had strict guidelines on storing and repurposing personal information, so when we did research synthesis, we left out names, email addresses and any other identifying details.
+
+    </div>
+  </CaseStudyCallout>
+</CaseStudySection>
+
 <CaseStudySection title={"Measuring Value"} subheader={"Results against the baseline"}>
   <CaseStudyColumns layout={"stacked"}>
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
 
-      I measure the team's results against the week-one baseline, not tool usage or how fast people feel. Self-reports mislead: in METR's 2025 study, experienced developers were 19% slower with AI but believed they were 20% faster. I count the total time and effort across everyone involved, so time saved in design but lost in engineering review still shows up. A design operations owner runs the scoreboard and reports results by product area.
+      **I measure the team's results against the week one baseline, not tool usage or how fast people feel.**
+
+      Each metric maps to something leadership already cares about. Shorter handoff and cycle time means features reach customers sooner. Faster prototyping means more ideas tested before we commit engineering time. Less rework frees engineers from rebuilding UI by hand. A higher share of on-system UI means a more consistent product. That's the return I'd report, not hours saved.
+
+      Self-reports mislead: in METR's 2025 study, experienced developers were 19% slower with AI but believed they were 20% faster. I count the total time and effort across everyone involved, so time saved in design but lost in engineering review still shows up. A design operations owner runs the scoreboard and reports results by product area.
 
       </div>
 
@@ -300,7 +458,7 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
 
       ### Where the saved time goes
 
-      BCG's 2026 survey found 66% of workers get little or no guidance on what to do with time AI saves. In this plan it goes back into research with users and into craft, the parts of design AI speeds up least.
+      BCG's 2026 survey found 66% of workers get little or no guidance on what to do with time AI saves. In this plan it goes back into research with users and into craft, the parts of design AI speeds up least. I reinvest the saved time because that's where the value for designers is, and it answers the fear that AI will take their jobs. When AI speeds up parts of the process, designers get time back for the most human centered work: research, understanding users, and the creative process.
 
       </div>
     </CaseStudyColumn>
@@ -310,6 +468,12 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
 <CaseStudySection title={"Risks"} subheader={"Risks and what I'd watch"}>
   <CaseStudyColumns layout={"stacked"}>
     <CaseStudyColumn side={"full"}>
+      <div className="space-y-6 lg:w-4/5">
+
+      **Most risks show an early sign I can watch for, and each one has a response ready.**
+
+      </div>
+
       <CaseStudyTable
         headers={["Risk", "Early sign", "Response"]}
         rows={[
@@ -319,7 +483,7 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
           ["Teams drift apart", "Product areas adopt different tools, prompts and rules", "Keep one shared playbook and baseline agreement; design leads compare notes monthly"],
           ["Some designers don't want to code", "Low pilot sign-up, quiet resistance in 1:1s", "Building is the direction, but the pace is personal. Research and systems paths stay valued"],
           ["Momentum fades after launch", "Usage drops after the first month", "Weekly practice time and office hours, not one-off events (Gusto's lesson)"],
-          ["Tools change mid-plan", "A key tool is replaced or reprices", "The plan rests on the process and the connected design system, so a tool swap changes little"]
+          ["Tools change mid-plan", "A tool the team relies on is replaced or reprices", "The plan rests on the process and the connected design system, so a tool swap changes little"]
         ]}
       />
     </CaseStudyColumn>
@@ -331,7 +495,9 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
 
-      Becoming AI fluent is mostly about changing how people work. At Brightside, with 8 designers, I could do much of that through direct conversation. At 30, the same approach needs design leads who carry it, set rhythms like office hours, and clear owners for the design system and the metrics. Some companies have reached "designers as builders" with a hard cutover date. I'd reach the same end state through gated phases because it builds trust that lasts.
+      **Becoming AI fluent is mostly about changing how people work.**
+
+      At Brightside, with 8 designers, I could do much of that through direct conversation. At 30, the same approach needs design leads who carry it, set rhythms like office hours, and clear owners for the design system and the metrics. Some companies have reached "designers as builders" with a hard cutover date. I'd reach the same end state through gated phases because it builds trust that lasts.
 
       ### How the plan would flex
 
@@ -370,6 +536,7 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
       - [BCG: AI at Work 2026](https://www.bcg.com/publications/2026/ai-at-work-why-strategy-matters-more-than-tools)
       - [METR: Early-2025 AI and experienced developer productivity](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)
       - [Superside: AI adoption metrics](https://www.superside.com/blog/ai-adoption-metrics) (agency source)
+      - Price references for the investment estimates: [Claude Team plans](https://www.morphllm.com/claude-code-team-pricing), [Cursor Teams](https://cursor.com/blog/teams-pricing-june-2026), [Figma](https://www.figma.com/pricing/)
 
       </div>
     </CaseStudyColumn>
