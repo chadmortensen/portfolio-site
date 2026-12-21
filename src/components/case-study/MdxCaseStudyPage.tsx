@@ -24,6 +24,7 @@ type MdxContentComponent = ComponentType<{
 type MdxCaseStudyPageProps = {
   title: string;
   subtitle?: string;
+  note?: ReactNode;
   Content: MdxContentComponent;
 };
 
@@ -254,8 +255,8 @@ const mdxComponents = {
   DesignProcessLoop,
 } as unknown as MdxComponents;
 
-export const MdxCaseStudyPage = ({ title, subtitle, Content }: MdxCaseStudyPageProps) => (
-  <CaseStudyShell title={title} subtitle={subtitle}>
+export const MdxCaseStudyPage = ({ title, subtitle, note, Content }: MdxCaseStudyPageProps) => (
+  <CaseStudyShell title={title} subtitle={subtitle} note={note}>
     <Content components={mdxComponents} />
   </CaseStudyShell>
 );

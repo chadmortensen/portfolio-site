@@ -45,6 +45,11 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "A gated 12 to 18 month plan to help a 30-person design team become AI-native and ship UI as code.",
   },
+  "/work/ai-native-design-team-abridged": {
+    title: "Designers to Builders (Abridged): An AI-Native Design Team Plan | Chad Mortensen",
+    description:
+      "The short version of a gated 12 to 18 month plan to help a 30-person design team become AI-native.",
+  },
   "/chad-mapped": {
     title: "Chad, mapped: Interactive Career Map | Chad Mortensen",
     description:

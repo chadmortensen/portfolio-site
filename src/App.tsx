@@ -16,6 +16,7 @@ const CaseStudy3 = lazy(() => import("./pages/CaseStudy3"));
 const CaseStudy4 = lazy(() => import("./pages/CaseStudy4"));
 const CaseStudy5 = lazy(() => import("./pages/CaseStudy5"));
 const CaseStudy6 = lazy(() => import("./pages/CaseStudy6"));
+const CaseStudy6Abridged = lazy(() => import("./pages/CaseStudy6Abridged"));
 const CaseStudy4Editor = import.meta.env.DEV
   ? lazy(() => import("./pages/CaseStudy4Editor"))
   : null;
@@ -57,6 +58,7 @@ const App = () => (
             <Route path="/work/how-i-lead" element={<CaseStudy4 />} />
             <Route path="/work/chad-mapped-ai-design-process" element={<CaseStudy5 />} />
             <Route path="/work/ai-native-design-team" element={<CaseStudy6 />} />
+            <Route path="/work/ai-native-design-team-abridged" element={<CaseStudy6Abridged />} />
             {/* Old case study URLs, kept so shared links still work (public/_redirects does this with a 301 when hosted). */}
             <Route path="/case-study-1" element={<Navigate to="/work/walmart-baby-registry" replace />} />
             <Route path="/case-study-2" element={<Navigate to="/work/etsy-fulfillment-strategy" replace />} />

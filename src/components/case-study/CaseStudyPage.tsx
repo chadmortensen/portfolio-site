@@ -10,10 +10,12 @@ import type { CaseStudyData } from "./types";
 type CaseStudyShellProps = {
   title: string;
   subtitle?: string;
+  /** Optional line under the subtitle, such as a link to another version of the page. */
+  note?: ReactNode;
   children: ReactNode;
 };
 
-export const CaseStudyShell = ({ title, subtitle, children }: CaseStudyShellProps) => {
+export const CaseStudyShell = ({ title, subtitle, note, children }: CaseStudyShellProps) => {
   usePageMeta(`${title} | Chad Mortensen`);
 
   return (
@@ -23,6 +25,7 @@ export const CaseStudyShell = ({ title, subtitle, children }: CaseStudyShellProp
       <div className="swiss-grid"><div className="col-span-12 lg:col-span-8 lg:col-start-3 text-center">
         <h1 className="text-display text-text-primary">{title}</h1>
         {subtitle && <p className="text-xl text-text-secondary mt-4 mx-auto max-w-3xl text-balance">{subtitle}</p>}
+        {note && <p className="text-body text-text-secondary mt-4 mx-auto max-w-3xl text-balance">{note}</p>}
         <MarkerStroke className="mx-auto mt-8 h-[0.4rem] w-[22rem] max-w-full text-accent-blue" />
       </div></div>
     </header>

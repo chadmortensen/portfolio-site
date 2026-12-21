@@ -15,7 +15,7 @@ const phases: Phase[] = [
       "Survey AI use and concerns; train design leads; pick low-risk pilot steps",
     ],
     gate: "Baselines recorded and pilot steps agreed",
-    decision: "Approve pilot seats and protected time for 8 to 12 volunteers, or rethink the plan if the baseline shows no real pain to fix.",
+    decision: "Approve pilot seats and protected time for 8 to 12 volunteers, plus engineering time to connect the design system, or rethink the plan if the baseline shows no real pain to fix.",
   },
   {
     name: "2. Pilot with volunteers",
@@ -26,14 +26,14 @@ const phases: Phase[] = [
       "Weekly show-and-tell; score each tool on input, output and reuse",
     ],
     gate: "Pilot beats baseline on time with no drop in quality",
-    decision: "Fund seats for the whole team and engineering time to connect the design system, or run another pilot round on different steps.",
+    decision: "Fund seats for the whole team, or run another pilot round on different steps.",
   },
   {
     name: "3. Codify and connect",
     time: "Months 4 to 6",
     summary: "Turn what worked into team practice, with a shared playbook and engineering buddies",
     lines: [
-      "Connect the design system to code: guidelines, templates, MCP",
+      "Finish connecting the design system to code: guidelines, templates, MCP",
       "Champions and engineering buddies; a shared prompt and pattern playbook",
     ],
     gate: "Prototypes come out on-system reliably enough for production UI",
