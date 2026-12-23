@@ -35,20 +35,6 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
   </CaseStudyColumns>
 </CaseStudySection>
 
-<CaseStudySection title={"What Stays Human"} subheader={"AI speeds up the work, designers make the calls"}>
-  <CaseStudyColumns layout={"stacked"}>
-    <CaseStudyColumn side={"full"}>
-      <div className="space-y-6 lg:w-4/5">
-
-      **AI is layered on top of the design process the team already knows.**
-
-      Every stage stays, from understanding users to testing with them. AI speeds up the work inside each stage, and designers make the judgment calls.
-
-      </div>
-    </CaseStudyColumn>
-  </CaseStudyColumns>
-</CaseStudySection>
-
 <CaseStudySection title={"Starting from Experience"} subheader={"Proven first on a smaller team"}>
   <CaseStudyColumns layout={"stacked"}>
     <CaseStudyColumn side={"full"}>
@@ -79,21 +65,53 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
   </CaseStudyColumns>
 </CaseStudySection>
 
-<CaseStudySection title={"Bringing People Along"} subheader={"How the team gets comfortable with the change"}>
+<CaseStudySection title={"The Design Process"} subheader={"What good design has always looked like"}>
   <CaseStudyColumns layout={"stacked"}>
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
 
-      **The five design leads go first, using the tools in their own work and talking openly about what didn't work.**
+      **AI is layered on top of the design process the team already knows. Every stage stays, and designers make the judgment calls.**
 
-      Three or four designers act as champions, running weekly office hours. Each designer gets an engineering buddy. I'm plain about what changes (more building, less redrawing) and what doesn't (research, judgment, craft). The time AI saves goes back into research and craft.
+      Every product change follows the same path, from a problem or idea to shipped work. Design sits in the middle, and it's where most of the thinking happens. Product, design and engineering work through the problem together, following the design process most designers know by heart.
+
+      </div>
+
+      <DesignProcessLoop />
+    </CaseStudyColumn>
+  </CaseStudyColumns>
+</CaseStudySection>
+
+<CaseStudySection title={"Principles"} subheader={"Start by establishing principles"}>
+  <CaseStudyColumns layout={"stacked"}>
+    <CaseStudyColumn side={"full"}>
+      <div className="space-y-6 lg:w-4/5">
+
+      **Principles come first because they outlast any tool.**
+
+      Whatever ends up in the workflow, they give the team core beliefs it can get behind and a steady reference point for the decisions this change will bring. The six below are some solid examples of where I'd start.
+
+      </div>
+
+      <PrinciplesGrid />
+    </CaseStudyColumn>
+  </CaseStudyColumns>
+</CaseStudySection>
+
+<CaseStudySection title={"Where to Layer in AI"} subheader={"Where AI speeds up the work, and where designers keep the call"}>
+  <CaseStudyColumns layout={"stacked"}>
+    <CaseStudyColumn side={"full"}>
+      <div className="space-y-6 lg:w-4/5">
+
+      **AI takes on tasks it can do faster and better than a person. Designers keep understanding users, choosing the problem and the final quality call.**
+
+      In research, AI drafts interview guides and synthesizes transcripts, while designers talk to users and decide what matters. In prototyping, it builds interactive prototypes from the design system, while designers own the craft and the edge cases. Until we have our own baseline, I draw the line from past experience and what AI is known to do faster: analysis, comprehension, writing and generating content. Once the baseline is in, the data decides.
 
       </div>
     </CaseStudyColumn>
   </CaseStudyColumns>
 </CaseStudySection>
 
-<CaseStudySection title={"Decisions at Each Gate"} subheader={"Each phase ends with a leadership decision"}>
+<CaseStudySection title={"The Four Phases"} subheader={"What leadership decides at the end of each phase"}>
   <CaseStudyColumns layout={"stacked"}>
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
@@ -112,6 +130,20 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
           ["4. Designers ship", "Each quarter, widen what designers can ship, hold steady, or narrow scope where quality slips."]
         ]}
       />
+    </CaseStudyColumn>
+  </CaseStudyColumns>
+</CaseStudySection>
+
+<CaseStudySection title={"Building Trust"} subheader={"Knowing when to rely on AI"}>
+  <CaseStudyColumns layout={"stacked"}>
+    <CaseStudyColumn side={"full"}>
+      <div className="space-y-6 lg:w-4/5">
+
+      **I aim for calibrated trust, where designers know when AI is reliable and when it isn't.**
+
+      The five design leads go first, using the tools in their own work and talking openly about what didn't work. Three or four designers act as champions, running weekly office hours. Each designer gets an engineering buddy. I'm plain about what changes (more building, less redrawing) and what doesn't (research, judgment, craft). The time AI saves goes back into research and craft.
+
+      </div>
     </CaseStudyColumn>
   </CaseStudyColumns>
 </CaseStudySection>
@@ -144,18 +176,36 @@ subtitle: "A Plan for Making a 30-Person Design Team AI-Native (2026)"
   </CaseStudyColumns>
 </CaseStudySection>
 
-<CaseStudySection title={"Governance and Measurement"} subheader={"Clear owners, and results against the baseline"}>
+<CaseStudySection title={"Risks"} subheader={"Risks and what I'd watch"}>
   <CaseStudyColumns layout={"stacked"}>
     <CaseStudyColumn side={"full"}>
       <div className="space-y-6 lg:w-4/5">
 
-      ### Governance
+      **Most risks show an early sign I can watch for, and each one has a response ready.**
 
-      Governance is set up before anyone ships, with a clear owner for each area. Security and legal own data privacy, with an approved tools list and clear rules on what data can never go into AI tools. Legal reviews tool terms and who owns generated work, information security handles sign-on and access, and engineering reviews AI-generated code like any other code. At Brightside, HIPAA meant a closed access version of ChatGPT under a BAA with OpenAI, tools chosen with engineering and infosec leadership, and no names or identifying details in research synthesis.
+      </div>
 
-      ### Measurement
+      <CaseStudyTable
+        headers={["Risk", "Early sign", "Response"]}
+        rows={[
+          ["Fast output, more hidden fixing", "Rework rises while speed improves", "Pause the spread at the next gate; fix templates and guidelines first."],
+          ["Code quality slips", "More review comments or bugs on designer pull requests", "Narrow what designers own; add pairing until the review record recovers"],
+          ["Engineering overload", "Review time on designer pull requests keeps growing", "Budget the time openly; let champions pre-review; widen scope more slowly"],
+          ["Some designers don't want to code", "Low pilot sign-up, quiet resistance in 1:1s", "Building is the direction, but the pace is personal. Research and systems paths stay valued"]
+        ]}
+      />
+    </CaseStudyColumn>
+  </CaseStudyColumns>
+</CaseStudySection>
 
-      I measure the team's results against the week one baseline, not tool usage or how fast people feel: handoff time, rework, how much shipped UI uses the design system, and time from idea to shipped change. Speed only counts if quality holds, so every speed metric is read next to rework. Based on published results from teams like Adyen and Salesforce, my projected targets by month 12 are handoff time cut by more than half and 15 to 20% of project time saved.
+<CaseStudySection title={"Reflection"} subheader={"What changes at 30 designers"}>
+  <CaseStudyColumns layout={"stacked"}>
+    <CaseStudyColumn side={"full"}>
+      <div className="space-y-6 lg:w-4/5">
+
+      **Becoming AI fluent is mostly about changing how people work.**
+
+      At Brightside, with 8 designers, I could do much of that through direct conversation. At 30, the same approach needs design leads who carry it, set rhythms like office hours, and clear owners for the design system and the metrics. The tools will change, probably within a year. The approach will still hold: diagnose first, layer AI on the existing design process, connect the design system, earn each step with evidence, and measure outcomes.
 
       </div>
 
