@@ -875,15 +875,16 @@ function TimelineMap({ layout, nodes, focus, selected, group, onKey, select, tog
         const isSel = s.node.id === selected;
         const up = s.y < 0;
         const textY = s.y + 4;
+        const years = formatYears(s.node.years) || "Across roles";
         return (
-          <g key={s.node.id} className={`cm-leaf${up ? " is-up" : ""}${dim(s.node.id)}${isSel ? " is-selected" : ""}`} style={at(s.x - 60)} data-leaf={s.node.id} tabIndex={0} role="button" aria-label={s.node.title} onKeyDown={(e) => onKey(e, () => select(s.node.id))}>
+          <g key={s.node.id} className={`cm-leaf${up ? " is-up" : ""}${dim(s.node.id)}${isSel ? " is-selected" : ""}`} style={at(s.x - 60)} data-leaf={s.node.id} tabIndex={0} role="button" aria-label={`${s.node.title}, ${years}`} onKeyDown={(e) => onKey(e, () => select(s.node.id))}>
             <path className="cm-edge" d={`M${s.x} ${up ? -4 : 4}V${s.y}`} />
             <circle cx={s.x} cy={s.y} r={isSel ? 8 : 6} />
             <text x={s.x + 13} y={textY}>
               {s.lines.map((line, i) => (
-                <tspan key={i} x={s.x + 13} dy={i ? TL_LINE : 0}>{line}</tspan>
+                <tspan key={i} x={s.x + 13} dy={i ? TL_LINE : 0}>{`${line} `}</tspan>
               ))}
-              <tspan className="cm-tl-year" x={s.x + 13} dy={TL_LINE}>{formatYears(s.node.years) || "Across roles"}</tspan>
+              <tspan className="cm-tl-year" x={s.x + 13} dy={TL_LINE}>{years}</tspan>
             </text>
             {/* a wider, invisible target so the whole label is easy to click */}
             <rect className="cm-tl-hit" x={s.x - 10} y={s.y - 12} width={210} height={(s.lines.length + 1) * TL_LINE + 14} />
@@ -905,8 +906,8 @@ function TimelineMap({ layout, nodes, focus, selected, group, onKey, select, tog
             onKeyDown={(e) => onKey(e, () => toggleGroup(r.key))}
           >
             <path d={roleShape(r.w)} />
-            <text className="cm-tl-company" x={18} y={r.title ? -9 : -1}>{r.label}</text>
-            {r.title && <text className="cm-tl-title" x={18} y={9}>{r.title}</text>}
+            <text className="cm-tl-company" x={18} y={r.title ? -9 : -1}>{`${r.label} `}</text>
+            {r.title && <text className="cm-tl-title" x={18} y={9}>{`${r.title} `}</text>}
             <text className="cm-tl-years" x={18} y={r.title ? 25 : 16}>{r.years}</text>
           </g>
         );

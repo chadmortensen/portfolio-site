@@ -286,7 +286,7 @@
     },
     "muted": {
       "$type": "color",
-      "$value": "{color.slate.45}"
+      "$value": "{color.slate.40}"
     }
   },
   "button": {

@@ -362,9 +362,6 @@
             13,
             40
           ]
-        },
-        "$extensions": {
-          "site.generated": true
         }
       },
       "45": {
@@ -376,6 +373,9 @@
             10,
             45
           ]
+        },
+        "$extensions": {
+          "site.generated": true
         }
       },
       "50": {

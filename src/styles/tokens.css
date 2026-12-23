@@ -234,7 +234,7 @@
   --photo-placeholder: var(--color-neutral-15);
   --photo-caption-ink: var(--color-slate-20);
   --nav-track: var(--color-slate-95);
-  --nav-muted: var(--color-slate-45);
+  --nav-muted: var(--color-slate-40);
   --button-primary-hover: var(--color-stone-20);
   --shadow-color: var(--color-neutral-0);
 }

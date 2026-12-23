@@ -44,7 +44,7 @@ export function MappedIntro({ buttons }: { buttons: ReactNode }) {
         </div>
         <p className="mt-6 text-center text-body text-text-secondary text-balance px-4">
           I built it with an AI-native process, from interviews and synthesis to a working map in code.{" "}
-          <Link to={CASE_STUDY} className="whitespace-nowrap text-accent-blue underline-offset-4 hover:underline" data-track-label="Mapped intro: case study">
+          <Link to={CASE_STUDY} className="whitespace-nowrap text-accent-blue underline underline-offset-4 hover:no-underline" data-track-label="Mapped intro: case study">
             How I built it
           </Link>
         </p>

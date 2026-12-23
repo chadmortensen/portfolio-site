@@ -5,6 +5,7 @@ import { ArrowRight, Download } from "lucide-react";
 import { Button, CaseStudyCard, DataTable, Eyebrow, MarkerStroke, SectionHeader, SegmentedControl, SubsectionTitle } from "@/components/ds";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { ScrollRegion } from "@/components/ui/scroll-region";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { SectionLibraryShowcase } from "@/components/case-study/SectionLibraryShowcase";
 import { cn } from "@/lib/utils";
@@ -155,9 +156,11 @@ const Example = ({ label, code, children, className }: { label?: string; code: s
   <figure className="overflow-hidden rounded-lg border border-swiss-light">
     {label && <figcaption className="border-b border-swiss-light px-4 py-2 text-caption text-text-secondary">{label}</figcaption>}
     <div className={cn("bg-surface-primary p-6", className)}>{children}</div>
-    <pre className="overflow-x-auto border-t border-swiss-light bg-surface-secondary px-4 py-3 text-xs leading-relaxed text-text-primary">
-      <code>{code}</code>
-    </pre>
+    <ScrollRegion label="Code example" className="border-t border-swiss-light bg-surface-secondary">
+      <pre className="w-max min-w-full px-4 py-3 text-xs leading-relaxed text-text-primary">
+        <code>{code}</code>
+      </pre>
+    </ScrollRegion>
   </figure>
 );
 
@@ -225,8 +228,9 @@ const Foundations = () => {
                   <div key={step.name} className="w-12">
                     <Swatch cssVar={step.cssVar} className="h-10" />
                     <p className="mt-1 flex items-center justify-center gap-1 font-mono text-xs text-text-secondary">
-                      {!step.generated && <span className="size-1.5 rounded-full bg-accent-blue" aria-label="in use" />}
+                      {!step.generated && <span className="size-1.5 rounded-full bg-accent-blue" aria-hidden="true" />}
                       {step.step}
+                      {!step.generated && <span className="sr-only">in use</span>}
                     </p>
                   </div>
                 ))}
@@ -307,14 +311,14 @@ const Foundations = () => {
             <p className="text-sm text-text-secondary">Filled and outlined buttons. Deepens and lifts 2px on hover.</p>
           </div>
           <div className="rounded-lg border border-swiss-light p-6">
-            <dl className="space-y-3">
+            <div className="space-y-3">
               {radii.map((r) => (
                 <div key={r.name} className="flex items-center gap-4">
                   <span className="h-10 w-24 shrink-0 border border-swiss-light bg-surface-secondary" style={{ borderRadius: `var(${r.cssVar})` }} />
-                  <div>
+                  <dl>
                     <dt className="font-mono text-sm text-text-primary">{r.cssVar}</dt>
                     <dd className="text-sm text-text-secondary">{r.value}{r.description && ` · ${r.description}`}</dd>
-                  </div>
+                  </dl>
                 </div>
               ))}
               {spacing.map((s) => (
@@ -322,13 +326,13 @@ const Foundations = () => {
                   <span className="w-24 shrink-0">
                     <span className="block h-3 bg-accent-blue" style={{ width: `var(${s.cssVar})` }} />
                   </span>
-                  <div>
+                  <dl>
                     <dt className="font-mono text-sm text-text-primary">{s.cssVar}</dt>
                     <dd className="text-sm text-text-secondary">{s.value}</dd>
-                  </div>
+                  </dl>
                 </div>
               ))}
-            </dl>
+            </div>
             <p className="mt-4 text-sm text-text-secondary">Other spacing uses Tailwind's 4px scale.</p>
           </div>
         </div>

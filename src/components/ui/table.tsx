@@ -1,18 +1,19 @@
 import * as React from "react"
 
+import { ScrollRegion } from "@/components/ui/scroll-region"
 import { cn } from "@/lib/utils"
 
 const Table = React.forwardRef<
   HTMLTableElement,
   React.HTMLAttributes<HTMLTableElement>
 >(({ className, ...props }, ref) => (
-  <div className="relative w-full overflow-auto">
+  <ScrollRegion label="Table" className="relative w-full">
     <table
       ref={ref}
       className={cn("w-full caption-bottom border-separate border-spacing-0 text-sm", className)}
       {...props}
     />
-  </div>
+  </ScrollRegion>
 ))
 Table.displayName = "Table"
 

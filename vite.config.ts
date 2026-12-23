@@ -188,7 +188,8 @@ const localChadMappedApi = (): Plugin => ({
 // https://vitejs.dev/config/
 export default defineConfig(() => ({
   server: {
-    host: "::",
+    // This computer only, so other devices on the network can't reach the dev server.
+    host: "localhost",
     port: 8080,
   },
   plugins: [

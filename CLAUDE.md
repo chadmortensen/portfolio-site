@@ -8,6 +8,17 @@ Chad Mortensen's portfolio: Vite, React, TypeScript, Tailwind 3 and shadcn/Radix
 - `npm run build`: production build
 - `npm run lint`: token check (`lint:tokens`), then eslint
 - `npm run tokens`: rebuild `src/styles/tokens.css` from `tokens/*.json`
+- `npm run check:a11y`: build the site and scan it for accessibility problems
+- `npm run check:copy`: list copy that changed since its last review
+
+## Quality checks
+
+Read `DESIGN.md` before changing how the site looks or reads. When Chad says work is final or ready to
+publish, and before any commit or push, use the `final-review` skill. It runs the
+`accessibility-reviewer` and `humanizer-editor` agents. If your session can't load them, read
+`.claude/skills/final-review/SKILL.md` and follow it, using the files in `.claude/agents/` as
+instructions. Never record a review that didn't happen, and don't use `--no-verify` unless Chad asks.
+`quality/README.md` explains what runs when.
 
 ## Design system
 
