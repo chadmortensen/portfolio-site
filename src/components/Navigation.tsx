@@ -60,7 +60,7 @@ const caseStudies = [
     title: "Designers to Builders",
     company: "Designers to Builders",
     headline: "A Plan for Making a 30-Person Design Team AI-Native",
-    route: "/work/ai-native-design-team",
+    route: "/work/ai-native-design-team-abridged",
     image: "/img/case-ai-native.jpg",
   },
   {

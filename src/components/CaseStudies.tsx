@@ -117,7 +117,7 @@ const caseStudies: CarouselItem[] = [
     image: "/img/case-ai-native.jpg",
     challenge: "Help a design team become AI-native and ship UI as code.",
     results: ["Six principles", "Four gated phases", "Design system connected to code", "Outcome metrics against a baseline"],
-    route: "/work/ai-native-design-team",
+    route: "/work/ai-native-design-team-abridged",
     type: "article",
     linkLabel: "Read Article"
   }];
