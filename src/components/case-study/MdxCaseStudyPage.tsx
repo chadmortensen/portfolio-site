@@ -40,12 +40,13 @@ type CaseStudySectionProps = {
 };
 
 type CaseStudyColumnsProps = {
-  layout?: CaseStudySectionLayout;
+  /** "thirds" sets three short text columns side by side on desktop. */
+  layout?: CaseStudySectionLayout | "thirds";
   children: ReactNode;
 };
 
 type CaseStudyColumnProps = {
-  side: "full" | "left" | "right";
+  side: "full" | "left" | "center" | "right";
   children: ReactNode;
 };
 
@@ -111,6 +112,7 @@ const CaseStudyColumns = ({ layout = "split", children }: CaseStudyColumnsProps)
     className={cn(
       "grid grid-cols-1 lg:grid-cols-2 gap-8 items-start",
       layout === "stacked" && "lg:grid-cols-1",
+      layout === "thirds" && "lg:grid-cols-3",
       layout === "split-reverse" && "[&>[data-column=left]]:lg:order-2 [&>[data-column=right]]:lg:order-1",
     )}
     data-layout={layout}
