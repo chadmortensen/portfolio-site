@@ -459,7 +459,7 @@ const Components = () => (
     <DocSection
       id="table"
       title="Table"
-      description="Case study tables. One cream header bar with rounded corners, quiet caption-size headings and thin dividers between the header columns. Body rows have horizontal lines only. Pass boldColumns (for example [0]) only when a column labels the rows. Cells take text or rich content, and wide tables scroll sideways on phones."
+      description="Case study tables. An outlined card with rounded corners, a cream header band with bold caption-size headings and thin dividers between the header columns. Body rows have horizontal lines only. Pass boldColumns (for example [0]) only when a column labels the rows. Cells take text or rich content, and wide tables scroll sideways on phones."
     >
       <Example
         code={`<DataTable

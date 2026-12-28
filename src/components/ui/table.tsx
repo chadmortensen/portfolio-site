@@ -7,10 +7,10 @@ const Table = React.forwardRef<
   HTMLTableElement,
   React.HTMLAttributes<HTMLTableElement>
 >(({ className, ...props }, ref) => (
-  <ScrollRegion label="Table" className="relative w-full">
+  <ScrollRegion label="Table" className="relative w-full rounded-2xl border border-emphasis bg-surface-primary">
     <table
       ref={ref}
-      className={cn("w-full caption-bottom border-separate border-spacing-0 text-sm", className)}
+      className={cn("my-0 w-full caption-bottom border-separate border-spacing-0 text-sm", className)}
       {...props}
     />
   </ScrollRegion>
@@ -74,8 +74,9 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      // One solid cream header bar: rounded outer corners, thin inset dividers between columns.
-      "relative h-auto bg-surface-secondary px-4 py-2.5 text-left align-middle text-caption !font-semibold text-text-primary first:rounded-l-xl last:rounded-r-xl [&:has([role=checkbox])]:pr-0",
+      // The table is an outlined, rounded card (the ScrollRegion above). The header is a cream band
+      // with a line under it and thin inset dividers between columns.
+      "relative h-auto bg-surface-secondary px-4 py-2.5 text-left align-middle border-b border-emphasis text-caption !font-semibold text-text-primary [&:has([role=checkbox])]:pr-0",
       "[&:not(:first-child)]:before:absolute [&:not(:first-child)]:before:inset-y-2.5 [&:not(:first-child)]:before:left-0 [&:not(:first-child)]:before:w-px [&:not(:first-child)]:before:bg-surface-tertiary [&:not(:first-child)]:before:content-['']",
       className
     )}
@@ -90,7 +91,7 @@ const TableCell = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <td
     ref={ref}
-    className={cn("border-b border-border p-4 align-middle [&:has([role=checkbox])]:pr-0", className)}
+    className={cn("border-b border-emphasis p-4 align-middle [&:has([role=checkbox])]:pr-0", className)}
     {...props}
   />
 ))

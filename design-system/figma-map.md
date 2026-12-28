@@ -130,11 +130,12 @@ Figma: not built yet (code only). Code: `<DataTable>` in `src/components/ds/Data
 
 | Part | Code |
 | --- | --- |
-| Header bar | `bg-surface-secondary` (`color/surface/tint`, cream), outer corners `rounded-xl` (12px), `text-caption font-semibold text-text-primary` (14px), 24px side and 10px vertical padding |
+| Outline | the whole table is a card: 1px `color/border/emphasis` border, corners `rounded-2xl` (16px), `bg-surface-primary` |
+| Header bar | `bg-surface-secondary` (`color/surface/tint`, cream) band across the top, 1px `color/border/emphasis` line under it, `text-caption font-semibold text-text-primary` (14px), 24px side and 10px vertical padding |
 | Header column divider | 1px inset line, `color/border/strong` (`bg-surface-tertiary`), 10px from top and bottom; not on the first column |
 | Bold column | optional, `boldColumns={[i]}`: `font-semibold text-text-primary` (e.g. a row label column) |
 | Body cells | 24px side and 14px vertical padding |
-| Body row divider | 1px bottom line, `color/border/default`; none on the last row; no vertical lines |
+| Body row divider | 1px bottom line, `color/border/emphasis`; none on the last row; no vertical lines |
 | Props | `headers`, `rows` (arrays of cells), optional `boldColumns`, optional `title` (a Subsection title above) |
 
 ### Marker stroke
