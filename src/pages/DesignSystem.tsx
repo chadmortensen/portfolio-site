@@ -600,7 +600,7 @@ const Primitives = () => {
       description="Lower-level pieces from shadcn/ui (Radix underneath), restyled with the tokens. The case study pages and the nav use these."
     >
       <div className="grid gap-6 md:grid-cols-2">
-        <Example label="Dialog (image lightbox)" code={`<Dialog>…<DialogContent>…</DialogContent></Dialog>`}>
+        <Example label="Dialog" code={`<Dialog>…<DialogContent>…</DialogContent></Dialog>`}>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
               <Button variant="secondary">Open dialog</Button>
@@ -608,7 +608,7 @@ const Primitives = () => {
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Dialog title</DialogTitle>
-                <DialogDescription>Case study images open in a dialog like this one.</DialogDescription>
+                <DialogDescription>A short description of what this dialog is for.</DialogDescription>
               </DialogHeader>
               <DialogFooter>
                 <Button onClick={() => setOpen(false)}>Done</Button>

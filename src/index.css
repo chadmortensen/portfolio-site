@@ -800,8 +800,7 @@ h4 {
   background-image: linear-gradient(to bottom, hsl(var(--page-gradient-top)), hsl(var(--page-gradient-end)));
 }
 
-#main-content img,
-[role="dialog"] img.case-study-enlarged {
+#main-content img {
   border-radius: 10px;
 }
 #main-content img.case-study-card-image {

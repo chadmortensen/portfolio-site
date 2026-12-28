@@ -1,5 +1,4 @@
 import { MarkerStroke } from "@/components/ui/marker";
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { DataTable } from "@/components/ds";
 import { cn } from "@/lib/utils";
 import type { CaseStudyModule, CaseStudySection, CaseStudySectionLayout } from "./types";
@@ -39,21 +38,14 @@ export const CaseStudyImage = ({ module }: { module: CaseStudyModule }) => {
     ...(content.widthPercent ? { width: `${content.widthPercent}%` } : {}),
   };
   const imageClass = cn(
-    "block w-full mx-auto cursor-zoom-in transition-opacity hover:opacity-90",
+    "block w-full mx-auto",
     content.frame === "phone" ? "case-study-phone" : content.screenshot ? "case-study-screenshot" : cn("case-study-photo", content.mat && "case-study-mat"),
   );
+  // flow-root keeps the image's own margins from collapsing into the copy around it.
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <button type="button" className="block w-full text-left rounded-[10px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-4" aria-label={`Enlarge ${content.alt || "case study image"}`}>
-          <img src={content.src} alt={content.alt || "Case study visual"} className={imageClass} style={imageStyle} loading="lazy" decoding="async" />
-        </button>
-      </DialogTrigger>
-      <DialogContent className="max-w-6xl w-full p-0 overflow-hidden" aria-describedby={undefined}>
-        <DialogTitle className="sr-only">{content.alt || "Case study image"}</DialogTitle>
-        <img src={content.src} alt={content.alt || "Enlarged case study visual"} className="case-study-enlarged w-full h-auto max-h-[85vh] object-contain" decoding="async" />
-      </DialogContent>
-    </Dialog>
+    <div className="flow-root w-full">
+      <img src={content.src} alt={content.alt || "Case study visual"} className={imageClass} style={imageStyle} loading="lazy" decoding="async" />
+    </div>
   );
 };
 
