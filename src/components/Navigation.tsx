@@ -64,6 +64,13 @@ const caseStudies = [
     image: "/img/case-ai-native.jpg",
   },
   {
+    title: "Leading Teams and Agents",
+    company: "Leading Teams and Agents",
+    headline: "What Leading Teams Taught Me About Working with Agents",
+    route: "/work/leading-teams-and-agents",
+    image: "/img/case-leading-agents.png",
+  },
+  {
     title: "How I Lead",
     company: "Leadership",
     headline: "How I Lead and Grow High Performing Teams",
@@ -276,9 +283,9 @@ const Navigation = () => {
                   align="center"
                   sideOffset={10}
                   collisionPadding={16}
-                  className="w-[min(48rem,calc(100vw-2rem))] rounded-2xl border border-swiss-light bg-surface-primary/95 p-4 shadow-lg backdrop-blur-xl"
+                  className="w-[min(48rem,calc(100vw-2rem))] rounded-2xl lg:w-[min(62rem,calc(100vw-2rem))] border border-swiss-light bg-surface-primary/95 p-4 shadow-lg backdrop-blur-xl"
                 >
-                  <div className="grid grid-cols-3 gap-4">
+                  <div className="grid grid-cols-3 gap-4 lg:grid-cols-4">
                     {caseStudies.map((study) => (
                       <DropdownMenuItem key={study.route} asChild className="nav-case-card focus:bg-surface-primary focus:text-text-primary">
                         <Link to={study.route} data-track-label={`Work menu: ${study.company}`}>
@@ -292,15 +299,16 @@ const Navigation = () => {
                         </Link>
                       </DropdownMenuItem>
                     ))}
-                  </div>
-                  <div className="nav-menu-footer">
-                    <DropdownMenuItem
-                      onClick={() => goToSection(item.href)}
-                      className={cn(buttonVariants({ variant: "tertiary", size: "md" }), "cursor-pointer focus:text-text-primary")}
-                    >
-                      View all case studies
-                      <ArrowRight aria-hidden="true" />
-                    </DropdownMenuItem>
+                    {/* Fills the space left in the last row: two columns on tablets, one on desktop. */}
+                    <div className="nav-menu-footer col-span-2 lg:col-span-1">
+                      <DropdownMenuItem
+                        onClick={() => goToSection(item.href)}
+                        className={cn(buttonVariants({ variant: "tertiary", size: "md" }), "cursor-pointer focus:text-text-primary")}
+                      >
+                        View all case studies
+                        <ArrowRight aria-hidden="true" />
+                      </DropdownMenuItem>
+                    </div>
                   </div>
                 </DropdownMenuContent>
               )}

@@ -120,6 +120,16 @@ const caseStudies: CarouselItem[] = [
     route: "/work/ai-native-design-team-abridged",
     type: "article",
     linkLabel: "Read Article"
+  },
+    {
+    id: 7,
+    summary: caseStudySummaries.leadingAgents.card,
+    title: "What Leading Teams Taught Me About Working with Agents",
+    company: "Leading Teams and Agents",
+    image: "/img/case-leading-agents.png",
+    route: "/work/leading-teams-and-agents",
+    type: "article",
+    linkLabel: "Read Article"
   }];
 
 const CaseStudies = () => {

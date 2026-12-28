@@ -13,6 +13,7 @@ import { CaseStudyShell } from "./CaseStudyPage";
 import { TeamSeatsDiagram } from "./TeamSeatsDiagram";
 import { AiNativeRoadmap } from "./AiNativeRoadmap";
 import { DesignProcessLoop, MetricsLadder, PrinciplesGrid, ProcessComparison, SystemToCodeDiagram, WeeklyRhythm } from "./AiNativeVisuals";
+import { AgentFile, BriefComparison, ContextFiles, FeedbackPath, TeamAndAgents, TrustLanes } from "./LeadingAgentsVisuals";
 import type { CaseStudyModule, CaseStudySectionLayout } from "./types";
 
 type MdxComponents = Record<string, ComponentType<Record<string, unknown>>>;
@@ -253,6 +254,12 @@ const mdxComponents = {
   SystemToCodeDiagram,
   MetricsLadder,
   DesignProcessLoop,
+  AgentFile,
+  TeamAndAgents,
+  BriefComparison,
+  ContextFiles,
+  TrustLanes,
+  FeedbackPath,
 } as unknown as MdxComponents;
 
 export const MdxCaseStudyPage = ({ title, subtitle, note, Content }: MdxCaseStudyPageProps) => (

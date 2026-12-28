@@ -1015,8 +1015,8 @@ html.hero-framed-active .case-study-gallery--pinned .case-study-pin {
 /* Work menu footer: the "View all case studies" tertiary button sits bottom right. */
 .nav-menu-footer {
   display: flex;
+  align-items: flex-end;
   justify-content: flex-end;
-  margin-top: 1rem;
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-case-card { transition: none; }
