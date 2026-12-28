@@ -47,6 +47,14 @@ Start with `src/components/ds`. The `/ds` page shows each one with its variants,
 - Keep the card title, Work menu title and page subtitle the same.
 - Real screenshots and artifacts, with alt text that explains what they show.
 
+## Video
+
+- A looping video always has a pause button in its top right corner: the Secondary icon button, switching
+  between pause and play.
+- It starts when it scrolls into view, plays three times and stops. Play starts it again.
+- With reduced motion on, it waits for play.
+- Use `CaseStudyVideo` (`src/components/case-study/CaseStudyVideo.tsx`), which does all of this.
+
 ## Voice
 
 - First person, plain and direct, with some dry humor.

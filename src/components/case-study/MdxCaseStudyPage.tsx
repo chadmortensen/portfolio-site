@@ -10,6 +10,7 @@ import {
   CaseStudyTable as CaseStudyTableView,
 } from "./SectionLibrary";
 import { CaseStudyShell } from "./CaseStudyPage";
+import { CaseStudyVideo } from "./CaseStudyVideo";
 import { TeamSeatsDiagram } from "./TeamSeatsDiagram";
 import { AiNativeRoadmap } from "./AiNativeRoadmap";
 import { DesignProcessLoop, MetricsLadder, PrinciplesGrid, ProcessComparison, SystemToCodeDiagram, WeeklyRhythm } from "./AiNativeVisuals";
@@ -152,31 +153,6 @@ const CaseStudyLink = ({ to, children }: CaseStudyLinkProps) => (
     </Link>
   </div>
 );
-
-type CaseStudyVideoProps = {
-  src: string;
-  poster?: string;
-  alt: string;
-};
-
-/** A short screen recording that plays silently on a loop, styled like the case study screenshots. */
-const CaseStudyVideo = ({ src, poster, alt }: CaseStudyVideoProps) => {
-  const reduceMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  return (
-    <video
-      className="case-study-screenshot not-prose block w-full"
-      src={src}
-      poster={poster}
-      aria-label={alt}
-      autoPlay={!reduceMotion}
-      controls={reduceMotion}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-    />
-  );
-};
 
 type CaseStudyPhotoStackProps = {
   photo: string;
