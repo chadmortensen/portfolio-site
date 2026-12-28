@@ -1317,6 +1317,17 @@
         "4b66b68f833b",
         "2f44338bbd9f"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "files": [
+        "content/case-studies/baby-registry-revamp.mdx",
+        "content/case-studies/etsy-fulfillment-vision.mdx"
+      ],
+      "passages": [
+        "2913500e8beb",
+        "bc34c3b6e838"
+      ]
     }
   ]
 }
