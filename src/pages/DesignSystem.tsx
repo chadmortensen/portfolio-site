@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { ArrowRight, Download } from "lucide-react";
-import { Button, CaseStudyCard, DataTable, Eyebrow, MarkerStroke, SectionHeader, SegmentedControl, SubsectionTitle } from "@/components/ds";
+import { Button, CaseStudyCard, DataTable, Eyebrow, MarkerStroke, SectionHeader, SegmentedControl, SubsectionTitle, TextCard, TextCardGrid } from "@/components/ds";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollRegion } from "@/components/ui/scroll-region";
@@ -37,6 +37,7 @@ const NAV = [
   { id: "subsection-title", label: "Subsection title" },
   { id: "table", label: "Table" },
   { id: "case-study-card", label: "Case study card" },
+  { id: "text-card", label: "Text card" },
   { id: "segmented-control", label: "Segmented control" },
   { id: "marker", label: "Marker stroke" },
   { id: "case-study-sections", label: "Case study sections" },
@@ -509,6 +510,35 @@ const Components = () => (
           linkLabel="View Examples"
         />
       </Example>
+    </DocSection>
+
+    <DocSection
+      id="text-card"
+      title="Text card"
+      description="A light blue card with a headline and text below, for a set of parallel ideas such as principles, focus areas or lessons. Three to a row for short text, two when the cards hold lists. Quotes keep the cream quote block."
+    >
+      <Example
+        code={`<TextCardGrid>
+  <TextCard title="Plan for Reality">Sequenced the work with rough estimates…</TextCard>
+  …
+</TextCardGrid>`}
+      >
+        <TextCardGrid>
+          <TextCard title="Plan for Reality">
+            Sequenced the work with rough estimates to balance ambition with feasibility, so the team stayed focused without overcommitting.
+          </TextCard>
+          <TextCard title="Lead with Empathy">
+            Built on existing research and kept user needs front and center in every decision.
+          </TextCard>
+          <TextCard title="Make Space to Explore">
+            Ideated and iterated quickly in low fidelity before polishing, which kept feedback loops short and inclusive.
+          </TextCard>
+        </TextCardGrid>
+      </Example>
+      <p className="mt-4 text-sm text-text-secondary">
+        MDX case studies can use both tags directly. Set <code>headingLevel={"{4}"}</code> when the cards sit under an h3, and{" "}
+        <code>columns={"{2}"}</code> for longer text.
+      </p>
     </DocSection>
 
     <DocSection

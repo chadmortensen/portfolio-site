@@ -125,6 +125,16 @@ Figma: [Case study card](https://www.figma.com/design/wYGC0aiDXKccXIW5X8llkf?nod
 | State = Hover | none (CSS hover) |
 | (not in Figma) | `route`, required; `position` for carousel slides |
 
+### Text card
+Figma: not built yet (code only). Code: `<TextCard>` and `<TextCardGrid>` in `src/components/ds/TextCard.tsx`
+
+| Part | Code |
+| --- | --- |
+| Card | `bg-surface-accent`, corners `rounded-xl` (12px), 24px padding, no border or shadow |
+| Title | `title`: `text-xl font-medium text-text-primary`; `headingLevel={4}` under an h3 (default 3) |
+| Text | children: `text-case-study-body text-text-secondary`, paragraphs or a short list |
+| Grid | `columns={3}` (default) or `{2}` on desktop, two on tablets, one on phones, 16px gap |
+
 ### Table
 Figma: not built yet (code only). Code: `<DataTable>` in `src/components/ds/DataTable.tsx`; the style lives in the primitives in `src/components/ui/table.tsx`.
 

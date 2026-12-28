@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { ExecutiveSummary } from "./ExecutiveSummary";
 import { ArticleSummary, ArticleSummaryPart } from "./ArticleSummary";
+import { TextCard, TextCardGrid } from "@/components/ds";
 import { cn } from "@/lib/utils";
 import {
   CaseStudyImage as CaseStudyImageView,
@@ -218,6 +219,8 @@ const mdxComponents = {
   CaseStudyImage,
   CaseStudyPhotoStack,
   CaseStudyVideo,
+  TextCard,
+  TextCardGrid,
   CaseStudyLink,
   CaseStudyQuote,
   CaseStudyTable,

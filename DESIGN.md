@@ -37,6 +37,7 @@ Start with `src/components/ds`. The `/ds` page shows each one with its variants,
 | Button | Actions. Default for the main one, tertiary for quiet ones such as "View all" |
 | Section, SectionHeader, Eyebrow, SubsectionTitle | Page structure and headings |
 | CaseStudyCard | Case studies and articles |
+| TextCard, TextCardGrid | A set of parallel ideas, such as principles or lessons. Quotes use the cream quote block instead |
 | SegmentedControl | Switching between a few views |
 | DataTable | Tables, with a grey header bar and row lines only |
 | MarkerStroke | A hand-drawn accent, used sparingly |
