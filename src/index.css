@@ -801,7 +801,7 @@ h4 {
 }
 
 #main-content img,
-[role="dialog"] img[src^="/lovable-uploads/"] {
+[role="dialog"] img.case-study-enlarged {
   border-radius: 10px;
 }
 #main-content img.case-study-card-image {

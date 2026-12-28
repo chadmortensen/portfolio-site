@@ -51,7 +51,7 @@ export const CaseStudyImage = ({ module }: { module: CaseStudyModule }) => {
       </DialogTrigger>
       <DialogContent className="max-w-6xl w-full p-0 overflow-hidden" aria-describedby={undefined}>
         <DialogTitle className="sr-only">{content.alt || "Case study image"}</DialogTitle>
-        <img src={content.src} alt={content.alt || "Enlarged case study visual"} className="w-full h-auto max-h-[85vh] object-contain" decoding="async" />
+        <img src={content.src} alt={content.alt || "Enlarged case study visual"} className="case-study-enlarged w-full h-auto max-h-[85vh] object-contain" decoding="async" />
       </DialogContent>
     </Dialog>
   );
