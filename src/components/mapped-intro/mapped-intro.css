@@ -12,6 +12,22 @@
 .mp-me-tag rect { fill: hsl(var(--text-primary)); stroke: hsl(var(--surface-primary)); stroke-width: 2; }
 .mp-me-tag text { fill: hsl(var(--surface-primary)); font-family: "Young Serif", Georgia, serif; font-size: 13px; }
 
+/* Entrance, matching the live map's (chad-mapped.css) at the slower --pace set in MapPreview.tsx: lines draw out from the centre, then dots and labels appear. */
+@keyframes mp-fade-in { from { opacity: 0; } }
+@keyframes mp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mp-pop { from { transform: scale(0); } }
+@keyframes mp-rise { from { opacity: 0; transform: translateY(4px); } }
+.mp.is-waiting > g { opacity: 0; }
+.mp.is-entering .mp-edge { stroke-dasharray: 1; animation: mp-draw calc(0.55s * var(--pace)) var(--d, 0s) cubic-bezier(0.4, 0, 0.2, 1) both; }
+.mp.is-entering .mp-hub { animation: mp-fade-in calc(0.4s * var(--pace)) var(--d, 0s) both; }
+.mp.is-entering .mp-leaf circle { transform-box: fill-box; transform-origin: center; animation: mp-pop calc(0.3s * var(--pace)) var(--d, 0s) cubic-bezier(0.3, 1.4, 0.6, 1) both; }
+.mp.is-entering .mp-leaf text { animation: mp-rise calc(0.4s * var(--pace)) calc(var(--d, 0s) + 0.05s * var(--pace)) both; }
+.mp.is-entering .mp-me { animation: mp-fade-in calc(0.4s * var(--pace)) both; }
+@media (prefers-reduced-motion: reduce) {
+  .mp.is-waiting > g { opacity: 1; }
+  .mp.is-entering * { animation: none !important; }
+}
+
 /* ---------- The panel the map sits on: a quiet window onto the real page ---------- */
 .mi-panel {
   position: relative;

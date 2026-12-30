@@ -53,7 +53,7 @@
         {
           "type": "image",
           "content": {
-            "src": "/lovable-uploads/brightside-business-user.jpg",
+            "src": "/img/brightside-business-user.jpg",
             "alt": "",
             "position": "below",
             "columns": "6"
@@ -79,7 +79,7 @@
         {
           "type": "image",
           "content": {
-            "src": "/lovable-uploads/brightside-data.jpeg",
+            "src": "/img/brightside-data.jpeg",
             "alt": "",
             "position": "below",
             "columns": "6"
@@ -154,7 +154,7 @@
         {
           "type": "image",
           "content": {
-            "src": "/lovable-uploads/comp-audit.jpg",
+            "src": "/img/comp-audit.jpg",
             "alt": "",
             "position": "below",
             "columns": "6"
@@ -165,7 +165,7 @@
         {
           "type": "image",
           "content": {
-            "src": "/lovable-uploads/comp-audit2.jpg",
+            "src": "/img/comp-audit2.jpg",
             "alt": "",
             "position": "below",
             "columns": "6"
@@ -211,7 +211,7 @@
         {
           "type": "image",
           "content": {
-            "src": "/lovable-uploads/standout-ideas.jpg",
+            "src": "/img/standout-ideas.jpg",
             "alt": "",
             "position": "below",
             "columns": "6"
@@ -270,7 +270,7 @@
         {
           "type": "image",
           "content": {
-            "src": "/lovable-uploads/brightside-vision.jpg",
+            "src": "/img/brightside-vision.jpg",
             "alt": "",
             "position": "below",
             "columns": "6"
@@ -323,7 +323,7 @@
         {
           "type": "image",
           "content": {
-            "src": "/lovable-uploads/vision-output.jpg",
+            "src": "/img/vision-output.jpg",
             "alt": "",
             "position": "below",
             "columns": "6"

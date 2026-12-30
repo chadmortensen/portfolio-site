@@ -125,16 +125,27 @@ Figma: [Case study card](https://www.figma.com/design/wYGC0aiDXKccXIW5X8llkf?nod
 | State = Hover | none (CSS hover) |
 | (not in Figma) | `route`, required; `position` for carousel slides |
 
+### Text card
+Figma: not built yet (code only). Code: `<TextCard>` and `<TextCardGrid>` in `src/components/ds/TextCard.tsx`
+
+| Part | Code |
+| --- | --- |
+| Card | `bg-surface-accent`, corners `rounded-xl` (12px), 24px padding, no border or shadow |
+| Title | `title`: `text-xl font-medium text-text-primary`; `headingLevel={4}` under an h3 (default 3) |
+| Text | children: `text-case-study-body text-text-secondary`, paragraphs or a short list |
+| Grid | `columns={3}` (default) or `{2}` on desktop, two on tablets, one on phones, 16px gap |
+
 ### Table
 Figma: not built yet (code only). Code: `<DataTable>` in `src/components/ds/DataTable.tsx`; the style lives in the primitives in `src/components/ui/table.tsx`.
 
 | Part | Code |
 | --- | --- |
-| Header bar | `bg-surface-secondary` (`color/surface/tint`, cream), outer corners `rounded-xl` (12px), `text-caption font-semibold text-text-primary` (14px), 24px side and 10px vertical padding |
+| Outline | the whole table is a card: 1px `color/border/emphasis` border, corners `rounded-2xl` (16px), `bg-surface-primary` |
+| Header bar | `bg-surface-secondary` (`color/surface/tint`, cream) band across the top, 1px `color/border/emphasis` line under it, `text-caption font-semibold text-text-primary` (14px), 24px side and 10px vertical padding |
 | Header column divider | 1px inset line, `color/border/strong` (`bg-surface-tertiary`), 10px from top and bottom; not on the first column |
 | Bold column | optional, `boldColumns={[i]}`: `font-semibold text-text-primary` (e.g. a row label column) |
 | Body cells | 24px side and 14px vertical padding |
-| Body row divider | 1px bottom line, `color/border/default`; none on the last row; no vertical lines |
+| Body row divider | 1px bottom line, `color/border/emphasis`; none on the last row; no vertical lines |
 | Props | `headers`, `rows` (arrays of cells), optional `boldColumns`, optional `title` (a Subsection title above) |
 
 ### Marker stroke

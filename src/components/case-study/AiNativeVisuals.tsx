@@ -5,6 +5,7 @@
  */
 import { ArrowDown, ArrowRight, ArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { TextCard, TextCardGrid } from "@/components/ds";
 
 const box = "rounded-xl border border-emphasis bg-surface-primary p-4";
 const featured = "rounded-xl border-2 border-accent-blue bg-surface-secondary p-4";
@@ -183,14 +184,13 @@ const principles = [
 ];
 
 export const PrinciplesGrid = () => (
-  <div className="not-prose grid gap-4 md:grid-cols-2 lg:grid-cols-3" role="list" aria-label="Six principles">
+  <TextCardGrid>
     {principles.map((p) => (
-      <div key={p.title} role="listitem" className="rounded-xl bg-surface-accent p-6">
-        <span className="mb-2 block text-body !font-medium text-text-primary">{p.title}</span>
-        <span className="block text-body text-text-secondary">{p.body}</span>
-      </div>
+      <TextCard key={p.title} title={p.title}>
+        {p.body}
+      </TextCard>
     ))}
-  </div>
+  </TextCardGrid>
 );
 
 /* ---------- Design system to code ---------- */

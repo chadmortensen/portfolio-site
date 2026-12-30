@@ -16,7 +16,7 @@ export type DataTableProps = {
 };
 
 /**
- * The site table. One solid cream header bar (surface-secondary) with rounded corners, quiet
+ * The site table. An outlined, rounded card with a cream header band (surface-secondary), quiet
  * caption-size headings and thin dividers between header columns. Body rows have horizontal
  * lines only, no vertical lines. Bold a column with boldColumns only when the table needs it.
  * The look lives in the primitives in src/components/ui/table.tsx, so a hand-built

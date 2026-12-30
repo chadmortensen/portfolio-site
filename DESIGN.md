@@ -37,7 +37,8 @@ Start with `src/components/ds`. The `/ds` page shows each one with its variants,
 | Button | Actions. Default for the main one, tertiary for quiet ones such as "View all" |
 | Section, SectionHeader, Eyebrow, SubsectionTitle | Page structure and headings |
 | CaseStudyCard | Case studies and articles |
-| SegmentedControl | Switching between a few views |
+| TextCard, TextCardGrid | A set of parallel ideas, such as principles or lessons. Quotes use the cream quote block instead |
+| SegmentedControl | Switching between a few views. Add `arrows` when the options happen in order |
 | DataTable | Tables, with a grey header bar and row lines only |
 | MarkerStroke | A hand-drawn accent, used sparingly |
 
@@ -46,6 +47,20 @@ Start with `src/components/ds`. The `/ds` page shows each one with its variants,
 - Short paragraphs under clear headlines and subheads. Use bullets only for real lists.
 - Keep the card title, Work menu title and page subtitle the same.
 - Real screenshots and artifacts, with alt text that explains what they show.
+
+## Video
+
+- A looping video always has a pause button in its top right corner: the Secondary icon button, switching
+  between pause and play.
+- It starts when it scrolls into view, plays three times and stops. Play starts it again.
+- With reduced motion on, it waits for play.
+- Use `CaseStudyVideo` (`src/components/case-study/CaseStudyVideo.tsx`), which does all of this.
+
+## Versions of a design
+
+- Show how a design changed with `CaseStudyVersions`: one image at a time, with an arrowed segmented
+  control underneath. It plays through once, 8 seconds a version, and stops on the last one. Like video, it
+  has a pause button and doesn't autoplay with reduced motion on.
 
 ## Voice
 

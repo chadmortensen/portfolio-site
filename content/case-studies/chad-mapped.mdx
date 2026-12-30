@@ -27,7 +27,7 @@ subtitle: "An AI-native design process for telling a career beyond the résumé 
     </CaseStudyColumn>
 
     <CaseStudyColumn side={"right"}>
-      <CaseStudyImage src={"/img/chad-mapped/home-strip.jpg"} alt={"The career strip on the home page, inviting visitors to explore the career map."} screenshot />
+      <CaseStudyImage src={"/img/chad-mapped/resume-annotated.png"} alt={"My résumé, marked up in blue pen with the questions it leaves open. Next to a period of rapid growth: How do you stay calm when it gets messy? Next to 3 senior managers: How do you grow a manager? Next to company OKRs: What happens when priorities clash?"} screenshot />
     </CaseStudyColumn>
   </CaseStudyColumns>
 </CaseStudySection>
@@ -118,7 +118,7 @@ subtitle: "An AI-native design process for telling a career beyond the résumé 
 
       ### Less on screen, more on demand
 
-      I purposely reduced the density of information in the public view. Each story shows only its summary, its result, and the interview questions it helps answer. In the Themes view, story titles are a single quiet line with no counts competing for attention. When someone focuses on a story in 3D, everything outside its branch fades away completely, so no stray lines pull the eye.
+      I kept the public view sparse on purpose. Each story shows only its summary, its result, and the interview questions it helps answer. In the Themes view, story titles are a single quiet line with no counts competing for attention. When someone focuses on a story in 3D, everything outside its branch fades away completely, so no stray lines pull the eye.
 
       ### Controls that explain themselves
 
@@ -150,25 +150,6 @@ subtitle: "An AI-native design process for telling a career beyond the résumé 
   </CaseStudyColumns>
 </CaseStudySection>
 
-<CaseStudySection title={"Design and Prototype"} subheader={"Three ways to read a career"}>
-  <CaseStudyColumns layout={"split"}>
-    <CaseStudyColumn side={"left"}>
-      ### Career, Themes, and 3D
-
-      People come to a career with different questions, so the map offers three views of the same stories. Career lays roles along a timeline, most recent first, with stories branching from each role. Themes groups the stories by the nine leadership themes. 3D shows how everything connects, and selecting a story brings its whole branch into focus. A list view is there for anyone who just wants to scan.
-
-      ### Connected to the rest of the site
-
-      The career strip on my home page links straight into the map and opens it on a specific role or theme.
-    </CaseStudyColumn>
-
-    <CaseStudyColumn side={"right"}>
-      <CaseStudyVideo src={"/img/chad-mapped/map-views.mp4"} poster={"/img/chad-mapped/map-views-poster.jpg"} alt={"Screen recording: switching from the Career timeline to the Themes view and then the 3D view."} />
-
-    </CaseStudyColumn>
-  </CaseStudyColumns>
-</CaseStudySection>
-
 <CaseStudySection title={"Technical Architecture"} subheader={"Simple, self-hosted, no database"}>
   <CaseStudyColumns layout={"split"}>
     <CaseStudyColumn side={"left"}>
@@ -194,17 +175,21 @@ subtitle: "An AI-native design process for telling a career beyond the résumé 
 <CaseStudySection title={"Test and Iterate"} subheader={"Critique, compare, refine"}>
   <CaseStudyColumns layout={"split"}>
     <CaseStudyColumn side={"left"}>
-      ### Evolving the Career view
+      ### Starting with a radial map
 
-      The Career view went through three versions: a radial layout, then a horizontal timeline, then a timeline where each role is sized by its stories rather than by how long I was there. I also reversed it to show the most recent role first, because that's what a hiring manager reads first.
+      The first Career view put my name in the center, with roles and their stories fanning out around it. It looked like a map, but the titles ran in every direction and nothing told you where to start.
+
+      ### Straightening it into a timeline
+
+      I dropped the circle and put my roles on one horizontal line, with stories branching above and below. That made it much easier to read. The trouble was that it opened on my oldest role.
+
+      ### Giving the stories room
+
+      In the version that shipped, each role is as long as its stories need, however long I was there. I also reversed the order, because a hiring manager reads the most recent role first.
 
       ### Comparing options live
 
-      The agent's first pass at calming the Themes view didn't go far enough, so I had it build four alternatives behind a switch in the URL and flipped between them on the live map. I ran it like a team critique, with working options instead of static mockups.
-
-      ### Making the call
-
-      The deciding factor was layout. Before, the themes ran together as one long, complex list. Staggering them nearer to and further from the center, with more negative space between them, gave each theme its own clear group. I combined that with one quiet line per story and no counts.
+      The Themes view needed work too. I had the agent build four calmer alternatives behind a switch in the URL, then flipped between them on the live map. I ran it like a team critique, with working options instead of static mockups. The final design combined two of them: more space between themes, and one quiet line per story.
 
       ### Knowing when to pull back
 
@@ -212,7 +197,14 @@ subtitle: "An AI-native design process for telling a career beyond the résumé 
     </CaseStudyColumn>
 
     <CaseStudyColumn side={"right"}>
-      <CaseStudyImage src="/img/chad-mapped/themes-trial.png" alt="The Themes view as built, four trial options (quiet, on demand, short labels, roomy), and the shipped version combining quiet and roomy." screenshot />
+      <CaseStudyVersions
+        label="Versions of the Career view"
+        versions={[
+          { name: "Radial", src: "/img/chad-mapped/career-1-radial.png", alt: "The first Career view: a circle labeled Chad, with roles and story titles fanning out around it at every angle.", caption: "Titles run in every direction, with no clear place to start." },
+          { name: "Timeline", src: "/img/chad-mapped/career-2-timeline.png", alt: "The second Career view: a horizontal timeline that starts with Visitalk, Succeed and Vegas.com, with stories branching above and below.", caption: "It reads left to right, but opens on my oldest role." },
+          { name: "Shipped", src: "/img/chad-mapped/career-3-shipped.png", alt: "The shipped Career view: the timeline starts with Brightside Health, and its line stretches to fit the stories that branch from it.", caption: "My most recent role comes first, with room for every story." },
+        ]}
+      />
     </CaseStudyColumn>
   </CaseStudyColumns>
 </CaseStudySection>
@@ -234,7 +226,7 @@ subtitle: "An AI-native design process for telling a career beyond the résumé 
 
       ### Compared with a traditional process
 
-      Using my own experience scoping projects like this, I estimate the same work would take a designer and a front-end engineer roughly 180 to 260 hours. That's about 9 to 13 times as long as it actually took.
+      Using my own experience scoping projects like this, I estimate the same work would take a designer and a front-end engineer roughly 180 to 260 hours. That's about 9 to 13 times as long as it took.
     </CaseStudyColumn>
 
     <CaseStudyColumn side={"right"}>

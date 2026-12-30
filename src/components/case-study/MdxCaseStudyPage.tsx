@@ -4,12 +4,15 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { ExecutiveSummary } from "./ExecutiveSummary";
 import { ArticleSummary, ArticleSummaryPart } from "./ArticleSummary";
+import { TextCard, TextCardGrid } from "@/components/ds";
 import { cn } from "@/lib/utils";
 import {
   CaseStudyImage as CaseStudyImageView,
   CaseStudyTable as CaseStudyTableView,
 } from "./SectionLibrary";
 import { CaseStudyShell } from "./CaseStudyPage";
+import { CaseStudyVideo } from "./CaseStudyVideo";
+import { CaseStudyVersions } from "./CaseStudyVersions";
 import { TeamSeatsDiagram } from "./TeamSeatsDiagram";
 import { AiNativeRoadmap } from "./AiNativeRoadmap";
 import { DesignProcessLoop, MetricsLadder, PrinciplesGrid, ProcessComparison, SystemToCodeDiagram, WeeklyRhythm } from "./AiNativeVisuals";
@@ -39,12 +42,13 @@ type CaseStudySectionProps = {
 };
 
 type CaseStudyColumnsProps = {
-  layout?: CaseStudySectionLayout;
+  /** "thirds" sets three short text columns side by side on desktop. */
+  layout?: CaseStudySectionLayout | "thirds";
   children: ReactNode;
 };
 
 type CaseStudyColumnProps = {
-  side: "full" | "left" | "right";
+  side: "full" | "left" | "center" | "right";
   children: ReactNode;
 };
 
@@ -110,6 +114,7 @@ const CaseStudyColumns = ({ layout = "split", children }: CaseStudyColumnsProps)
     className={cn(
       "grid grid-cols-1 lg:grid-cols-2 gap-8 items-start",
       layout === "stacked" && "lg:grid-cols-1",
+      layout === "thirds" && "lg:grid-cols-3",
       layout === "split-reverse" && "[&>[data-column=left]]:lg:order-2 [&>[data-column=right]]:lg:order-1",
     )}
     data-layout={layout}
@@ -153,31 +158,6 @@ const CaseStudyLink = ({ to, children }: CaseStudyLinkProps) => (
     </Link>
   </div>
 );
-
-type CaseStudyVideoProps = {
-  src: string;
-  poster?: string;
-  alt: string;
-};
-
-/** A short screen recording that plays silently on a loop, styled like the case study screenshots. */
-const CaseStudyVideo = ({ src, poster, alt }: CaseStudyVideoProps) => {
-  const reduceMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  return (
-    <video
-      className="case-study-screenshot not-prose block w-full"
-      src={src}
-      poster={poster}
-      aria-label={alt}
-      autoPlay={!reduceMotion}
-      controls={reduceMotion}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-    />
-  );
-};
 
 type CaseStudyPhotoStackProps = {
   photo: string;
@@ -243,6 +223,9 @@ const mdxComponents = {
   CaseStudyImage,
   CaseStudyPhotoStack,
   CaseStudyVideo,
+  CaseStudyVersions,
+  TextCard,
+  TextCardGrid,
   CaseStudyLink,
   CaseStudyQuote,
   CaseStudyTable,

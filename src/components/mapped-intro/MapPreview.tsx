@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { PublicData, PublicNode } from "@/components/chad-mapped/types";
 
 /** Kept in step with ME_PHOTO in chad-mapped/MindMap.tsx (copied, not imported, so the home page stays light). */
@@ -8,7 +8,8 @@ import "./mapped-intro.css";
 /**
  * A still picture of the map's Themes view for the home page: "Chad" in the middle, themes branching
  * left and right, a dot and a one-line title per story. Nothing in it is clickable.
- * It follows the live map's layout (MindMap.tsx, useBranchLayout) in a simpler form.
+ * It follows the live map's layout (MindMap.tsx, useBranchLayout) in a simpler form, and draws itself in
+ * the same way the live map does when it opens, once, when it scrolls into view.
  */
 
 const SKIP = new Set(["Other notes"]);
@@ -106,27 +107,64 @@ function layout(groups: Group[]) {
   return { hubs, leaves, box: { x: -reach - pad, y: -half - pad, w: 2 * (reach + pad), h: 2 * half + 2 * pad } };
 }
 
+/** Entrance delay for one element, read by the CSS animations. */
+const delay = (seconds: number) => ({ "--d": `${seconds.toFixed(2)}s` }) as CSSProperties;
+/** How much slower than the live map the entrance plays. Raise it to slow the whole reveal down; keep the total under 5 seconds. */
+const PACE = 1.8;
+/* The live map's entrance timing (MindMap.tsx), in seconds: the first delay, then the step between neighbours. */
+const TRUNK = [0.15, 0.07];
+const HUB = [0.3, 0.07];
+const TWIG = [0.55, 0.035];
+const LEAF = [0.8, 0.035];
+const at = ([start, step]: number[], i: number) => delay((start + i * step) * PACE);
+
+type Entrance = "waiting" | "entering" | "done";
+
+/** Holds the map back until a good part of it is on screen, then plays its entrance once. */
+function useEntrance(ready: boolean, leafCount: number) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [entrance, setEntrance] = useState<Entrance>(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "done" : "waiting",
+  );
+  useLayoutEffect(() => {
+    const svg = ref.current;
+    if (!ready || !svg || entrance !== "waiting") return;
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setEntrance("entering"), { threshold: 0.35 });
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, [ready, entrance]);
+  useEffect(() => {
+    if (entrance !== "entering") return;
+    const timer = window.setTimeout(() => setEntrance("done"), (LEAF[0] + leafCount * LEAF[1] + 0.6) * PACE * 1000);
+    return () => window.clearTimeout(timer);
+  }, [entrance, leafCount]);
+  return { ref, entrance };
+}
+
 export function MapPreview({ groups, className }: { groups: Group[]; className?: string }) {
   const { hubs, leaves, box } = useMemo(() => layout(groups), [groups]);
+  const { ref, entrance } = useEntrance(groups.length > 0, leaves.length);
   if (!groups.length) return <div className={`mp mp--empty ${className ?? ""}`} aria-hidden="true" />;
   return (
     <svg
-      className={`mp ${className ?? ""}`}
+      ref={ref}
+      style={{ "--pace": PACE } as CSSProperties}
+      className={`mp ${entrance === "done" ? "" : `is-${entrance}`} ${className ?? ""}`}
       viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
       role="img"
       aria-label={`A map of ${leaves.length} career stories, grouped into ${hubs.length} themes: ${hubs.map((h) => h.theme).join(", ")}.`}
     >
       <g>
-        {hubs.map((h) => (
-          <path key={h.theme} className="mp-edge" d={branch(h.dir * ME, 0, h.x - (h.dir * h.w) / 2, h.y)} />
+        {hubs.map((h, i) => (
+          <path key={h.theme} className="mp-edge" pathLength={1} style={at(TRUNK, i)} d={branch(h.dir * ME, 0, h.x - (h.dir * h.w) / 2, h.y)} />
         ))}
-        {leaves.map((l) => (
-          <path key={l.id} className="mp-edge" d={branch(l.hubX, l.hubY, l.x, l.y)} />
+        {leaves.map((l, i) => (
+          <path key={l.id} className="mp-edge" pathLength={1} style={at(TWIG, i)} d={branch(l.hubX, l.hubY, l.x, l.y)} />
         ))}
       </g>
       <g>
-        {leaves.map((l) => (
-          <g key={l.id} className="mp-leaf">
+        {leaves.map((l, i) => (
+          <g key={l.id} className="mp-leaf" style={at(LEAF, i)}>
             <circle cx={l.x} cy={l.y} r={6} />
             <text x={l.x + l.dir * 14} y={l.y + 4.5} textAnchor={l.dir > 0 ? "start" : "end"}>
               {l.label}
@@ -135,8 +173,8 @@ export function MapPreview({ groups, className }: { groups: Group[]; className?:
         ))}
       </g>
       <g>
-        {hubs.map((h) => (
-          <g key={h.theme} className="mp-hub" transform={`translate(${h.x} ${h.y})`}>
+        {hubs.map((h, i) => (
+          <g key={h.theme} className="mp-hub" style={at(HUB, i)} transform={`translate(${h.x} ${h.y})`}>
             <rect x={-h.w / 2} y={-HUB_H / 2} width={h.w} height={HUB_H} rx={11} />
             <text textAnchor="middle" y={FONT * 0.36} style={{ fontSize: FONT }}>
               {h.theme}

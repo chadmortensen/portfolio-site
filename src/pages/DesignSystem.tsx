@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { ArrowRight, Download } from "lucide-react";
-import { Button, CaseStudyCard, DataTable, Eyebrow, MarkerStroke, SectionHeader, SegmentedControl, SubsectionTitle } from "@/components/ds";
+import { Button, CaseStudyCard, DataTable, Eyebrow, MarkerStroke, SectionHeader, SegmentedControl, SubsectionTitle, TextCard, TextCardGrid } from "@/components/ds";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollRegion } from "@/components/ui/scroll-region";
@@ -37,6 +37,7 @@ const NAV = [
   { id: "subsection-title", label: "Subsection title" },
   { id: "table", label: "Table" },
   { id: "case-study-card", label: "Case study card" },
+  { id: "text-card", label: "Text card" },
   { id: "segmented-control", label: "Segmented control" },
   { id: "marker", label: "Marker stroke" },
   { id: "case-study-sections", label: "Case study sections" },
@@ -459,7 +460,7 @@ const Components = () => (
     <DocSection
       id="table"
       title="Table"
-      description="Case study tables. One cream header bar with rounded corners, quiet caption-size headings and thin dividers between the header columns. Body rows have horizontal lines only. Pass boldColumns (for example [0]) only when a column labels the rows. Cells take text or rich content, and wide tables scroll sideways on phones."
+      description="Case study tables. An outlined card with rounded corners, a cream header band with bold caption-size headings and thin dividers between the header columns. Body rows have horizontal lines only. Pass boldColumns (for example [0]) only when a column labels the rows. Cells take text or rich content, and wide tables scroll sideways on phones."
     >
       <Example
         code={`<DataTable
@@ -512,6 +513,35 @@ const Components = () => (
     </DocSection>
 
     <DocSection
+      id="text-card"
+      title="Text card"
+      description="A light blue card with a headline and text below, for a set of parallel ideas such as principles, focus areas or lessons. Three to a row for short text, two when the cards hold lists. Quotes keep the cream quote block."
+    >
+      <Example
+        code={`<TextCardGrid>
+  <TextCard title="Plan for Reality">Sequenced the work with rough estimates…</TextCard>
+  …
+</TextCardGrid>`}
+      >
+        <TextCardGrid>
+          <TextCard title="Plan for Reality">
+            Sequenced the work with rough estimates to balance ambition with feasibility, so the team stayed focused without overcommitting.
+          </TextCard>
+          <TextCard title="Lead with Empathy">
+            Built on existing research and kept user needs front and center in every decision.
+          </TextCard>
+          <TextCard title="Make Space to Explore">
+            Ideated and iterated quickly in low fidelity before polishing, which kept feedback loops short and inclusive.
+          </TextCard>
+        </TextCardGrid>
+      </Example>
+      <p className="mt-4 text-sm text-text-secondary">
+        MDX case studies can use both tags directly. Set <code>headingLevel={"{4}"}</code> when the cards sit under an h3, and{" "}
+        <code>columns={"{2}"}</code> for longer text.
+      </p>
+    </DocSection>
+
+    <DocSection
       id="segmented-control"
       title="Segmented control"
       description="Picks one of a few options, like the filter above the homepage carousel. Same track and sliding white thumb as the nav pill. It is a radio group, so arrow keys move the selection."
@@ -525,6 +555,9 @@ const Components = () => (
 />`}
       >
         <SegmentedControlDemo />
+      </Example>
+      <Example label="With arrows, for options that happen in order" code={`<SegmentedControl arrows label="Versions" options={versions} value={version} onChange={setVersion} />`}>
+        <SegmentedControlArrowsDemo />
       </Example>
     </DocSection>
 
@@ -559,6 +592,17 @@ const SegmentedControlDemo = () => {
   return <SegmentedControl label="Show" options={DEMO_FILTERS} value={value} onChange={setValue} />;
 };
 
+const DEMO_VERSIONS = [
+  { value: "sketch", label: "Sketch" },
+  { value: "prototype", label: "Prototype" },
+  { value: "shipped", label: "Shipped" },
+] as const;
+
+const SegmentedControlArrowsDemo = () => {
+  const [value, setValue] = useState<(typeof DEMO_VERSIONS)[number]["value"]>("sketch");
+  return <SegmentedControl arrows label="Versions" options={DEMO_VERSIONS} value={value} onChange={setValue} />;
+};
+
 /* ---------- Primitives ---------- */
 
 const Primitives = () => {
@@ -570,7 +614,7 @@ const Primitives = () => {
       description="Lower-level pieces from shadcn/ui (Radix underneath), restyled with the tokens. The case study pages and the nav use these."
     >
       <div className="grid gap-6 md:grid-cols-2">
-        <Example label="Dialog (image lightbox)" code={`<Dialog>…<DialogContent>…</DialogContent></Dialog>`}>
+        <Example label="Dialog" code={`<Dialog>…<DialogContent>…</DialogContent></Dialog>`}>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
               <Button variant="secondary">Open dialog</Button>
@@ -578,7 +622,7 @@ const Primitives = () => {
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Dialog title</DialogTitle>
-                <DialogDescription>Case study images open in a dialog like this one.</DialogDescription>
+                <DialogDescription>A short description of what this dialog is for.</DialogDescription>
               </DialogHeader>
               <DialogFooter>
                 <Button onClick={() => setOpen(false)}>Done</Button>
