@@ -556,6 +556,9 @@ const Components = () => (
       >
         <SegmentedControlDemo />
       </Example>
+      <Example label="With arrows, for options that happen in order" code={`<SegmentedControl arrows label="Versions" options={versions} value={version} onChange={setVersion} />`}>
+        <SegmentedControlArrowsDemo />
+      </Example>
     </DocSection>
 
     <DocSection
@@ -587,6 +590,17 @@ const DEMO_FILTERS = [
 const SegmentedControlDemo = () => {
   const [value, setValue] = useState<(typeof DEMO_FILTERS)[number]["value"]>("case-study");
   return <SegmentedControl label="Show" options={DEMO_FILTERS} value={value} onChange={setValue} />;
+};
+
+const DEMO_VERSIONS = [
+  { value: "sketch", label: "Sketch" },
+  { value: "prototype", label: "Prototype" },
+  { value: "shipped", label: "Shipped" },
+] as const;
+
+const SegmentedControlArrowsDemo = () => {
+  const [value, setValue] = useState<(typeof DEMO_VERSIONS)[number]["value"]>("sketch");
+  return <SegmentedControl arrows label="Versions" options={DEMO_VERSIONS} value={value} onChange={setValue} />;
 };
 
 /* ---------- Primitives ---------- */

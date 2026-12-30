@@ -12,6 +12,7 @@ import {
 } from "./SectionLibrary";
 import { CaseStudyShell } from "./CaseStudyPage";
 import { CaseStudyVideo } from "./CaseStudyVideo";
+import { CaseStudyVersions } from "./CaseStudyVersions";
 import { TeamSeatsDiagram } from "./TeamSeatsDiagram";
 import { AiNativeRoadmap } from "./AiNativeRoadmap";
 import { DesignProcessLoop, MetricsLadder, PrinciplesGrid, ProcessComparison, SystemToCodeDiagram, WeeklyRhythm } from "./AiNativeVisuals";
@@ -221,6 +222,7 @@ const mdxComponents = {
   CaseStudyImage,
   CaseStudyPhotoStack,
   CaseStudyVideo,
+  CaseStudyVersions,
   TextCard,
   TextCardGrid,
   CaseStudyLink,

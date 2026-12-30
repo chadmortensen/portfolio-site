@@ -1364,6 +1364,26 @@
         "fc21a3ba78e2",
         "55a333abed70"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "files": [
+        "content/case-studies/chad-mapped.mdx"
+      ],
+      "passages": [
+        "ad5b149050c0",
+        "36a0e6b67394",
+        "1288ae9ceb4c",
+        "ddbe2133e76a",
+        "986ca5002f85",
+        "928eeeb883d7",
+        "1df461ec7674",
+        "e9c8108efa99",
+        "6fdcb807a4ec",
+        "f10f9834c0df",
+        "b62f60d3b8e3",
+        "b4a90e285000"
+      ]
     }
   ]
 }

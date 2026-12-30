@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -8,6 +9,7 @@ import { cn } from "@/lib/utils";
  *
  * controls  id of the element the options filter, for aria-controls
  * size      md (default, the homepage filter) or sm (compact toolbars, like the Chad, mapped map)
+ * arrows    an arrow between options that happen in order, like the versions of a design
  */
 export type SegmentedControlOption<T extends string> = { value: T; label: string };
 
@@ -19,10 +21,11 @@ export type SegmentedControlProps<T extends string> = {
   label: string;
   controls?: string;
   size?: "sm" | "md";
+  arrows?: boolean;
   className?: string;
 };
 
-export const SegmentedControl = <T extends string>({ options, value, onChange, label, controls, size = "md", className }: SegmentedControlProps<T>) => {
+export const SegmentedControl = <T extends string>({ options, value, onChange, label, controls, size = "md", arrows = false, className }: SegmentedControlProps<T>) => {
   const groupRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<Partial<Record<T, HTMLButtonElement | null>>>({});
   const [thumb, setThumb] = useState<{ left: number; width: number } | null>(null);
@@ -67,26 +70,28 @@ export const SegmentedControl = <T extends string>({ options, value, onChange, l
         className="absolute top-1 bottom-1 rounded-pill bg-surface-primary shadow-nav-indicator transition-all duration-300 ease-out motion-reduce:transition-none"
         style={{ left: thumb?.left ?? 0, width: thumb?.width ?? 0, opacity: thumb ? 1 : 0 }}
       />
-      {options.map((option) => {
+      {options.map((option, index) => {
         const selected = option.value === value;
         return (
-          <button
-            key={option.value}
-            ref={(el) => (optionRefs.current[option.value] = el)}
-            type="button"
-            role="radio"
-            aria-checked={selected}
-            aria-controls={controls}
-            tabIndex={selected ? 0 : -1}
-            onClick={() => onChange(option.value)}
-            className={cn(
-              "relative z-10 whitespace-nowrap rounded-pill font-medium leading-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent-blue focus-visible:outline-offset-2",
-              size === "sm" ? "px-3.5 py-1 text-sm" : "px-4 py-2 text-sm sm:px-5",
-              selected ? "text-text-primary" : "text-nav-muted hover:text-text-primary",
-            )}
-          >
-            {option.label}
-          </button>
+          <Fragment key={option.value}>
+            {arrows && index > 0 && <ArrowRight size={14} aria-hidden="true" className="relative z-10 shrink-0 text-nav-muted" />}
+            <button
+              ref={(el) => (optionRefs.current[option.value] = el)}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              aria-controls={controls}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => onChange(option.value)}
+              className={cn(
+                "relative z-10 whitespace-nowrap rounded-pill font-medium leading-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent-blue focus-visible:outline-offset-2",
+                size === "sm" ? "px-3.5 py-1 text-sm" : "px-4 py-2 text-sm sm:px-5",
+                selected ? "text-text-primary" : "text-nav-muted hover:text-text-primary",
+              )}
+            >
+              {option.label}
+            </button>
+          </Fragment>
         );
       })}
     </div>
