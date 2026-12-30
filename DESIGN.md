@@ -39,7 +39,7 @@ Start with `src/components/ds`. The `/ds` page shows each one with its variants,
 | CaseStudyCard | Case studies and articles |
 | TextCard, TextCardGrid | A set of parallel ideas, such as principles or lessons. Quotes use the cream quote block instead |
 | SegmentedControl | Switching between a few views. Add `arrows` when the options happen in order |
-| DataTable | Tables, with a grey header bar and row lines only |
+| DataTable | Tables: an outlined card with a cream header band and row lines only. One column can be highlighted in a light blue-grey |
 | MarkerStroke | A hand-drawn accent, used sparingly |
 
 ## Case studies

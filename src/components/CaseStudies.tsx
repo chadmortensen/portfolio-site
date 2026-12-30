@@ -3,6 +3,7 @@ import { CaseStudyCard, SectionHeader, SegmentedControl, sectionVariants } from 
 import { cn } from "@/lib/utils";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { useLocation } from "react-router-dom";
 import { caseStudySummaries } from "./case-study/summaries";
 import { CASE_STUDY_THUMBS } from "./case-study/thumbnails";
 
@@ -124,10 +125,10 @@ const caseStudies: CarouselItem[] = [
     {
     id: 7,
     summary: caseStudySummaries.leadingAgents.card,
-    title: "What Leading Teams Taught Me About Working with Agents",
-    company: "Leading Teams and Agents",
-    image: "/img/case-leading-agents.png",
-    route: "/work/leading-teams-and-agents",
+    title: "What Leading Teams Taught Me About Working with AI",
+    company: "Leading Teams and AI",
+    image: "/img/case-leading-teams.jpg",
+    route: "/work/leading-teams-and-ai",
     type: "article",
     linkLabel: "Read Article"
   }];
@@ -329,6 +330,22 @@ const CaseStudies = () => {
     }
     updateControls();
   };
+
+  // "View all work" in the nav asks for every card. No animation: the page is still scrolling here.
+  const location = useLocation();
+  const requestedFilter = (location.state as { workFilter?: CarouselFilter } | null)?.workFilter;
+  const showAll = useRef(() => {});
+  showAll.current = () => {
+    filterRun.current += 1; // stops a filter change that is still animating
+    trackRef.current?.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+    setFilter("all");
+    applyIds(idsFor("all"));
+  };
+  useEffect(() => {
+    if (requestedFilter !== "all") return;
+    const frame = window.requestAnimationFrame(() => showAll.current());
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.key, requestedFilter]);
 
   const changeFilter = async (next: CarouselFilter) => {
     if (next === filter) return;

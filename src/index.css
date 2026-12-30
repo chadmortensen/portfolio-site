@@ -1011,7 +1011,29 @@ html.hero-framed-active .case-study-gallery--pinned .case-study-pin {
   transition: color 180ms ease;
 }
 .nav-case-card[data-highlighted] .nav-case-card-title { color: hsl(var(--accent-blue)); }
-/* Work menu footer: the "View all case studies" tertiary button sits bottom right. */
+/* Work menu section labels: "Case studies" and "Articles". */
+.nav-menu-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: hsl(var(--text-primary)); /* stays readable when a dark photo shows through the menu */
+}
+/* Articles in the Work menu: a small image beside the title, lighter than the case study cards. */
+.nav-article-row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 10px;
+}
+/* Keyboard focus: the background change alone is faint. Moving the mouse over a row doesn't show this. */
+.nav-menu-row:focus-visible,
+.nav-article-row:focus-visible { outline: 2px solid hsl(var(--accent-blue)); outline-offset: -2px; }
+.nav-article-row-image { flex: none; width: 5rem; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid hsl(var(--swiss-light)); border-radius: 6px; background: hsl(var(--surface-secondary)); }
+.nav-article-row-image img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.nav-article-row[data-highlighted] .nav-case-card-title { color: hsl(var(--accent-blue)); }
+/* Work menu footer: the "View all work" tertiary button sits bottom right. */
 .nav-menu-footer {
   display: flex;
   align-items: flex-end;

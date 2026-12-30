@@ -50,10 +50,10 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "The short version of a gated 12 to 18 month plan to help a 30-person design team become AI-native.",
   },
-  "/work/leading-teams-and-agents": {
-    title: "What Leading Teams Taught Me About Agents | Chad Mortensen",
+  "/work/leading-teams-and-ai": {
+    title: "What Leading Teams Taught Me About Working with AI | Chad Mortensen",
     description:
-      "A plain-language guide to AI agents for people who lead teams, built on five principles Chad Mortensen uses with design teams.",
+      "A plain-language guide to working with AI for people who lead teams, from a first assistant to a few agents. Built on five principles Chad Mortensen uses with design teams.",
   },
   "/chad-mapped": {
     title: "Chad, mapped: Interactive Career Map | Chad Mortensen",

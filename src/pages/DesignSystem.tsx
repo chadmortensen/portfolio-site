@@ -349,7 +349,7 @@ const Components = () => (
     <DocSection
       id="button"
       title="Button"
-      description="The pill button. Pair a filled button with an outlined one for a main and a second action. Use the grey tertiary button (size md) for a quiet supporting action, like View all case studies in the Work menu. Use size lg in the hero and the default size inside sections."
+      description="The pill button. Pair a filled button with an outlined one for a main and a second action. Use the grey tertiary button (size md) for a quiet supporting action, like View all work in the Work menu. Use size lg in the hero and the default size inside sections."
     >
       <div className="space-y-6">
         <Example
@@ -357,13 +357,13 @@ const Components = () => (
           className="flex flex-wrap items-center gap-3"
           code={`<Button>View My Work</Button>
 <Button variant="secondary">More About Me</Button>
-<Button variant="tertiary" size="md">View all case studies <ArrowRight /></Button>
+<Button variant="tertiary" size="md">View all work <ArrowRight /></Button>
 <Button variant="ghost">Ghost</Button>
 <Button variant="link">Link</Button>`}
         >
           <Button>View My Work</Button>
           <Button variant="secondary">More About Me</Button>
-          <Button variant="tertiary" size="md">View all case studies <ArrowRight /></Button>
+          <Button variant="tertiary" size="md">View all work <ArrowRight /></Button>
           <Button variant="ghost">Ghost</Button>
           <Button variant="link">Link</Button>
         </Example>
@@ -460,7 +460,7 @@ const Components = () => (
     <DocSection
       id="table"
       title="Table"
-      description="Case study tables. An outlined card with rounded corners, a cream header band with bold caption-size headings and thin dividers between the header columns. Body rows have horizontal lines only. Pass boldColumns (for example [0]) only when a column labels the rows. Cells take text or rich content, and wide tables scroll sideways on phones."
+      description="Case study tables. An outlined card with rounded corners, a cream header band with bold caption-size headings and thin dividers between the header columns. Body rows have horizontal lines only. Pass boldColumns (for example [0]) only when a column labels the rows, and highlightColumns to set one column on a flat, very light blue-grey. The header band stays cream across every column. Cells take text or rich content. Wide tables scroll sideways on phones, or stack when stackOnPhones is set."
     >
       <Example
         code={`<DataTable
@@ -478,6 +478,29 @@ const Components = () => (
             ["Increase curation by 10%", <strong key="b" className="text-text-primary">+20% increase</strong>],
             ["Increase sharing by 20%", <strong key="c" className="text-text-primary">+8% increase</strong>],
           ]}
+        />
+      </Example>
+      <Example
+        code={`<DataTable
+  headers={["Role", "An agent can help with", "Still takes a person"]}
+  rows={[
+    ["Visual designer", "Comparing screenshots", "Taste, and a feel for the brand"],
+    …
+  ]}
+  boldColumns={[0]}
+  highlightColumns={[2]}
+  stackOnPhones
+/>`}
+      >
+        <DataTable
+          headers={["Role", "An agent can help with", "Still takes a person"]}
+          rows={[
+            ["Content designer", "Checking copy against a style guide", "Knowing what someone needs to hear in a hard moment"],
+            ["Visual designer", "Comparing screenshots across screen sizes", "Taste, and a feel for the brand"],
+          ]}
+          boldColumns={[0]}
+          highlightColumns={[2]}
+          stackOnPhones
         />
       </Example>
       <p className="mt-4 text-sm text-text-secondary">

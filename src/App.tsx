@@ -60,7 +60,7 @@ const App = () => (
             <Route path="/work/chad-mapped-ai-design-process" element={<CaseStudy5 />} />
             <Route path="/work/ai-native-design-team" element={<CaseStudy6 />} />
             <Route path="/work/ai-native-design-team-abridged" element={<CaseStudy6Abridged />} />
-            <Route path="/work/leading-teams-and-agents" element={<CaseStudy7 />} />
+            <Route path="/work/leading-teams-and-ai" element={<CaseStudy7 />} />
             {/* Old case study URLs, kept so shared links still work (public/_redirects does this with a 301 when hosted). */}
             <Route path="/case-study-1" element={<Navigate to="/work/walmart-baby-registry" replace />} />
             <Route path="/case-study-2" element={<Navigate to="/work/etsy-fulfillment-strategy" replace />} />

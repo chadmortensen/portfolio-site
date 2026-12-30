@@ -15,7 +15,7 @@ export const caseStudySummaries = {
     "card": "A gated plan to take 30 designers from static handoffs to shipping UI as pull requests, built on what worked at Brightside."
   },
   "leadingAgents": {
-    "card": "A plain-language look at setting up AI agents, using five principles I already lead design teams by."
+    "card": "A plain-language look at working with AI, using five principles I already lead design teams by."
   },
   "leadership": {
     "card": "Examples of securing design investment, developing people, and making quality a shared responsibility across teams."

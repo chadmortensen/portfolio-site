@@ -16,7 +16,8 @@ import { CaseStudyVersions } from "./CaseStudyVersions";
 import { TeamSeatsDiagram } from "./TeamSeatsDiagram";
 import { AiNativeRoadmap } from "./AiNativeRoadmap";
 import { DesignProcessLoop, MetricsLadder, PrinciplesGrid, ProcessComparison, SystemToCodeDiagram, WeeklyRhythm } from "./AiNativeVisuals";
-import { AgentFile, BriefComparison, ContextFiles, FeedbackPath, TeamAndAgents, TrustLanes } from "./LeadingAgentsVisuals";
+import { AnnotatedAgentFile } from "./AnnotatedAgentFile";
+import { AgentTradeoffs, BriefComparison, CareerMapVersions, ContextFiles, FeedbackPath, TeamAndAgents, TrustLanes } from "./LeadingAgentsVisuals";
 import type { CaseStudyModule, CaseStudySectionLayout } from "./types";
 
 type MdxComponents = Record<string, ComponentType<Record<string, unknown>>>;
@@ -55,6 +56,8 @@ type CaseStudyColumnProps = {
 type CaseStudyImageProps = {
   src: string;
   alt: string;
+  /** A short line under the image. */
+  caption?: string;
   heightPercent?: string;
   /** Image width as a percent of its column, centered. */
   widthPercent?: string | number;
@@ -135,11 +138,11 @@ const CaseStudyColumn = ({ side, children }: CaseStudyColumnProps) => (
   </div>
 );
 
-const CaseStudyImage = ({ src, alt, heightPercent, widthPercent, screenshot, mat, frame }: CaseStudyImageProps) => (
+const CaseStudyImage = ({ src, alt, caption, heightPercent, widthPercent, screenshot, mat, frame }: CaseStudyImageProps) => (
   <CaseStudyImageView
     module={{
       type: "image",
-      content: { src, alt, heightPercent, widthPercent, screenshot, mat, frame },
+      content: { src, alt, caption, heightPercent, widthPercent, screenshot, mat, frame },
     }}
   />
 );
@@ -237,9 +240,11 @@ const mdxComponents = {
   SystemToCodeDiagram,
   MetricsLadder,
   DesignProcessLoop,
-  AgentFile,
+  AnnotatedAgentFile,
+  AgentTradeoffs,
   TeamAndAgents,
   BriefComparison,
+  CareerMapVersions,
   ContextFiles,
   TrustLanes,
   FeedbackPath,

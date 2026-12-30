@@ -9,7 +9,7 @@ export const CASE_STUDY_THUMBS: Record<string, CaseStudyThumb> = {
   "/work/etsy-fulfillment-strategy": { src: "/img/case-etsy-miro.jpg", objectPosition: "58% 50%" },
   "/work/walmart-baby-registry": { src: "/img/case-walmart-hmw.jpg", objectPosition: "0% 100%", zoom: 1.35 },
   "/work/ai-native-design-team-abridged": { src: "/img/case-ai-native.jpg", objectPosition: "50% 50%" },
-  "/work/leading-teams-and-agents": { src: "/img/case-leading-agents.png", objectPosition: "50% 3%" },
+  "/work/leading-teams-and-ai": { src: "/img/case-leading-teams.jpg", objectPosition: "50% 32%" },
 };
 
 /** Inline style for a thumb's crop and zoom, or undefined when the image fills the card as is. */

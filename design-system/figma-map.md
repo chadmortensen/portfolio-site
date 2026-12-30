@@ -144,9 +144,11 @@ Figma: not built yet (code only). Code: `<DataTable>` in `src/components/ds/Data
 | Header bar | `bg-surface-secondary` (`color/surface/tint`, cream) band across the top, 1px `color/border/emphasis` line under it, `text-caption font-semibold text-text-primary` (14px), 24px side and 10px vertical padding |
 | Header column divider | 1px inset line, `color/border/strong` (`bg-surface-tertiary`), 10px from top and bottom; not on the first column |
 | Bold column | optional, `boldColumns={[i]}`: `font-semibold text-text-primary` (e.g. a row label column) |
+| Highlighted column | optional, `highlightColumns={[i]}`: flat `bg-nav-track/60` with `text-text-primary` on the body cells; the header stays cream |
+| Phones | scrolls sideways, or with `stackOnPhones` each row stacks below 768px and repeats the column headings in its cells |
 | Body cells | 24px side and 14px vertical padding |
 | Body row divider | 1px bottom line, `color/border/emphasis`; none on the last row; no vertical lines |
-| Props | `headers`, `rows` (arrays of cells), optional `boldColumns`, optional `title` (a Subsection title above) |
+| Props | `headers`, `rows` (arrays of cells), optional `boldColumns`, `highlightColumns` and `stackOnPhones`, optional `title` (a Subsection title above) |
 
 ### Marker stroke
 Figma: [Marker stroke](https://www.figma.com/design/wYGC0aiDXKccXIW5X8llkf?node-id=4-36). Code: `src/components/ui/marker.tsx`

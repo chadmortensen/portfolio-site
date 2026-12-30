@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import type { CaseStudyModule, CaseStudySection, CaseStudySectionLayout } from "./types";
 
 type TextContent = { title?: string; text?: string };
-type ImageContent = { src?: string; alt?: string; heightPercent?: string | number; widthPercent?: string | number; screenshot?: boolean; mat?: boolean; frame?: "phone" };
+type ImageContent = { src?: string; alt?: string; caption?: string; heightPercent?: string | number; widthPercent?: string | number; screenshot?: boolean; mat?: boolean; frame?: "phone" };
 type ListContent = { title?: string; items?: string[] };
 type TableContent = { title?: string; headers?: string[]; rows?: string[][]; boldColumns?: number[] };
 
@@ -42,10 +42,12 @@ export const CaseStudyImage = ({ module }: { module: CaseStudyModule }) => {
     content.frame === "phone" ? "case-study-phone" : content.screenshot ? "case-study-screenshot" : cn("case-study-photo", content.mat && "case-study-mat"),
   );
   // flow-root keeps the image's own margins from collapsing into the copy around it.
+  const Wrapper = content.caption ? "figure" : "div";
   return (
-    <div className="flow-root w-full">
-      <img src={content.src} alt={content.alt || "Case study visual"} className={imageClass} style={imageStyle} loading="lazy" decoding="async" />
-    </div>
+    <Wrapper className={cn("flow-root w-full", content.caption && "!m-0")}>
+      <img src={content.src} alt={content.alt || "Case study visual"} className={cn(imageClass, content.caption && "!mb-3")} style={imageStyle} loading="lazy" decoding="async" />
+      {content.caption && <figcaption className="!mt-0 !text-caption !text-text-secondary">{content.caption}</figcaption>}
+    </Wrapper>
   );
 };
 

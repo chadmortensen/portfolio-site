@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
  * variant  default    filled, the main action ("View My Work")
  *          secondary  outlined, the action beside it ("More About Me")
  *          tertiary   soft grey fill, the same grey as the carousel arrows; a quiet
- *                     supporting action ("View all case studies"). Use size md.
+ *                     supporting action ("View all work"). Use size md.
  *          ghost      no fill until hover, for low-emphasis actions
  *          link       text only
  * size     default    compact, for actions inside a section

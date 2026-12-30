@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { ArrowRight, ChevronDown, Moon, Sun } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -7,7 +7,9 @@ import { navigateToSection } from "@/lib/section-navigation";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { buttonVariants } from "@/components/ui/button";
@@ -27,11 +29,12 @@ const navItems: NavItem[] = [
 // Images match the home page case study carousel cards (CaseStudies.tsx).
 // Short titles feed the mobile list. Company labels, headlines and images match the
 // home page case study carousel cards (CaseStudies.tsx) and feed the desktop cards.
-const caseStudies = [
+const workItems = [
   {
     title: "Brightside Growth Vision",
     company: "Brightside Health",
     headline: "Product Vision, Alignment and Coaching a Senior Designer to be a Strategic Partner",
+    type: "case-study",
     route: "/work/brightside-product-vision",
     image: "/img/case-brightside.jpg",
   },
@@ -39,6 +42,7 @@ const caseStudies = [
     title: "Etsy Fulfillment Vision",
     company: "Etsy",
     headline: "Aligning Senior Fulfillment Leadership Around a Shared Design Strategy",
+    type: "case-study",
     route: "/work/etsy-fulfillment-strategy",
     image: "/img/case-etsy.jpg",
   },
@@ -46,6 +50,7 @@ const caseStudies = [
     title: "Walmart Registry Revamp",
     company: "Walmart",
     headline: "Leading a Rapid Registry Turnaround That Increased Quality Creations by 28%",
+    type: "case-study",
     route: "/work/walmart-baby-registry",
     image: "/img/case-walmart.jpg",
   },
@@ -53,6 +58,7 @@ const caseStudies = [
     title: "Chad, mapped",
     company: "Chad, mapped",
     headline: "Designing and Building an Interactive Career Map with AI in 20 Hours",
+    type: "article",
     route: "/work/chad-mapped-ai-design-process",
     image: "/img/case-chad-mapped.jpg",
   },
@@ -60,24 +66,39 @@ const caseStudies = [
     title: "Designers to Builders",
     company: "Designers to Builders",
     headline: "A Plan for Making a 30-Person Design Team AI-Native",
+    type: "article",
     route: "/work/ai-native-design-team-abridged",
     image: "/img/case-ai-native.jpg",
   },
   {
-    title: "Leading Teams and Agents",
-    company: "Leading Teams and Agents",
-    headline: "What Leading Teams Taught Me About Working with Agents",
-    route: "/work/leading-teams-and-agents",
-    image: "/img/case-leading-agents.png",
+    title: "Leading Teams and AI",
+    company: "Leading Teams and AI",
+    headline: "What Leading Teams Taught Me About Working with AI",
+    type: "article",
+    route: "/work/leading-teams-and-ai",
+    image: "/img/case-leading-teams.jpg",
   },
   {
     title: "How I Lead",
     company: "Leadership",
     headline: "How I Lead and Grow High Performing Teams",
+    type: "article",
     route: "/work/how-i-lead",
     image: "/img/case-additional-projects.jpg",
   },
 ];
+
+// Same split as the home page filter (the `type` on each card in CaseStudies.tsx).
+const workGroups = [
+  { id: "case-studies", label: "Case studies", items: workItems.filter((item) => item.type === "case-study") },
+  { id: "articles", label: "Articles", items: workItems.filter((item) => item.type === "article") },
+];
+
+// The nav pill and the Work menu share one see-through, blurred background.
+const navSurface = "bg-nav-track/85 shadow-nav-pill backdrop-blur-xl backdrop-saturate-150";
+
+// Scrolls inside the menu when the window is too short for all of it (small windows, high zoom).
+const menuScroll = "max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto overscroll-contain";
 
 const itemClass =
   "relative z-10 flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[0.9375rem] font-medium leading-6 max-[374px]:px-2 max-[374px]:text-sm max-[359px]:px-1.5 sm:px-4 sm:py-1.5 sm:text-[0.95rem] sm:leading-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent-blue focus-visible:outline-offset-2";
@@ -215,6 +236,15 @@ const Navigation = () => {
     navigateToSection(href);
   };
 
+  /** Opens the home page carousel with case studies and articles both showing. */
+  const viewAllWork = () => {
+    navigate("/#case-studies", { state: { workFilter: "all" } });
+    if (!isHome) return;
+    setActiveHref("#case-studies");
+    // Wait a frame so the carousel has its new width before the page scrolls to it.
+    window.requestAnimationFrame(() => navigateToSection("#case-studies"));
+  };
+
   const colorFor = (href: string) =>
     activeHref === href ? "text-text-primary" : "text-nav-muted hover:text-text-primary";
 
@@ -223,7 +253,7 @@ const Navigation = () => {
       aria-label="Main navigation"
       className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 sm:px-4 pt-[calc(1rem+env(safe-area-inset-top,0px))]"
     >
-      <div className={`pointer-events-auto relative flex items-center gap-0.5 rounded-full bg-nav-track/85 p-1 shadow-nav-pill backdrop-blur-xl backdrop-saturate-150`}>
+      <div className={`pointer-events-auto relative flex items-center gap-0.5 rounded-full p-1 ${navSurface}`}>
         <span
           aria-hidden="true"
           className="absolute top-1 bottom-1 rounded-full bg-surface-primary shadow-nav-indicator transition-all duration-300 ease-out"
@@ -252,63 +282,94 @@ const Navigation = () => {
                   align="center"
                   sideOffset={8}
                   collisionPadding={12}
-                  className="w-[calc(100vw-1.5rem)] rounded-2xl border border-swiss-light bg-surface-primary p-1.5 shadow-xl"
+                  className={cn("w-[calc(100vw-1.5rem)] rounded-2xl border-0 p-1.5", menuScroll, navSurface)}
                 >
-                  {caseStudies.map((study, index) => (
-                    <Fragment key={study.route}>
-                      {index > 0 && <div aria-hidden="true" className="mx-4 h-px bg-swiss-light/70" />}
-                      <DropdownMenuItem
-                        onClick={() => navigate(study.route)}
-                        data-track-label={`Work menu: ${study.company}`}
-                        className="min-h-[3.25rem] cursor-pointer rounded-xl px-4 py-3 text-base font-medium leading-6 text-text-primary focus:bg-surface-secondary focus:text-text-primary"
-                      >
-                        {study.title}
-                      </DropdownMenuItem>
-                    </Fragment>
+                  {workGroups.map((group, groupIndex) => (
+                    <DropdownMenuGroup
+                      key={group.id}
+                      aria-labelledby={`work-menu-${group.id}`}
+                      className={groupIndex > 0 ? "mt-1.5 border-t border-emphasis pt-1.5" : undefined}
+                    >
+                      <DropdownMenuLabel id={`work-menu-${group.id}`} className="nav-menu-label px-4 pb-1 pt-2.5">
+                        {group.label}
+                      </DropdownMenuLabel>
+                      {group.items.map((study) => (
+                        <DropdownMenuItem
+                          key={study.route}
+                          onClick={() => navigate(study.route)}
+                          data-track-label={`Work menu: ${study.company}`}
+                          className="nav-menu-row min-h-11 cursor-pointer rounded-xl px-4 py-2 text-base font-medium leading-6 text-text-primary focus:bg-surface-primary focus:text-text-primary"
+                        >
+                          {study.title}
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuGroup>
                   ))}
                   <div className="flex justify-end px-2.5 pb-2.5 pt-2">
                     <DropdownMenuItem
-                      onClick={() => goToSection(item.href)}
+                      onClick={viewAllWork}
                       className={cn(buttonVariants({ variant: "tertiary", size: "md" }), "cursor-pointer focus:text-text-primary")}
                     >
-                      View all case studies
+                      View all work
                       <ArrowRight aria-hidden="true" />
                     </DropdownMenuItem>
                   </div>
                 </DropdownMenuContent>
               ) : (
-                // Desktop: a small card per case study, styled like the home carousel cards.
+                // Desktop: image cards for case studies, then a lighter two-column list for articles.
                 <DropdownMenuContent
                   data-track-section="nav"
                   align="center"
                   sideOffset={10}
                   collisionPadding={16}
-                  className="w-[min(48rem,calc(100vw-2rem))] rounded-2xl lg:w-[min(62rem,calc(100vw-2rem))] border border-swiss-light bg-surface-primary/95 p-4 shadow-lg backdrop-blur-xl"
+                  className={cn("w-[min(50rem,calc(100vw-2rem))] rounded-2xl border-0 p-5", menuScroll, navSurface)}
                 >
-                  <div className="grid grid-cols-3 gap-4 lg:grid-cols-4">
-                    {caseStudies.map((study) => (
-                      <DropdownMenuItem key={study.route} asChild className="nav-case-card focus:bg-surface-primary focus:text-text-primary">
-                        <Link to={study.route} data-track-label={`Work menu: ${study.company}`}>
-                          <span className="nav-case-card-image">
-                            <img src={CASE_STUDY_THUMBS[study.route]?.src ?? study.image} style={thumbStyle(CASE_STUDY_THUMBS[study.route])} alt="" draggable={false} />
-                          </span>
-                          <span className="nav-case-card-copy">
-                            <span className="nav-case-card-company">{study.company}</span>
-                            <span className="nav-case-card-title">{study.headline}</span>
-                          </span>
-                        </Link>
-                      </DropdownMenuItem>
-                    ))}
-                    {/* Fills the space left in the last row: two columns on tablets, one on desktop. */}
-                    <div className="nav-menu-footer col-span-2 lg:col-span-1">
-                      <DropdownMenuItem
-                        onClick={() => goToSection(item.href)}
-                        className={cn(buttonVariants({ variant: "tertiary", size: "md" }), "cursor-pointer focus:text-text-primary")}
-                      >
-                        View all case studies
-                        <ArrowRight aria-hidden="true" />
-                      </DropdownMenuItem>
+                  <DropdownMenuGroup aria-labelledby="work-menu-case-studies">
+                    <DropdownMenuLabel id="work-menu-case-studies" className="nav-menu-label mb-3 p-0">
+                      Case studies
+                    </DropdownMenuLabel>
+                    <div className="grid grid-cols-3 gap-4">
+                      {workGroups[0].items.map((study) => (
+                        <DropdownMenuItem key={study.route} asChild className="nav-case-card focus:bg-surface-primary focus:text-text-primary">
+                          <Link to={study.route} data-track-label={`Work menu: ${study.company}`}>
+                            <span className="nav-case-card-image">
+                              <img src={CASE_STUDY_THUMBS[study.route]?.src ?? study.image} style={thumbStyle(CASE_STUDY_THUMBS[study.route])} alt="" draggable={false} />
+                            </span>
+                            <span className="nav-case-card-copy">
+                              <span className="nav-case-card-company">{study.company}</span>
+                              <span className="nav-case-card-title">{study.headline}</span>
+                            </span>
+                          </Link>
+                        </DropdownMenuItem>
+                      ))}
                     </div>
+                  </DropdownMenuGroup>
+                  <DropdownMenuGroup aria-labelledby="work-menu-articles" className="mt-5 border-t border-emphasis pt-5">
+                    <DropdownMenuLabel id="work-menu-articles" className="nav-menu-label mb-2 p-0">
+                      Articles
+                    </DropdownMenuLabel>
+                    {/* Articles have no company label, like their home page cards. */}
+                    <div className="-mx-2 grid grid-cols-2 gap-x-4 gap-y-1">
+                      {workGroups[1].items.map((study) => (
+                        <DropdownMenuItem key={study.route} asChild className="nav-article-row focus:bg-surface-primary focus:text-text-primary">
+                          <Link to={study.route} data-track-label={`Work menu: ${study.company}`}>
+                            <span className="nav-article-row-image">
+                              <img src={CASE_STUDY_THUMBS[study.route]?.src ?? study.image} style={thumbStyle(CASE_STUDY_THUMBS[study.route])} alt="" draggable={false} />
+                            </span>
+                            <span className="nav-case-card-title">{study.headline}</span>
+                          </Link>
+                        </DropdownMenuItem>
+                      ))}
+                    </div>
+                  </DropdownMenuGroup>
+                  <div className="nav-menu-footer mt-3">
+                    <DropdownMenuItem
+                      onClick={viewAllWork}
+                      className={cn(buttonVariants({ variant: "tertiary", size: "md" }), "cursor-pointer focus:text-text-primary")}
+                    >
+                      View all work
+                      <ArrowRight aria-hidden="true" />
+                    </DropdownMenuItem>
                   </div>
                 </DropdownMenuContent>
               )}
