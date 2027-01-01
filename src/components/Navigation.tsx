@@ -26,6 +26,8 @@ const navItems: NavItem[] = [
   { href: "#contact", label: "Contact", sections: ["contact", "ux-tips"] },
 ];
 
+const isNavHref = (href: string) => navItems.some((item) => item.href === href);
+
 // Images match the home page case study carousel cards (CaseStudies.tsx).
 // Short titles feed the mobile list. Company labels, headlines and images match the
 // home page case study carousel cards (CaseStudies.tsx) and feed the desktop cards.
@@ -166,26 +168,44 @@ const Navigation = () => {
   const isHome = location.pathname === "/";
   const isMobile = useIsMobile();
   const { theme, setTheme } = useTheme();
-  const [activeHref, setActiveHref] = useState<string | null>(isHome ? "#home" : null);
+  const [activeHref, setActiveHref] = useState<string | null>(() => {
+    if (!isHome) return null;
+    return isNavHref(location.hash) ? location.hash : "#home";
+  });
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
   const itemRefs = useRef<Record<string, HTMLElement | null>>({});
+  // True while the page is gliding to a clicked nav item, so the sections it passes don't move the highlight.
+  const holdHighlight = useRef(false);
+
+  /** Moves the highlight straight to a nav item and scrolls the page to its section. */
+  const glideTo = useCallback((href: string) => {
+    if (isNavHref(href)) {
+      holdHighlight.current = true;
+      setActiveHref(href);
+    }
+    navigateToSection(href);
+    // Starts the release timer below, even if the page is already there and never scrolls.
+    window.dispatchEvent(new Event("scroll"));
+  }, []);
 
   useEffect(() => {
     if (!isHome || !location.hash) return;
-    const frame = window.requestAnimationFrame(() => navigateToSection(location.hash));
+    const frame = window.requestAnimationFrame(() => glideTo(location.hash));
     return () => window.cancelAnimationFrame(frame);
-  }, [isHome, location.hash]);
+  }, [isHome, location.hash, glideTo]);
 
   // Highlight the nav item whose section sits under a line 40% down the viewport.
   useEffect(() => {
     if (!isHome) {
-      setActiveHref(location.pathname.startsWith("/case-study") ? "#case-studies" : null);
+      setActiveHref(/^\/(work|case-study)/.test(location.pathname) ? "#case-studies" : null);
       return;
     }
 
     let frame = 0;
+    let settle = 0;
     const update = () => {
       frame = 0;
+      if (holdHighlight.current) return;
       const line = window.innerHeight * 0.4;
       let current = navItems[0].href;
       for (const item of navItems) {
@@ -201,16 +221,28 @@ const Navigation = () => {
       setActiveHref(current);
     };
     const onScroll = () => {
+      if (holdHighlight.current) {
+        // Scrolling has stopped once no scroll event arrives for a moment. Then go back to following the page.
+        window.clearTimeout(settle);
+        settle = window.setTimeout(() => {
+          holdHighlight.current = false;
+          update();
+        }, 200);
+        return;
+      }
       if (!frame) frame = window.requestAnimationFrame(update);
     };
 
-    update();
+    // Arriving from another page at a nav section: the highlight is already there, and glideTo takes it from here.
+    if (!isNavHref(window.location.hash)) update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
+      holdHighlight.current = false;
     };
   }, [isHome, location.pathname]);
 
@@ -232,17 +264,15 @@ const Navigation = () => {
       navigate(`/${href}`);
       return;
     }
-    setActiveHref(href);
-    navigateToSection(href);
+    glideTo(href);
   };
 
   /** Opens the home page carousel with case studies and articles both showing. */
   const viewAllWork = () => {
     navigate("/#case-studies", { state: { workFilter: "all" } });
     if (!isHome) return;
-    setActiveHref("#case-studies");
     // Wait a frame so the carousel has its new width before the page scrolls to it.
-    window.requestAnimationFrame(() => navigateToSection("#case-studies"));
+    window.requestAnimationFrame(() => glideTo("#case-studies"));
   };
 
   const colorFor = (href: string) =>
@@ -254,15 +284,14 @@ const Navigation = () => {
       className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 sm:px-4 pt-[calc(1rem+env(safe-area-inset-top,0px))]"
     >
       <div className={`pointer-events-auto relative flex items-center gap-0.5 rounded-full p-1 ${navSurface}`}>
-        <span
-          aria-hidden="true"
-          className="absolute top-1 bottom-1 rounded-full bg-surface-primary shadow-nav-indicator transition-all duration-300 ease-out"
-          style={{
-            left: indicator?.left ?? 0,
-            width: indicator?.width ?? 0,
-            opacity: indicator ? 1 : 0,
-          }}
-        />
+        {/* Added once it has a position, so it appears in place on page load instead of growing in from the left. */}
+        {indicator && (
+          <span
+            aria-hidden="true"
+            className="absolute top-1 bottom-1 rounded-full bg-surface-primary shadow-nav-indicator transition-all duration-300 ease-out"
+            style={{ left: indicator.left, width: indicator.width }}
+          />
+        )}
         {navItems.map((item) =>
           item.label === "Work" ? (
             <DropdownMenu key={item.href} modal={false}>
